@@ -8,16 +8,16 @@
         <div class="early-access-badge">
           <span class="early-access-badge-dot"></span>
           <span class="early-access-badge-text">
-            150+ developers signed up for early access
+            Private preview · Pilot cohorts
           </span>
         </div>
 
         <h2 class="section-headline">
-          Get early access
+          Get Early Access
         </h2>
 
         <p class="section-para">
-          Be among the first to experience Nixora. Join the early access list and we'll reach out when your access is ready.
+          Join the early-access list. We review requests in batches and personally email onboarding instructions when your cohort opens.
         </p>
       </div>
 
@@ -27,13 +27,15 @@
         <!-- Success state -->
         <div id="form-success" class="form-success">
           <div class="success-icon">
-            <span>🎉</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
           </div>
 
-          <h3>You're on the list!</h3>
+          <h3>You're on the early-access list</h3>
 
           <p>
-            Thanks for signing up for Nixora Early Access. We'll reach out personally when your spot is ready. See you inside!
+            Thanks for signing up. We review private preview requests in batches and will email your onboarding instructions personally.
           </p>
         </div>
 
@@ -68,7 +70,7 @@
 
           <div class="early-access-submit">
             <button type="submit" class="shiny-cta" id="submit-btn">
-              Get early access
+              Get Early Access
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -134,7 +136,7 @@
   /* Main Section */
 
   #early-access {
-    padding: 5rem 2rem;
+    padding: 3.75rem 1.5rem;
     box-sizing: border-box;
   }
 
@@ -144,7 +146,7 @@
 
   .early-access-content {
     width: 100%;
-    max-width: 1180px;
+    max-width: 1160px;
     margin: 0 auto;
   }
 
@@ -175,28 +177,27 @@
 
     width: fit-content;
     max-width: 100%;
-    padding: 0.5rem 0.9rem;
+    padding: 0.4rem 0.8rem;
 
-    border: 1px solid rgba(167, 139, 250, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 9999px;
-    background: rgba(167, 139, 250, 0.08);
+    background: rgba(255, 255, 255, 0.03);
 
-    color: #a78bfa;
+    color: #a1a1aa;
     font-family: 'Fira Code', monospace;
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.45;
     text-align: center;
   }
 
   #early-access .early-access-badge-dot {
     display: block;
-    flex: 0 0 7px;
-    width: 7px;
-    height: 7px;
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: #a78bfa;
-    box-shadow: 0 0 10px rgba(167, 139, 250, 0.7);
   }
 
   #early-access .early-access-badge-text {
@@ -208,11 +209,11 @@
 
   #early-access .section-headline {
     margin: 0;
-    color: #fff;
-    font-size: clamp(2.3rem, 4vw, 4.3rem);
-    font-weight: 700;
-    line-height: 0.97;
-    letter-spacing: -0.055em;
+    color: #f4f4f6;
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
     max-width: 12ch;
     text-wrap: balance;
   }
@@ -314,7 +315,7 @@
   .early-access-submit button:focus-visible {
     outline: none;
     border-color: rgba(167, 139, 250, 0.7);
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18), 0 0 18px rgba(167, 139, 250, 0.2);
+    box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
   }
 
   .early-access-submit svg {

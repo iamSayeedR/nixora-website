@@ -1,0 +1,325 @@
+---
+const useCases = [
+  {
+    title: "Deploy AI-generated applications",
+    status: "Available today",
+    live: true,
+    cmd: "$ nixora deploy ./cursor-app -> https://app.nixora.co.in",
+    description: "Ship apps built with Cursor, Claude Code, Codex, or Gemini CLI without manual Dockerfiles.",
+  },
+  {
+    title: "Deploy backend APIs",
+    status: "Available today",
+    live: true,
+    cmd: "$ nixora deploy ./billing-api -> container + TLS ready",
+    description: "Run persistent backend APIs with managed container compute, routing, and HTTPS.",
+  },
+  {
+    title: "Deploy supported Python & Node.js apps",
+    status: "Available today",
+    live: true,
+    cmd: "detected: python@3.12 · fastapi -> port 8000 bound",
+    description: "Automatic runtime detection and build execution for supported Python and Node.js apps.",
+  },
+  {
+    title: "Diagnose deployment failures",
+    status: "Available today",
+    live: true,
+    cmd: "diagnose: EADDRINUSE :3000 -> bind process.env.PORT",
+    description: "Inspect build and startup failures to isolate root causes before redeploying.",
+  },
+  {
+    title: "Run supported background services",
+    status: "In development",
+    live: false,
+    cmd: "worker: queue-processor -> continuous runtime",
+    description: "Execute long-running worker processes and scheduled tasks alongside web services.",
+  },
+  {
+    title: "Connect AI coding agents via MCP",
+    status: "In development",
+    live: false,
+    cmd: "mcp -> deploy_app() · scoped permissions active",
+    description: "Allow coding agents to deploy, read diagnostics, and verify endpoints via MCP.",
+  },
+];
+---
+
+<section id="use-cases" class="use-cases-section">
+  <div class="use-cases-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Use cases</span>
+      </div>
+      <h2 class="section-title">What can you do with Nixora?</h2>
+      <p class="section-subtitle">
+        CLI deployment and diagnosis run today; background services and MCP agent workflows are in development.
+      </p>
+    </div>
+
+    <div class="uc-shell" id="uc-explorer">
+      <div class="uc-ticker">
+        <span class="uc-ticker-dot" aria-hidden="true"></span>
+        <span class="uc-ticker-status" id="uc-ticker-status">Available today</span>
+        <code class="uc-ticker-cmd" id="uc-ticker-cmd">$ nixora deploy ./cursor-app -&gt; https://app.nixora.co.in</code>
+      </div>
+
+      <div class="uc-board">
+        {
+          useCases.map((item, idx) => (
+            <button
+              type="button"
+              class={`uc-cell ${idx === 0 ? "is-active" : ""}`}
+              data-uc-idx={idx}
+              data-uc-status={item.status}
+              data-uc-cmd={item.cmd}
+            >
+              <div class="uc-cell-top">
+                <span class="uc-status">
+                  <span class={`status-dot ${item.live ? "is-live" : ""}`} aria-hidden="true"></span>
+                  {item.status}
+                </span>
+              </div>
+              <h3 class="uc-title">{item.title}</h3>
+              <p class="uc-desc">{item.description}</p>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const shell = document.getElementById("uc-explorer");
+    if (!shell) return;
+    const cells = Array.from(shell.querySelectorAll<HTMLButtonElement>("[data-uc-idx]"));
+    const statusEl = document.getElementById("uc-ticker-status");
+    const cmdEl = document.getElementById("uc-ticker-cmd");
+    if (!cells.length) return;
+
+    let current = 0;
+    let locked = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    function setActive(idx: number) {
+      current = idx;
+      const target = cells[idx];
+      cells.forEach((c, i) => c.classList.toggle("is-active", i === idx));
+      if (statusEl && target?.dataset.ucStatus) statusEl.textContent = target.dataset.ucStatus;
+      if (cmdEl && target?.dataset.ucCmd) cmdEl.textContent = target.dataset.ucCmd;
+    }
+
+    cells.forEach((cell, idx) => {
+      cell.addEventListener("click", () => {
+        locked = true;
+        if (timer) clearInterval(timer);
+        setActive(idx);
+      });
+    });
+
+    setActive(0);
+    timer = setInterval(() => {
+      if (!locked) setActive((current + 1) % cells.length);
+    }, 2300);
+  })();
+</script>
+
+<style>
+  .use-cases-section {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .use-cases-container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.25rem;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .uc-shell {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .uc-ticker {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1.25rem;
+    background: #12151d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-wrap: wrap;
+  }
+
+  .uc-ticker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+
+  .uc-ticker-status {
+    font-size: 0.75rem;
+    color: #c4b5fd;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .uc-ticker-cmd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+  }
+
+  .uc-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .uc-cell {
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+  }
+
+  .uc-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .uc-cell:nth-last-child(-n+3) {
+    border-bottom: none;
+  }
+
+  .uc-cell.is-active {
+    background: rgba(167, 139, 250, 0.05);
+  }
+
+  .uc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: #64748b;
+  }
+
+  .status-dot.is-live {
+    background: #4ade80;
+  }
+
+  .uc-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  .uc-desc {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .uc-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .uc-cell:nth-child(3n) {
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .uc-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .uc-cell:nth-last-child(-n+3) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .uc-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .use-cases-section {
+      padding: 2.75rem 1.15rem;
+    }
+
+    .uc-board {
+      grid-template-columns: 1fr;
+    }
+
+    .uc-cell {
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .uc-cell:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

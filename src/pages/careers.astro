@@ -1,0 +1,299 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+
+interface OpenRole {
+  title: string;
+  team: string;
+  location: string;
+  type: string;
+  href: string;
+}
+
+// Add roles here when positions open; they will render automatically below.
+const openRoles: OpenRole[] = [];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://nixora.co.in/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Careers",
+      item: "https://nixora.co.in/careers/",
+    },
+  ],
+};
+---
+
+<InnerLayout
+  title="Nixora Careers | Open Roles & Team Updates"
+  description="Explore career opportunities at Nixora. Check current openings or learn where future roles will be posted as we build the operational layer for AI software and agents."
+  ogTitle="Careers at Nixora"
+  ogDescription="See current openings at Nixora. Future roles will be listed here as we grow."
+  jsonLd={breadcrumbSchema}
+>
+  <div class="careers-page">
+    <section class="careers-hero">
+      <div class="careers-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Careers</span>
+      </div>
+
+      <h1 class="careers-title">Join Nixora</h1>
+
+      <p class="careers-subtitle">
+        We're building the operational layer for AI-generated software and AI agents. Whenever new positions open, they will be posted directly on this page.
+      </p>
+    </section>
+
+    <section class="careers-openings" aria-labelledby="open-roles-heading">
+      <div class="openings-header">
+        <h2 id="open-roles-heading" class="openings-heading">Open positions</h2>
+        <span class="openings-count">{openRoles.length} open</span>
+      </div>
+
+      {
+        openRoles.length > 0 ? (
+          <div class="roles-list">
+            {openRoles.map((role) => (
+              <a href={role.href} class="role-row">
+                <div class="role-main">
+                  <span class="role-title">{role.title}</span>
+                  <span class="role-meta">
+                    {role.team} · {role.location} · {role.type}
+                  </span>
+                </div>
+                <span class="role-action" aria-hidden="true">View →</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="empty-roles-panel">
+            <p class="empty-roles-title">No open positions right now</p>
+            <p class="empty-roles-desc">
+              We don't have any active openings at the moment. As Nixora grows, new roles will appear here first.
+            </p>
+            <div class="empty-roles-actions">
+              <a href="/about/" class="careers-link-btn">Learn about Nixora</a>
+            </div>
+          </div>
+        )
+      }
+    </section>
+  </div>
+</InnerLayout>
+
+<style>
+  .careers-page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    box-sizing: border-box;
+  }
+
+  .careers-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .careers-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .careers-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .careers-subtitle {
+    margin: 0;
+    max-width: 620px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .careers-openings {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .openings-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .openings-heading {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .openings-count {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: #94a3b8;
+  }
+
+  .empty-roles-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .empty-roles-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .empty-roles-desc {
+    margin: 0;
+    max-width: 560px;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #94a3b8;
+  }
+
+  .empty-roles-actions {
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .careers-link-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .careers-link-btn:hover {
+    border-color: rgba(167, 139, 250, 0.45);
+    background: #161a24;
+  }
+
+  .careers-link-quiet {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 150ms ease-out;
+  }
+
+  .careers-link-quiet:hover {
+    color: #c4b5fd;
+  }
+
+  .roles-list {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .role-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+  }
+
+  .role-row:last-child {
+    border-bottom: none;
+  }
+
+  .role-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .role-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .role-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .role-meta {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .role-action {
+    font-size: 0.875rem;
+    color: #c4b5fd;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .careers-page {
+      padding: 3rem 1.15rem 4rem;
+      gap: 2.25rem;
+    }
+
+    .empty-roles-panel {
+      padding: 1.5rem;
+    }
+  }
+</style>

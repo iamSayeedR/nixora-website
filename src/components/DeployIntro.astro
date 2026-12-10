@@ -43,14 +43,17 @@ const capabilities = [
 ---
 
 <section class="deploy-section" id="deploy-intro">
-  <div class="deploy-tint"></div>
 
   <div class="deploy-container">
     <!-- Section intro -->
     <div class="deploy-intro">
+      <div class="deploy-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Deployment workflow · Web Dashboard &amp; MCP live · CLI in development</span>
+      </div>
+
       <h2>
-        It all starts with
-        <span class="deploy-accent"> nixora deploy.</span>
+        It starts with <span class="deploy-accent">nixora deploy</span>
       </h2>
 
       <p>
@@ -60,112 +63,90 @@ const capabilities = [
       </p>
     </div>
 
-    <!-- Terminal (wrapper: scroll ke saath rise ke liye) -->
-    <div class="deploy-mockup">
-      <div class="terminal" id="deploy-terminal">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-
-          <span class="terminal-label">nixora: bash</span>
+    <!-- Deployment Pipeline Visual (Animated, No Terminal Chrome) -->
+    <div class="pipeline-board" id="pipeline-board">
+      <!-- Left: Detected Project Spec -->
+      <div class="pipeline-pane">
+        <div class="pane-header">
+          <span class="pane-title">Detected project</span>
+          <span class="pane-badge">my-ai-app</span>
         </div>
 
-        <div class="terminal-grid">
-          <!-- Input -->
-          <div class="terminal-column terminal-input">
-            <p class="terminal-heading">Input</p>
-
-            <div class="terminal-content" id="cli-input-area">
-              <p class="terminal-step terminal-command">
-                <span class="terminal-primary">$</span>
-                ~/my-ai-app $ nixora deploy
-              </p>
-
-              <div class="terminal-input-lines">
-                {inputLines.map((line, index) => (
-                  <p class={`terminal-step terminal-input-${index}`}>
-                    {line}
-                  </p>
-                ))}
-              </div>
-
-              <div class="terminal-process">
-                <p class="terminal-step terminal-build-start">
-                  {processLines[0]}
-                </p>
-
-                <div class="terminal-progress-wrapper">
-                  <div class="terminal-progress-track">
-                    <div class="terminal-progress"></div>
-                  </div>
-                </div>
-
-                <p class="terminal-step terminal-build-complete">
-                  {processLines[1]}
-                </p>
-
-                <div class="terminal-process-lines">
-                  <p class="terminal-step terminal-provision">
-                    {processLines[2]}
-                  </p>
-
-                  <p class="terminal-step terminal-tls">
-                    {processLines[3]}
-                  </p>
-
-                  <p class="terminal-step terminal-routing">
-                    {processLines[4]}
-                  </p>
-                </div>
-              </div>
-            </div>
+        <div class="spec-list">
+          <div class="spec-row is-active" data-spec-row="0">
+            <span class="spec-key">Runtime</span>
+            <code class="spec-val">node@20</code>
           </div>
-
-          <!-- Output -->
-          <div class="terminal-column terminal-output">
-            <p class="terminal-heading">Output</p>
-
-            <div class="terminal-content" id="cli-output-area">
-              <div class="terminal-output-lines">
-                {outputLines.map((line, index) => (
-                  <p class={`terminal-step terminal-output-${index}`}>
-                    <span class="terminal-primary">✔</span>
-                    <span class="terminal-output-text">{line}</span>
-                  </p>
-                ))}
-              </div>
-
-              <div class="terminal-step terminal-live-url">
-                <p class="terminal-muted">LIVE URL</p>
-                <p class="terminal-url">
-                  https://my-app.nixora.co.in
-                </p>
-              </div>
-
-              <p class="terminal-step terminal-deployed-time terminal-muted">
-                deployed in 12.3s · managed by Nixora
-              </p>
-
-              <p class="terminal-step terminal-lifecycle">
-                <span class="terminal-primary">✔</span>
-                Nixora is now managing your app's lifecycle.
-              </p>
-            </div>
+          <div class="spec-row is-active" data-spec-row="1">
+            <span class="spec-key">Entry point</span>
+            <code class="spec-val">server.js</code>
           </div>
-
-          <!-- Terminal footer -->
-          <div class="terminal-footer">
-            <div class="terminal-footer-info">
-              <span class="terminal-primary">running</span>
-              <span>uptime: 100%</span>
-              <span>region: us-east-1</span>
-            </div>
-
-            <span>nixora-cli v0.1.0</span>
+          <div class="spec-row is-active" data-spec-row="2">
+            <span class="spec-key">Dependencies</span>
+            <code class="spec-val">62 packages</code>
           </div>
+          <div class="spec-row is-active" data-spec-row="3">
+            <span class="spec-key">Trigger</span>
+            <code class="spec-val">nixora deploy</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Automated Pipeline & Live Endpoint -->
+      <div class="pipeline-pane pipeline-pane-output">
+        <div class="pane-header">
+          <span class="pane-title">Automated pipeline</span>
+          <span class="pane-status is-live" data-pipeline-status>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Live</span>
+          </span>
+        </div>
+
+        <div class="stage-list">
+          <div class="stage-row is-done" data-stage-row="0">
+            <span class="stage-icon" aria-hidden="true">
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg class="icon-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <span class="icon-idle"></span>
+            </span>
+            <span class="stage-name">Container image built &amp; pushed</span>
+            <code class="stage-meta">8.4s</code>
+          </div>
+          <div class="stage-row is-done" data-stage-row="1">
+            <span class="stage-icon" aria-hidden="true">
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg class="icon-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <span class="icon-idle"></span>
+            </span>
+            <span class="stage-name">Isolated compute provisioned</span>
+            <code class="stage-meta">us-east-1</code>
+          </div>
+          <div class="stage-row is-done" data-stage-row="2">
+            <span class="stage-icon" aria-hidden="true">
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg class="icon-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <span class="icon-idle"></span>
+            </span>
+            <span class="stage-name">HTTPS &amp; TLS certificate issued</span>
+            <code class="stage-meta">Auto</code>
+          </div>
+        </div>
+
+        <div class="endpoint-strip is-live" data-endpoint-strip>
+          <span class="endpoint-label">Live URL</span>
+          <code class="endpoint-url">https://my-app.nixora.co.in</code>
         </div>
       </div>
     </div>
@@ -250,21 +231,22 @@ const capabilities = [
 </section>
 
 <script>
-  function setupDeployTerminal() {
+  function setupPipelineBoard() {
     const section = document.querySelector("#deploy-intro");
-    const terminal = document.querySelector("#deploy-terminal");
+    const board = document.querySelector("#pipeline-board");
+    if (!section || !board) return;
 
-    if (!section || !terminal) return;
-
-    // Cleanup previous instance if already initialized to avoid duplicate loops
-    if ((terminal as any)._terminalCleanup) {
-      (terminal as any)._terminalCleanup();
+    if ((board as any)._pipelineCleanup) {
+      (board as any)._pipelineCleanup();
     }
 
-    const steps = Array.from(terminal.querySelectorAll(".terminal-step"));
-    const progress = terminal.querySelector(".terminal-progress");
+    const specRows = Array.from(board.querySelectorAll<HTMLElement>("[data-spec-row]"));
+    const stageRows = Array.from(board.querySelectorAll<HTMLElement>("[data-stage-row]"));
+    const statusBadge = board.querySelector<HTMLElement>("[data-pipeline-status]");
+    const statusText = statusBadge?.querySelector<HTMLElement>(".status-text");
+    const endpointStrip = board.querySelector<HTMLElement>("[data-endpoint-strip]");
 
-    // Scroll reveal for capability cards and section elements
+    // Scroll reveal for capability cards
     const revealElements = section.querySelectorAll(".reveal");
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
@@ -283,12 +265,9 @@ const capabilities = [
     let animActive = false;
     let abortController: AbortController | null = null;
 
-    const sleep = (ms: number, signal: AbortSignal) => {
-      return new Promise<void>((resolve, reject) => {
-        if (signal.aborted) {
-          reject(new Error("aborted"));
-          return;
-        }
+    const sleep = (ms: number, signal: AbortSignal) =>
+      new Promise<void>((resolve, reject) => {
+        if (signal.aborted) return reject(new Error("aborted"));
         const timerId = window.setTimeout(() => {
           signal.removeEventListener("abort", onAbort);
           resolve();
@@ -299,67 +278,57 @@ const capabilities = [
         };
         signal.addEventListener("abort", onAbort, { once: true });
       });
+
+    const setStatus = (label: string, mode: "running" | "live") => {
+      if (!statusBadge || !statusText) return;
+      statusText.textContent = label;
+      statusBadge.classList.toggle("is-live", mode === "live");
+      statusBadge.classList.toggle("is-running", mode === "running");
     };
 
-    const resetSteps = () => {
-      steps.forEach((s) => s.classList.remove("is-visible"));
-      progress?.classList.remove("is-filled");
+    const setStage = (idx: number, state: "pending" | "running" | "done") => {
+      const row = stageRows[idx];
+      if (!row) return;
+      row.classList.remove("is-pending", "is-running", "is-done");
+      row.classList.add(`is-${state}`);
     };
 
-    const showStep = async (selector: string, duration: number, signal: AbortSignal) => {
-      const el = terminal.querySelector(selector);
-      if (el) el.classList.add("is-visible");
-      await sleep(duration, signal);
+    const resetBoard = () => {
+      specRows.forEach((r) => r.classList.remove("is-active"));
+      stageRows.forEach((_, idx) => setStage(idx, "pending"));
+      endpointStrip?.classList.remove("is-live");
+      setStatus("Scanning", "running");
     };
 
     const playSequence = async (signal: AbortSignal) => {
+      const stageLabels = ["Building", "Provisioning", "Issuing TLS"];
+      const stageDurations = [1100, 900, 800];
+
       while (!signal.aborted) {
-        resetSteps();
+        resetBoard();
         await sleep(350, signal);
 
-        // 1. $ ~/my-ai-app $ nixora deploy
-        await showStep(".terminal-command", 450, signal);
-
-        // 2. Scan lines
-        for (let i = 0; i < 4; i++) {
-          await showStep(`.terminal-input-${i}`, 220, signal);
+        // 1. Scan project specs
+        for (let i = 0; i < specRows.length; i++) {
+          specRows[i].classList.add("is-active");
+          await sleep(240, signal);
         }
 
-        // 3. Building container...
-        await showStep(".terminal-build-start", 250, signal);
-
-        // 4. Fill progress bar smoothly
-        progress?.classList.add("is-filled");
-        await sleep(1800, signal);
-
-        // 5. Image built complete
-        await showStep(".terminal-build-complete", 250, signal);
-
-        // 6. Provisioning compute...
-        await showStep(".terminal-provision", 250, signal);
-
-        // 7. Issuing TLS certificate...
-        await showStep(".terminal-tls", 250, signal);
-
-        // 8. Routing traffic...
-        await showStep(".terminal-routing", 250, signal);
-
-        // 9. Output checks
-        for (let i = 0; i < 3; i++) {
-          await showStep(`.terminal-output-${i}`, 280, signal);
+        // 2. Run pipeline stages sequentially
+        for (let i = 0; i < stageRows.length; i++) {
+          setStatus(stageLabels[i], "running");
+          setStage(i, "running");
+          await sleep(stageDurations[i], signal);
+          setStage(i, "done");
+          await sleep(180, signal);
         }
 
-        // 10. Live URL Card
-        await showStep(".terminal-live-url", 350, signal);
+        // 3. Live state
+        setStatus("Live", "live");
+        endpointStrip?.classList.add("is-live");
 
-        // 11. Deployed time
-        await showStep(".terminal-deployed-time", 250, signal);
-
-        // 12. Lifecycle confirmation
-        await showStep(".terminal-lifecycle", 350, signal);
-
-        // Hold complete view for 4.5 seconds so user can read everything comfortably
-        await sleep(4500, signal);
+        // Hold completed state so user can read
+        await sleep(4000, signal);
       }
     };
 
@@ -382,8 +351,7 @@ const capabilities = [
       animActive = false;
     };
 
-    // Check if initially in view
-    const rect = terminal.getBoundingClientRect();
+    const rect = board.getBoundingClientRect();
     if (rect.top < window.innerHeight + 100 && rect.bottom > -100) {
       isVisible = true;
       start();
@@ -392,29 +360,22 @@ const capabilities = [
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
-        if (isVisible) {
-          start();
-        } else {
-          stop();
-        }
+        if (isVisible) start();
+        else stop();
       },
-      {
-        threshold: 0.05,
-        rootMargin: "120px 0px 120px 0px",
-      }
+      { threshold: 0.1, rootMargin: "80px 0px 80px 0px" }
     );
+    observer.observe(board);
 
-    observer.observe(terminal);
-
-    (terminal as any)._terminalCleanup = () => {
+    (board as any)._pipelineCleanup = () => {
       stop();
       observer.disconnect();
       revealObserver.disconnect();
     };
   }
 
-  setupDeployTerminal();
-  document.addEventListener("astro:page-load", setupDeployTerminal);
+  setupPipelineBoard();
+  document.addEventListener("astro:page-load", setupPipelineBoard);
 </script>
 
 <style>
@@ -429,7 +390,7 @@ const capabilities = [
   .deploy-container {
     position: relative;
     width: 100%;
-    max-width: 1180px;
+    max-width: 1160px;
     margin: 0 auto;
     padding: 0;
     box-sizing: border-box;
@@ -441,17 +402,48 @@ const capabilities = [
     text-align: center;
   }
 
+  .deploy-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+
   .deploy-intro h2 {
     margin: 0;
-    color: #fff;
+    color: #f4f4f6;
     font-size: 1.875rem;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.04em;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
   }
 
   .deploy-accent {
-    color: var(--primary, #a78bfa);
+    font-family: "Fira Code", monospace;
+    font-size: 0.92em;
+    color: #c4b5fd;
+    white-space: nowrap;
+  }
+
+  .terminal-title {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #64748b;
   }
 
   .deploy-intro p {
@@ -460,6 +452,273 @@ const capabilities = [
     color: rgba(255, 255, 255, 0.65);
     font-size: 1rem;
     line-height: 1.75;
+  }
+
+  /* ── Pipeline Board (replaces terminal) ── */
+  .pipeline-board {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pipeline-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #0d0f14;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .pipeline-pane-output {
+    border-color: rgba(167, 139, 250, 0.22);
+    background: #101219;
+  }
+
+  .pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .pane-title {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .pane-badge {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .pane-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #c4b5fd;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .pane-status.is-live {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border-color: rgba(74, 222, 128, 0.2);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    transition: background-color 200ms ease;
+  }
+
+  .pane-status.is-live .status-dot {
+    background: #4ade80;
+  }
+
+  .spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    background: #10131b;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    opacity: 0.45;
+    transition: opacity 250ms ease, border-color 250ms ease, background-color 250ms ease;
+  }
+
+  .spec-row.is-active {
+    opacity: 1;
+    background: #12151d;
+    border-color: rgba(167, 139, 250, 0.2);
+  }
+
+  .spec-key {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .spec-val {
+    font-family: "Fira Code", monospace;
+    font-size: 0.8125rem;
+    color: #e2e8f0;
+    background: none;
+    padding: 0;
+    border: none;
+  }
+
+  .stage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .stage-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 8px;
+    background: #12151f;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: border-color 220ms ease, background-color 220ms ease, opacity 220ms ease;
+  }
+
+  .stage-row.is-pending {
+    opacity: 0.45;
+  }
+
+  .stage-row.is-running {
+    opacity: 1;
+    background: #161926;
+    border-color: rgba(167, 139, 250, 0.32);
+  }
+
+  .stage-row.is-done {
+    opacity: 1;
+    background: #141722;
+    border-color: rgba(74, 222, 128, 0.16);
+  }
+
+  .stage-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stage-icon .icon-check,
+  .stage-icon .icon-spin,
+  .stage-icon .icon-idle {
+    display: none;
+  }
+
+  .stage-row.is-pending .icon-idle {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #475569;
+  }
+
+  .stage-row.is-running .icon-spin {
+    display: block;
+    color: #a78bfa;
+    animation: pipeline-spin 0.9s linear infinite;
+  }
+
+  .stage-row.is-done .icon-check {
+    display: block;
+    color: #4ade80;
+  }
+
+  @keyframes pipeline-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-row.is-running .icon-spin {
+      animation: none;
+    }
+  }
+
+  .stage-name {
+    flex: 1;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    min-width: 0;
+  }
+
+  .stage-meta {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    background: none;
+    padding: 0;
+    border: none;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .stage-row.is-done .stage-meta {
+    opacity: 1;
+  }
+
+  .endpoint-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 0.45;
+    transition: opacity 250ms ease, background-color 250ms ease, border-color 250ms ease;
+  }
+
+  .endpoint-strip.is-live {
+    opacity: 1;
+    background: rgba(167, 139, 250, 0.06);
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .endpoint-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .endpoint-url {
+    font-family: "Fira Code", monospace;
+    font-size: 0.8125rem;
+    color: #c4b5fd;
+    background: none;
+    padding: 0;
+    border: none;
+    word-break: break-all;
+  }
+
+  @media (max-width: 820px) {
+    .pipeline-board {
+      grid-template-columns: 1fr;
+    }
   }
 
   .terminal {
@@ -531,8 +790,7 @@ const capabilities = [
     font-family: monospace;
     font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: -0.01em;
   }
 
   .terminal-content {
@@ -555,11 +813,11 @@ const capabilities = [
   }
 
   .terminal-step {
-    opacity: 0;
-    transform: translateY(4px);
+    opacity: 1;
+    transform: translateY(0);
     transition:
-      opacity 360ms ease-out,
-      transform 360ms ease-out;
+      opacity 240ms ease-out,
+      transform 240ms ease-out;
   }
 
   .terminal-step.is-visible {
@@ -814,6 +1072,8 @@ const capabilities = [
 
     .capability-content h3 {
       font-size: 1.125rem;
+      min-height: 2.75rem;
+      line-height: 1.35;
     }
 
     .capability-content p {

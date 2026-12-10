@@ -1,200 +1,350 @@
-
 ---
-const links = [
-  {
-    href: "/#early-access",
-    label: "Get early access",
-  },
-  {
-    href: "https://calendly.com/ceo-nixora/30min",
-    label: "Book a 15-min Call",
-    external: true,
-  },
-];
 ---
 
 <section class="product-hero">
-  <div class="hero-container">
-    <div class="hero-content">
-      <p class="hero-eyebrow">
-        Product Architecture
-      </p>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker-pill">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Product architecture</span>
+      </div>
 
       <h1 class="hero-heading">
-        One control plane.
-        <br />
-        <span>Every AI app and agent you build.</span>
+        One control plane for every AI app and agent you build
       </h1>
 
       <p class="hero-description">
-        Deployment and diagnosis are live today. Next: MCP access for AI
-        agents, multi-agent access with per-agent permissions, and a web
-        dashboard. Later: monitoring, autonomous scaling, governance, and
-        multi-agent system deployment.
+        Web dashboard, MCP access, and failure diagnosis are available today. In development: CLI workflows, AI Companion, and scoped permissions. Long-term: monitoring, optimization, and autonomous ops.
       </p>
 
-      <div class="hero-links">
-        {links.map((link) => (
-          <a
-            href={link.href}
-            class="hero-link"
-            target={link.external ? "_blank" : undefined}
-            rel={link.external ? "noopener noreferrer" : undefined}
+      <div class="hero-actions">
+        <a href="/early-access" class="shiny-cta">
+          <span>Get Early Access</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="cta-icon"
           >
-            {link.label}
-            <span class="link-arrow">→</span>
-          </a>
-        ))}
+            <path
+              d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="https://calendly.com/ceo-nixora/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="secondary-cta"
+          data-calendly
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Talk to the Founders</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-phases-panel" id="product-hero-phases" role="list" aria-label="Product rollout phases">
+      <div class="phase-progress-track" aria-hidden="true">
+        <div class="phase-progress-fill" id="product-phase-fill"></div>
+      </div>
+
+      <div class="phase-row is-active" role="listitem" data-phase-step="0">
+        <div class="phase-top">
+          <span class="phase-tag phase-tag-live">Available today</span>
+          <span class="phase-index">01</span>
+        </div>
+        <p class="phase-title">Web dashboard &amp; MCP access</p>
+        <p class="phase-desc">Zero-config containerization, HTTPS, agent MCP workflows, and root-cause diagnostics.</p>
+      </div>
+
+      <div class="phase-row" role="listitem" data-phase-step="1">
+        <div class="phase-top">
+          <span class="phase-tag phase-tag-next">In development</span>
+          <span class="phase-index">02</span>
+        </div>
+        <p class="phase-title">AI Companion &amp; scoped permissions</p>
+        <p class="phase-desc">Natural-language operational workflows, approval gates, and audit trails.</p>
+      </div>
+
+      <div class="phase-row" role="listitem" data-phase-step="2">
+        <div class="phase-top">
+          <span class="phase-tag">Long-term vision</span>
+          <span class="phase-index">03</span>
+        </div>
+        <p class="phase-title">Monitoring, optimization &amp; autonomous ops</p>
+        <p class="phase-desc">Continuous monitoring, autonomous remediation, governance, and multi-agent lifecycle control.</p>
       </div>
     </div>
   </div>
 </section>
 
+<script>
+  (() => {
+    const panel = document.getElementById("product-hero-phases");
+    if (!panel) return;
+    const rows = Array.from(panel.querySelectorAll<HTMLElement>("[data-phase-step]"));
+    const fill = document.getElementById("product-phase-fill");
+    if (!rows.length) return;
+
+    let current = 0;
+    let locked = false;
+    function setPhase(idx: number) {
+      current = idx;
+      rows.forEach((r, i) => r.classList.toggle("is-active", i === idx));
+      if (fill) fill.style.width = `${((idx + 1) / rows.length) * 100}%`;
+    }
+
+    rows.forEach((row, idx) => {
+      row.addEventListener("click", () => {
+        locked = true;
+        setPhase(idx);
+      });
+    });
+
+    setPhase(0);
+    setInterval(() => {
+      if (!locked) setPhase((current + 1) % rows.length);
+    }, 2400);
+  })();
+</script>
+
 <style>
   .product-hero {
     position: relative;
-    overflow: hidden;
-    padding: 5rem 2rem 8rem;
+    padding: 4.5rem 1.5rem 4rem;
   }
 
-  .hero-container {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 3.5rem;
     width: 100%;
-    max-width: 900px;
+    max-width: 1160px;
     margin: 0 auto;
   }
 
-  .hero-content {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    text-align: left;
+    min-width: 0;
   }
 
-  .hero-eyebrow,
-  .hero-heading,
-  .hero-description,
-  .hero-links {
-    opacity: 0;
-    animation: heroFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .hero-eyebrow {
+  .hero-kicker-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 0.5rem 1rem;
-    border: 1px solid rgb(125 87 239 / 35%);
-    border-radius: 999px;
-    background: rgb(125 87 239 / 9%);
-    color: rgb(255 255 255 / 85%);
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
     font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    animation-delay: 0s;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
   }
 
   .hero-heading {
-    max-width: 720px;
-    margin: 1.5rem auto 0;
-    color: #fff;
-    font-size: clamp(1.875rem, 4vw, 3rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.04em;
-    animation-delay: 0.1s;
-  }
-
-  .hero-heading span {
-    color: var(--primary, #a78bfa);
+    margin: 0;
+    color: #f4f4f6;
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
   .hero-description {
-    max-width: 760px;
-    margin: 1.5rem auto 0;
-    color: rgb(255 255 255 / 65%);
-    font-size: 1.125rem;
-    line-height: 1.8;
-    animation-delay: 0.2s;
+    max-width: 520px;
+    margin: 0;
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
-  .hero-links {
+  .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 2rem;
-    animation-delay: 0.3s;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
   }
 
-  .hero-link {
+  .hero-actions .shiny-cta {
     display: inline-flex;
     align-items: center;
-    color: rgb(255 255 255 / 75%);
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    color: #94a3b8;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 400;
     text-decoration: none;
-    transition: color 0.25s ease;
+    white-space: nowrap;
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
   }
 
-  .hero-link:hover {
-    color: var(--primary, #a78bfa);
+  .secondary-cta:hover {
+    color: #f4f4f6;
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
   }
 
-  .link-arrow {
-    margin-left: 0.375rem;
-    transition: transform 0.25s ease;
+  /* Right Column Phases Panel */
+  .hero-phases-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #0d0f14;
+    min-width: 0;
   }
 
-  .hero-link:hover .link-arrow {
-    transform: translateX(4px);
+  .phase-progress-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 0.15rem;
   }
 
-  @keyframes heroFade {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .phase-progress-fill {
+    height: 100%;
+    width: 33.33%;
+    background: #a78bfa;
+    transition: width 0.35s ease;
   }
 
-  @media (max-width: 640px) {
+  .phase-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    background: #12151d;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .phase-row.is-active {
+    border-color: rgba(167, 139, 250, 0.45);
+    background: rgba(167, 139, 250, 0.06);
+    transform: translateX(3px);
+  }
+
+  .phase-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .phase-tag {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #94a3b8;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .phase-tag-live {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border-color: rgba(74, 222, 128, 0.2);
+  }
+
+  .phase-tag-next {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.08);
+    border-color: rgba(167, 139, 250, 0.22);
+  }
+
+  .phase-index {
+    font-family: "Fira Code", monospace;
+    font-size: 0.72rem;
+    color: #64748b;
+  }
+
+  .phase-title {
+    margin: 0.15rem 0 0;
+    color: #f4f4f6;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .phase-desc {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 960px) {
     .product-hero {
-      padding: 6rem 1.25rem 4rem;
+      padding: 3.5rem 1.25rem 3rem;
     }
 
-    .hero-heading {
-      font-size: 1.875rem;
-    }
-
-    .hero-description {
-      font-size: 1rem;
-      line-height: 1.75;
-    }
-
-    .hero-links {
-      flex-direction: column;
-      gap: 1rem;
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-eyebrow,
-    .hero-heading,
-    .hero-description,
-    .hero-links {
-      opacity: 1;
-      animation: none;
-      transform: none;
+  @media (max-width: 480px) {
+    .product-hero {
+      padding: 3rem 1.15rem 2.5rem;
     }
 
-    .hero-link,
-    .link-arrow {
-      transition: none;
+    .hero-actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-actions a {
+      width: 100%;
+      box-sizing: border-box;
     }
   }
 </style>

@@ -5,75 +5,649 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nixora.co.in" },
-    { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://nixora.co.in/terms" }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nixora.co.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://nixora.co.in/terms/" }
   ]
 };
+
+const keyPrinciples = [
+  {
+    num: "01",
+    title: "100% Code Ownership",
+    desc: "You retain full ownership of all source code, software, AI prompts, and application assets deployed through Nixora. We claim zero proprietary rights in your intellectual property."
+  },
+  {
+    num: "02",
+    title: "Developer Preview Status",
+    desc: "Our CLI and cloud platform are currently in private developer preview. While we maintain rigorous reliability standards, formal enterprise SLAs do not apply during early access."
+  },
+  {
+    num: "03",
+    title: "Acceptable Use & Safety",
+    desc: "Nixora compute resources may not be used for malicious payloads, DDoS activities, unauthorized crypto-mining, or security vulnerability exploits against third parties."
+  }
+];
+
+const sections = [
+  {
+    id: "acceptance",
+    num: "01",
+    title: "Acceptance of Terms",
+    content: `
+      <p>By downloading, installing, or executing the Nixora Command Line Interface (<code>nixora-cli</code>), creating an account, requesting early access, or accessing our managed deployment control plane, you agree to be bound by these Terms of Service ("Terms").</p>
+      <p>If you are accepting these Terms on behalf of an organization, company, or other legal entity, you represent and warrant that you have the authority to bind such entity to these Terms. If you do not agree to all terms and conditions set forth herein, you must immediately discontinue use of the Nixora CLI and cloud services.</p>
+    `
+  },
+  {
+    id: "services",
+    num: "02",
+    title: "Description of Services",
+    content: `
+      <p>Nixora provides an AI-native operational control plane and developer tooling designed to automate the lifecycle of software applications and autonomous AI agents. Core services include:</p>
+      <ul>
+        <li><strong>Automated Runtime Containerization:</strong> Intelligent inspection of project manifests (such as <code>package.json</code>, <code>requirements.txt</code>, and <code>go.mod</code>) and automated synthesis of isolated OCI container runtimes.</li>
+        <li><strong>Managed Ingress & Edge Routing:</strong> Automatic port binding, reverse proxy routing, and public TLS/SSL certificate issuance.</li>
+        <li><strong>Operational Diagnostics:</strong> Automated log analysis and deployment error root-cause diagnosis via <code>nixora diagnose</code>.</li>
+        <li><strong>Persistent Agent Compute:</strong> Long-running container environments supporting bidirectional WebSockets and autonomous agent loops.</li>
+      </ul>
+      <p>Nixora reserves the right to modify, upgrade, or deprecate features within the service to improve operational stability and performance.</p>
+    `
+  },
+  {
+    id: "early-access",
+    num: "03",
+    title: "Developer Preview & Early Access",
+    content: `
+      <p>Nixora is currently offered in a private developer preview. By participating in the early access program, you acknowledge and agree that:</p>
+      <ul>
+        <li>Features and CLI interfaces may undergo breaking changes, deprecation, or refactoring as we harden the core architecture.</li>
+        <li>Infrastructure availability is provided on an experimental "as is" and "as available" basis without formal Service Level Agreements (SLAs).</li>
+        <li>Nixora may enforce rate limits, concurrent build caps, or compute quotas to ensure fair allocation across early preview participants.</li>
+        <li>Feedback, error reports, and feature suggestions submitted by you may be used by Nixora to refine the product without obligation or compensation.</li>
+      </ul>
+    `
+  },
+  {
+    id: "acceptable-use",
+    num: "04",
+    title: "Acceptable Use Policy",
+    content: `
+      <p>You agree to use Nixora's infrastructure strictly for lawful software and AI agent development and deployment purposes. You must not use, attempt to use, or facilitate the use of Nixora to:</p>
+      <ul>
+        <li>Deploy, host, or distribute malware, spyware, trojans, ransomware, or malicious worms.</li>
+        <li>Conduct cryptocurrency mining, distributed hashing operations, or unauthorized automated traffic generation.</li>
+        <li>Perform denial-of-service (DDoS) attacks, unauthorized network port scanning, or vulnerability penetration testing against third-party systems without documented authorization.</li>
+        <li>Bypass, disable, or tamper with compute quotas, network firewalls, or tenant isolation boundaries.</li>
+        <li>Violate any applicable national or international laws, export control regulations, or third-party intellectual property rights.</li>
+      </ul>
+      <p>Nixora reserves the right to suspend or terminate any deployment or account found violating this Acceptable Use Policy immediately and without prior notice.</p>
+    `
+  },
+  {
+    id: "intellectual-property",
+    num: "05",
+    title: "Intellectual Property & Ownership",
+    content: `
+      <p><strong>Customer Workloads:</strong> You retain complete, exclusive ownership of all source code, binary assets, AI prompts, configuration files, and application data deployed to or processed by Nixora. Nixora acquires no ownership rights, patent interests, or proprietary claims in your applications.</p>
+      <p><strong>Nixora Platform:</strong> Nixora and its licensors retain all right, title, and interest in and to the Nixora CLI binary, control plane orchestration engines, edge ingress infrastructure, user interfaces, documentation, trademarks, and logos.</p>
+      <p><strong>Telemetry & Aggregated Metrics:</strong> Nixora may collect anonymized, aggregated operational metrics (such as build duration, error codes, and container exit status) strictly for diagnosing system faults and improving platform performance.</p>
+    `
+  },
+  {
+    id: "quotas-billing",
+    num: "06",
+    title: "Resource Quotas & Billing",
+    content: `
+      <p>During the private developer preview, basic compute and deployment allocations are provided free of charge subject to fair-use thresholds. Nixora reserves the right to:</p>
+      <ul>
+        <li>Establish quotas on concurrent running containers, bandwidth transfer, and ephemeral storage.</li>
+        <li>Hibernate or spin down inactive containers after designated periods of idle network traffic.</li>
+        <li>Introduce commercial paid tiers and enterprise usage plans upon commercial launch, with advance notice provided to all registered users.</li>
+      </ul>
+    `
+  },
+  {
+    id: "disclaimers",
+    num: "07",
+    title: "Warranty Disclaimers & Limitation of Liability",
+    content: `
+      <p>TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE LAW, THE NIXORA CLI AND MANAGED SERVICES ARE PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
+      <p>IN NO EVENT SHALL NIXORA, ITS FOUNDERS, DIRECTORS, EMPLOYEES, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, DATA, USE, GOODWILL, OR BUSINESS INTERRUPTION, ARISING OUT OF OR IN CONNECTION WITH YOUR ACCESS TO OR INABILITY TO USE THE SERVICES.</p>
+    `
+  },
+  {
+    id: "governing-law",
+    num: "08",
+    title: "Governing Law & Dispute Resolution",
+    content: `
+      <p>These Terms shall be governed by and construed in accordance with the laws of India, without regard to its conflict of law principles. Any dispute, claim, or controversy arising out of or relating to these Terms or the breach thereof shall be subject to the exclusive jurisdiction of the competent courts located in Hyderabad, Telangana, India.</p>
+    `
+  },
+  {
+    id: "contact",
+    num: "09",
+    title: "Modifications & Legal Contact",
+    content: `
+      <p>We may update these Terms periodically to reflect changes in our infrastructure, regulatory requirements, or platform capabilities. Material revisions will be reflected by updating the "Last updated" date at the top of this document.</p>
+      <p>If you have any questions, legal notices, or compliance inquiries regarding these Terms of Service, please reach out directly to:</p>
+      <div class="legal-contact-box">
+        <strong>Nixora Legal & Architecture</strong><br />
+        Attn: Sayeed Rizwan (Founder)<br />
+        Email: <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a><br />
+        Website: <a href="https://nixora.co.in" class="legal-email-link">https://nixora.co.in</a>
+      </div>
+    `
+  }
+];
 ---
 
-<InnerLayout title="Terms of Service | Nixora" description="Nixora Terms of Service. Terms governing the use of Nixora CLI, managed services, and early access platform." jsonLd={breadcrumbSchema}>
+<InnerLayout
+  title="Nixora Terms of Service | Platform & Usage Terms"
+  description="Review the terms governing access to and use of Nixora's website, platform and services, including user responsibilities and acceptable use."
+  ogTitle="Nixora Terms of Service"
+  ogDescription="Understand the terms, conditions and responsibilities associated with using Nixora."
+  jsonLd={breadcrumbSchema}
+>
+  <div class="terms-page">
 
-  <div style="padding:4rem 2rem 4rem;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem;">
-    
-    <div>
-      <div style="font-size:0.72rem;color:#a78bfa;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;margin-bottom:0.75rem;font-family:'Fira Code',monospace;">Legal</div>
-      <h1 class="section-headline">Terms of <span class="accent">Service</span></h1>
-      <p style="font-size:0.875rem;color:#71717a;margin-top:0.75rem;font-family:'Fira Code',monospace;">Last updated: August 2026</p>
-    </div>
+    <!-- Header -->
+    <header class="terms-header">
+      <div class="terms-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Legal Agreement</span>
+      </div>
 
-    <div style="display:flex;flex-direction:column;gap:2rem;color:#a1a1aa;font-size:0.95rem;line-height:1.8;">
-      
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">1. Acceptance of Terms</h2>
-        <p style="margin:0;">
-          By installing the Nixora CLI (<code style="font-family:'Fira Code',monospace;color:#a78bfa;background:rgba(167,139,250,0.08);padding:1px 5px;border-radius:3px;">nixora-cli</code>), accessing our website, or using our managed deployment control plane, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our CLI or services.
+      <h1 class="terms-headline">Terms of Service</h1>
+
+      <p class="terms-subhead">
+        Terms governing the use of the Nixora CLI, cloud control plane, and developer preview infrastructure for AI-generated applications and autonomous agents.
+      </p>
+
+      <div class="terms-meta-row">
+        <span class="meta-tag">Last updated: August 2026</span>
+        <span class="meta-sep">/</span>
+        <span class="meta-tag">Version 1.2</span>
+        <span class="meta-sep">/</span>
+        <span class="meta-tag">Jurisdiction: India</span>
+      </div>
+    </header>
+
+    <!-- Key Principles Bento -->
+    <section class="principles-section" aria-label="Key terms summary">
+      <div class="section-lead">
+        <span class="section-kicker">AT A GLANCE</span>
+        <h2 class="section-title">Core Commitments & Developer Rights</h2>
+      </div>
+
+      <div class="principles-grid">
+        {keyPrinciples.map((item) => (
+          <div class="principle-card">
+            <span class="principle-num">{item.num}</span>
+            <h3 class="principle-title">{item.title}</h3>
+            <p class="principle-desc">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Table of Contents Navigation -->
+    <nav class="toc-nav" aria-label="Terms table of contents">
+      <span class="toc-label">SECTIONS:</span>
+      <div class="toc-links">
+        {sections.map((s) => (
+          <a href={`#${s.id}`} class="toc-link">
+            <span class="toc-num">{s.num}</span>
+            <span>{s.title}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <!-- Main Terms Clauses -->
+    <section class="terms-content" aria-label="Terms of service clauses">
+      {sections.map((s) => (
+        <article class="terms-clause" id={s.id}>
+          <div class="clause-header">
+            <span class="clause-num">{s.num}</span>
+            <h2 class="clause-title">{s.title}</h2>
+          </div>
+          <div class="clause-body" set:html={s.content} />
+        </article>
+      ))}
+    </section>
+
+    <!-- Privacy Cross-Link Card -->
+    <section class="related-legal-card">
+      <div class="related-legal-content">
+        <span class="related-legal-kicker">DATA PROTECTION & PRIVACY</span>
+        <h3 class="related-legal-title">Review the Nixora Privacy Policy</h3>
+        <p class="related-legal-desc">
+          Learn how Nixora collects, isolates, and protects deployment metadata and account information across our CLI and cloud infrastructure.
         </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">2. Description of Service</h2>
-        <p style="margin:0;">
-          Nixora provides a developer CLI tool and managed infrastructure platform designed to automate containerization, deployment, HTTPS provisioning, and lifecycle management for AI-generated applications.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">3. Account & Early Access</h2>
-        <p style="margin:0;">
-          Access to Nixora early tester builds, waitlists, and managed compute infrastructure is provided on an invitation and availability basis. You are responsible for maintaining the security of your authentication tokens and deployment environments.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">4. Acceptable Use</h2>
-        <p style="margin:0;">
-          You agree not to use Nixora services to deploy malicious software, execute unauthorized data mining, perform distributed denial-of-service (DDoS) attacks, or violate any applicable laws or third-party rights.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">5. Intellectual Property</h2>
-        <p style="margin:0;">
-          You retain full ownership of all source code, software, and application assets generated by you or your AI coding agents. Nixora retains all rights, titles, and interests in the Nixora CLI, infrastructure orchestration engine, brand assets, and platform services.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">6. Disclaimers & Limitation of Liability</h2>
-        <p style="margin:0;">
-          During early access and pre-release phases, Nixora services are provided on an "as is" and "as available" basis without warranties of any kind, express or implied. Nixora shall not be liable for any indirect, incidental, or consequential damages resulting from platform downtime or data loss.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">7. Contact Information</h2>
-        <p style="margin:0;">
-          If you have questions regarding these Terms of Service, please contact us at <a href="mailto:ceo@nixora.co.in" style="color:#a78bfa;text-decoration:none;">ceo@nixora.co.in</a>.
-        </p>
-      </section>
-
-    </div>
+      </div>
+      <a href="/privacy/" class="btn-legal-action">
+        <span>Read Privacy Policy</span>
+        <span class="arrow-symbol">→</span>
+      </a>
+    </section>
 
   </div>
-
 </InnerLayout>
+
+<style>
+  .terms-page {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  /* Header */
+  .terms-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .terms-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .terms-headline {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .terms-subhead {
+    max-width: 680px;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .terms-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+    font-family: 'Fira Code', monospace;
+  }
+
+  .meta-sep {
+    color: #334155;
+  }
+
+  /* Principles Section */
+  .principles-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .section-lead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .section-kicker {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #a78bfa;
+    text-transform: uppercase;
+    font-family: 'Fira Code', monospace;
+  }
+
+  .section-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .principle-card {
+    background: #0e1117;
+    border: 1px solid #1e2430;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .principle-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 4px;
+    padding: 0.15rem 0.45rem;
+    align-self: flex-start;
+  }
+
+  .principle-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .principle-desc {
+    font-size: 0.8438rem;
+    line-height: 1.6;
+    color: #8b9bb4;
+    margin: 0;
+  }
+
+  /* Table of Contents */
+  .toc-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    background: #0b0d13;
+    border: 1px solid #1c2230;
+    border-radius: 10px;
+  }
+
+  .toc-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.05em;
+    margin-right: 0.5rem;
+  }
+
+  .toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .toc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.55rem;
+    background: #141824;
+    border: 1px solid #202738;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+
+  .toc-link:hover {
+    background: #1e2436;
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #c4b5fd;
+  }
+
+  .toc-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6875rem;
+    color: #a78bfa;
+    font-weight: 600;
+  }
+
+  /* Main Clauses */
+  .terms-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .terms-clause {
+    background: #0e1117;
+    border: 1px solid #1e2430;
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .clause-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #1a202c;
+  }
+
+  .clause-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .clause-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .clause-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 0.9063rem;
+    line-height: 1.75;
+    color: #8b9bb4;
+  }
+
+  :global(.clause-body p) {
+    margin: 0;
+  }
+
+  :global(.clause-body strong) {
+    color: #e2e8f0;
+  }
+
+  :global(.clause-body ul) {
+    margin: 0.35rem 0 0;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    list-style-type: disc;
+  }
+
+  :global(.clause-body li) {
+    color: #8b9bb4;
+    line-height: 1.7;
+    padding-left: 0.25rem;
+  }
+
+  :global(.clause-body li::marker) {
+    color: #a78bfa;
+  }
+
+  /* Embedded code styling */
+  :global(.clause-body code) {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8125rem;
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.1);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    white-space: nowrap;
+  }
+
+  /* Contact Box */
+  :global(.legal-contact-box) {
+    background: #080a0f;
+    border: 1px solid #1c2233;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin-top: 0.5rem;
+  }
+
+  :global(.legal-email-link) {
+    color: #a78bfa;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+
+  :global(.legal-email-link:hover) {
+    color: #c4b5fd;
+  }
+
+  /* Related Legal Card */
+  .related-legal-card {
+    background: #0e1117;
+    border: 1px solid #1e2430;
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .related-legal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 600px;
+  }
+
+  .related-legal-kicker {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #a78bfa;
+    letter-spacing: 0.05em;
+  }
+
+  .related-legal-title {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .related-legal-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #8b9bb4;
+    margin: 0;
+  }
+
+  .btn-legal-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.25rem;
+    background: #161b26;
+    border: 1px solid #242c3d;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .btn-legal-action:hover {
+    background: #1e2433;
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #c4b5fd;
+  }
+
+  .arrow-symbol {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-legal-action:hover .arrow-symbol {
+    transform: translateX(3px);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .terms-page {
+      padding: 2.5rem 1rem 4rem;
+      gap: 2.5rem;
+    }
+
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .terms-clause {
+      padding: 1.5rem;
+    }
+
+    .related-legal-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .btn-legal-action {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

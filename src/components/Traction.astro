@@ -1,15 +1,21 @@
 ---
 const stats = [
   {
-    value: "65",
-    target: "65",
+    value: "100",
+    target: "100",
     label: "CLI Installs",
     color: "#a78bfa",
   },
   {
-    value: "47",
-    target: "47",
-    label: "Real Deployments",
+    value: "64",
+    target: "64",
+    label: "Deployments",
+    color: "#a78bfa",
+  },
+  {
+    value: "12",
+    target: "12",
+    label: "Returning Users",
     color: "#a78bfa",
   },
   {
@@ -29,27 +35,19 @@ const stats = [
 ---
 
 <section id="traction" class="traction-section">
-  <div class="traction-tint"></div>
-
   <div class="traction-container">
     <p class="traction-caption">
-      Building since September 2026 · CLI launched August 2026
+      Historical snapshot (August 2026) · Building since July 2026 · CLI launched August 2026
     </p>
 
-    <!-- Rise: global script. Fade + blur: niche wali script. -->
     <div class="traction-grid traction-mockup">
       {stats.map((stat) => (
         <div class="stat-card" data-no-anim>
-          {stat.label === "Early Access Signups" && (
-            <div class="stat-highlight-sweep"></div>
-          )}
-
           <div class="stat-number-wrap">
             <div
               class="stat-number"
               data-target={stat.target}
               data-suffix={stat.suffix || ""}
-              style={`color: ${stat.color}`}
             >
               {stat.value}
             </div>
@@ -167,67 +165,57 @@ const stats = [
   }
 
   .traction-tint {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 60% 40% at 50% 100%,
-      rgba(139, 92, 246, 0.06),
-      transparent 65%
-    );
-    pointer-events: none;
+    display: none;
   }
 
   .traction-container {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1150px;
+    max-width: 1160px;
     margin: 0 auto;
   }
 
   .traction-caption {
-    margin: 0 0 3rem;
-    color: #52525b;
-    font-size: 0.72rem;
-    font-weight: 700;
-    line-height: 1.7;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    margin: 0 0 2.5rem;
+    color: #71717a;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
   }
 
   .traction-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1px;
     width: 100%;
     overflow: hidden;
-    border: 1px solid #1f1f1f;
-    border-radius: 14px;
-    background: #1f1f1f;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
   }
 
   .stat-card {
     position: relative;
-    isolation: isolate;
     min-width: 0;
-    min-height: 190px;
-    padding: 2rem 1rem;
+    min-height: 160px;
+    padding: 1.75rem 1rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    background: #111;
-    transition: background 0.25s ease;
+    gap: 0.75rem;
+    background: #0f1015;
+    transition: background 150ms ease;
   }
 
   .stat-card:hover {
-    background: #141414;
+    background: #13151c;
   }
 
   .stat-number-wrap {
-    min-height: 76px;
+    min-height: 60px;
     width: 100%;
     display: flex;
     align-items: center;
@@ -235,66 +223,21 @@ const stats = [
   }
 
   .stat-number {
-    font-size: clamp(1.75rem, 3vw, 2.2rem);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.04em;
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
+    color: #f4f4f6;
   }
 
   .stat-label {
     max-width: 180px;
-    color: #71717a;
-    font-size: 0.72rem;
-    font-weight: 700;
-    line-height: 1.6;
-    letter-spacing: 0.1em;
-  }
-
-  /* Early Access Highlight */
-
-  .stat-highlight-sweep {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border: 1px solid transparent;
-    border-radius: inherit;
-    background:
-      linear-gradient(
-        120deg,
-        transparent 20%,
-        rgba(167, 139, 250, 0.35),
-        transparent 80%
-      ) border-box;
-    background-size: 200% 100%;
-    background-position: 200% 0;
-    animation: stat-highlight-sweep 4.5s linear infinite;
-    z-index: 0;
-  }
-
-  .stat-card:has(.stat-highlight-sweep) {
-    background-color: rgba(125, 87, 239, 0.06);
-  }
-
-  .stat-card > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .stat-card .stat-highlight-sweep {
-    position: absolute;
-    z-index: 0;
-  }
-
-  @keyframes stat-highlight-sweep {
-    from {
-      background-position: 200% 0;
-    }
-
-    to {
-      background-position: -200% 0;
-    }
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
   }
 
   @media (min-width: 640px) {

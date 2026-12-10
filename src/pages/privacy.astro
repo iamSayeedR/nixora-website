@@ -5,78 +5,645 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nixora.co.in" },
-    { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://nixora.co.in/privacy" }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nixora.co.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://nixora.co.in/privacy/" }
   ]
 };
+
+const keyPrinciples = [
+  {
+    num: "01",
+    title: "Zero Model Training",
+    desc: "Your source code, proprietary algorithms, and AI agent prompts are NEVER used to train, fine-tune, or evaluate foundation AI models or third-party datasets."
+  },
+  {
+    num: "02",
+    title: "Isolated Container Compute",
+    desc: "All application containers, runtime environments, and environment variables are encrypted at rest with AES-256 and isolated within dedicated multi-tenant boundaries."
+  },
+  {
+    num: "03",
+    title: "Anonymized Telemetry",
+    desc: "CLI telemetry is strictly anonymized and restricted to operational execution metrics (build duration, command exit codes) to diagnose runtime crashes."
+  }
+];
+
+const sections = [
+  {
+    id: "collection",
+    num: "01",
+    title: "Information We Collect",
+    content: `
+      <p>Nixora collects operational and contact data strictly necessary to deliver, maintain, and optimize our CLI tool and managed cloud control plane:</p>
+      <ul>
+        <li><strong>Account & Contact Data:</strong> Name, work email address, and authentication identifiers provided when requesting private developer preview access or joining waitlists.</li>
+        <li><strong>Deployment Metadata:</strong> Programming language versions, dependency manifests (such as <code>package.json</code>, <code>requirements.txt</code>, and <code>go.mod</code>), port configurations, and runtime build logs required to synthesize isolated OCI containers and issue HTTPS certificates.</li>
+        <li><strong>CLI Diagnostics & Telemetry:</strong> Anonymized command invocation statistics (such as execution duration, target OS, and non-zero exit codes from <code>nixora deploy</code> and <code>nixora diagnose</code>) used to identify build failures and optimize deployment velocity.</li>
+        <li><strong>What We Never Collect:</strong> Nixora never reads or accesses files outside your specified project root, never inspects your personal git credentials, and never records your web browsing history.</li>
+      </ul>
+    `
+  },
+  {
+    id: "code-privacy",
+    num: "02",
+    title: "AI Workloads & Code Privacy",
+    content: `
+      <p>We recognize that applications deployed through Nixora often embody proprietary architectures and novel AI agent workflows. We adhere to strict code privacy commitments:</p>
+      <ul>
+        <li><strong>No Model Training:</strong> Nixora does NOT use your source code, container images, configuration parameters, or agent communication logs to train or fine-tune artificial intelligence models.</li>
+        <li><strong>Confidentiality:</strong> Your code is accessed by automated build workers solely for the mechanical process of containerization, static dependency resolution, and runtime deployment.</li>
+        <li><strong>Encrypted Transport:</strong> All code payloads transmitted between the Nixora CLI and our cloud build infrastructure are encrypted in transit using industry-standard TLS 1.3.</li>
+      </ul>
+    `
+  },
+  {
+    id: "data-usage",
+    num: "03",
+    title: "How We Use Your Information",
+    content: `
+      <p>Collected data is utilized strictly for direct operational and infrastructure purposes:</p>
+      <ul>
+        <li>Synthesizing optimized container runtimes and provisioning dedicated edge ingress with automated SSL/TLS certificates.</li>
+        <li>Executing automated deployment diagnostics via <code>nixora diagnose</code> to pinpoint root causes when application containers crash.</li>
+        <li>Enforcing security boundaries, preventing malicious payloads (such as cryptocurrency miners or unauthorized vulnerability scanners), and maintaining cluster health.</li>
+        <li>Transmitting transactional service notifications, including security advisories, early access invitations, and critical infrastructure updates.</li>
+      </ul>
+    `
+  },
+  {
+    id: "secrets-security",
+    num: "04",
+    title: "Secrets Management & Infrastructure Security",
+    content: `
+      <p>Deploying AI software and autonomous agents requires managing sensitive third-party API credentials (such as model provider keys and database connection strings). We enforce defense-in-depth security controls:</p>
+      <ul>
+        <li><strong>Encryption at Rest:</strong> Environment variables, API tokens, and secret parameters are encrypted at rest using industry-standard AES-256 encryption.</li>
+        <li><strong>Kernel Isolation:</strong> Application workloads execute within hardened, isolated container namespaces with restricted Linux capabilities, preventing inter-tenant memory access.</li>
+        <li><strong>Access Control:</strong> Administrative access to cloud infrastructure is gated by strict multi-factor authentication and audited role-based access control (RBAC).</li>
+      </ul>
+    `
+  },
+  {
+    id: "third-parties",
+    num: "05",
+    title: "Third-Party Sub-Processors",
+    content: `
+      <p>Nixora partners with trusted enterprise cloud infrastructure providers to host compute clusters, execute DNS routing, and provision public SSL certificates. All sub-processors are vetted for SOC 2 or ISO 27001 compliance.</p>
+      <p><strong>We do not sell, rent, monetize, or trade your personal information or customer source code to advertisers, data brokers, or third parties under any circumstances.</strong></p>
+    `
+  },
+  {
+    id: "data-retention",
+    num: "06",
+    title: "Data Retention & Automated Purging",
+    content: `
+      <p>We adhere to principle-based data minimization and automated retention schedules:</p>
+      <ul>
+        <li><strong>Build Logs & Telemetry:</strong> Ephemeral build logs and terminal output streams are automatically purged after 30 days.</li>
+        <li><strong>Runtime Logs:</strong> Active container runtime logs are retained in rolling memory buffers while your application is active and purged upon container teardown.</li>
+        <li><strong>Account Deletion:</strong> Upon receiving an account termination request, all associated deployment records, container images, and metadata are permanently expunged within 30 days.</li>
+      </ul>
+    `
+  },
+  {
+    id: "user-rights",
+    num: "07",
+    title: "Your Rights & Data Subject Requests",
+    content: `
+      <p>Regardless of your geographic jurisdiction, Nixora affords all developers full control over their personal and deployment data in accordance with global privacy frameworks (including GDPR, CCPA, and India's Digital Personal Data Protection Act):</p>
+      <ul>
+        <li><strong>Right to Access & Portability:</strong> You may request a machine-readable export of all contact records and account metadata held by Nixora.</li>
+        <li><strong>Right to Rectification:</strong> You may correct inaccurate or outdated profile information.</li>
+        <li><strong>Right to Erasure:</strong> You may request the permanent deletion of your account and all associated deployment artifacts.</li>
+      </ul>
+      <p>To exercise any of these rights, email us directly at <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a> with the subject line <em>Data Subject Request</em>.</p>
+    `
+  },
+  {
+    id: "contact",
+    num: "08",
+    title: "Privacy Inquiries & Legal Contact",
+    content: `
+      <p>We may update this Privacy Policy periodically to reflect technological advancements, regulatory changes, or expanded platform capabilities. Any material updates will be noted by revising the "Last updated" date at the top of this document.</p>
+      <p>For privacy inquiries, security disclosures, or compliance requests, please contact our team directly:</p>
+      <div class="legal-contact-box">
+        <strong>Nixora Privacy & Security</strong><br />
+        Attn: Sayeed Rizwan (Founder)<br />
+        Email: <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a><br />
+        Website: <a href="https://nixora.co.in" class="legal-email-link">https://nixora.co.in</a>
+      </div>
+    `
+  }
+];
 ---
 
-<InnerLayout title="Privacy Policy | Nixora" description="Nixora Privacy Policy. How we collect, use, and protect your data across our CLI and cloud platform." jsonLd={breadcrumbSchema}>
+<InnerLayout
+  title="Nixora Privacy Policy | Data Protection & Privacy"
+  description="Understand how Nixora collects, uses, stores and protects information when you access its website, platform and related services."
+  ogTitle="Nixora Privacy Policy"
+  ogDescription="Learn about Nixora's approach to user information, data handling, privacy and protection."
+  jsonLd={breadcrumbSchema}
+>
+  <div class="privacy-page">
 
-  <div style="padding:4rem 2rem 4rem;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem;">
-    
-    <div>
-      <div style="font-size:0.72rem;color:#a78bfa;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;margin-bottom:0.75rem;font-family:'Fira Code',monospace;">Legal</div>
-      <h1 class="section-headline">Privacy <span class="accent">Policy</span></h1>
-      <p style="font-size:0.875rem;color:#71717a;margin-top:0.75rem;font-family:'Fira Code',monospace;">Last updated: August 2026</p>
-    </div>
+    <!-- Header -->
+    <header class="privacy-header">
+      <div class="privacy-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Privacy & Data Protection</span>
+      </div>
 
-    <div style="display:flex;flex-direction:column;gap:2rem;color:#a1a1aa;font-size:0.95rem;line-height:1.8;">
-      
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">1. Information We Collect</h2>
-        <p style="margin:0;">
-          Nixora collects information necessary to deliver and improve our CLI tool and managed cloud infrastructure:
+      <h1 class="privacy-headline">Privacy Policy</h1>
+
+      <p class="privacy-subhead">
+        How Nixora collects, isolates, and protects customer code, deployment metadata, and telemetry across our CLI and cloud infrastructure.
+      </p>
+
+      <div class="privacy-meta-row">
+        <span class="meta-tag">Last updated: August 2026</span>
+        <span class="meta-sep">/</span>
+        <span class="meta-tag">Version 1.2</span>
+        <span class="meta-sep">/</span>
+        <span class="meta-tag">Scope: Global Platform</span>
+      </div>
+    </header>
+
+    <!-- Key Principles Bento -->
+    <section class="principles-section" aria-label="Key privacy principles">
+      <div class="section-lead">
+        <span class="section-kicker">AT A GLANCE</span>
+        <h2 class="section-title">Core Privacy & Security Commitments</h2>
+      </div>
+
+      <div class="principles-grid">
+        {keyPrinciples.map((item) => (
+          <div class="principle-card">
+            <span class="principle-num">{item.num}</span>
+            <h3 class="principle-title">{item.title}</h3>
+            <p class="principle-desc">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Table of Contents Navigation -->
+    <nav class="toc-nav" aria-label="Privacy policy table of contents">
+      <span class="toc-label">SECTIONS:</span>
+      <div class="toc-links">
+        {sections.map((s) => (
+          <a href={`#${s.id}`} class="toc-link">
+            <span class="toc-num">{s.num}</span>
+            <span>{s.title}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <!-- Main Privacy Clauses -->
+    <section class="privacy-content" aria-label="Privacy policy sections">
+      {sections.map((s) => (
+        <article class="privacy-clause" id={s.id}>
+          <div class="clause-header">
+            <span class="clause-num">{s.num}</span>
+            <h2 class="clause-title">{s.title}</h2>
+          </div>
+          <div class="clause-body" set:html={s.content} />
+        </article>
+      ))}
+    </section>
+
+    <!-- Terms Cross-Link Card -->
+    <section class="related-legal-card">
+      <div class="related-legal-content">
+        <span class="related-legal-kicker">TERMS OF SERVICE</span>
+        <h3 class="related-legal-title">Review the Nixora Terms of Service</h3>
+        <p class="related-legal-desc">
+          Understand customer ownership rights, early access availability, acceptable use policies, and platform operational guidelines.
         </p>
-        <ul style="margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.4rem;">
-          <li><strong style="color:#fff;">Contact Data:</strong> Name and email address provided when requesting early access or requesting investor materials.</li>
-          <li><strong style="color:#fff;">Deployment Metadata:</strong> Environment types, build logs, and runtime configurations required to execute container builds and provision HTTPS endpoints.</li>
-          <li><strong style="color:#fff;">CLI Telemetry:</strong> Anonymized command invocation statistics used to detect build errors and improve CLI reliability.</li>
-        </ul>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">2. How We Use Your Information</h2>
-        <p style="margin:0;">
-          We use collected data exclusively to:
-        </p>
-        <ul style="margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.4rem;">
-          <li>Provision managed compute, SSL certificates, and routing for your deployed applications.</li>
-          <li>Send early access invitations, platform updates, and security notices.</li>
-          <li>Optimize build speeds, runtime compatibility, and control plane availability.</li>
-        </ul>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">3. Data Security & Storage</h2>
-        <p style="margin:0;">
-          We employ industry-standard encryption in transit (TLS/HTTPS) and at rest. Your deployed application data and environment configurations are isolated within secure cloud infrastructure containers.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">4. Third-Party Services</h2>
-        <p style="margin:0;">
-          We utilize trusted cloud infrastructure providers (compute hosting, DNS routing, and SSL certificate authorities) strictly to deliver platform capabilities. Nixora does not sell, rent, or trade your personal data to third parties.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">5. Your Rights & Choices</h2>
-        <p style="margin:0;">
-          You may request access to, correction of, or deletion of your contact data and deployment records at any time by contacting <a href="mailto:ceo@nixora.co.in" style="color:#a78bfa;text-decoration:none;">ceo@nixora.co.in</a>.
-        </p>
-      </section>
-
-      <section style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="font-size:1.2rem;color:#fff;font-weight:600;margin:0;">6. Contact Us</h2>
-        <p style="margin:0;">
-          For privacy concerns or data requests, please reach out to <a href="mailto:ceo@nixora.co.in" style="color:#a78bfa;text-decoration:none;">ceo@nixora.co.in</a>.
-        </p>
-      </section>
-
-    </div>
+      </div>
+      <a href="/terms/" class="btn-legal-action">
+        <span>Read Terms of Service</span>
+        <span class="arrow-symbol">→</span>
+      </a>
+    </section>
 
   </div>
-
 </InnerLayout>
+
+<style>
+  .privacy-page {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  /* Header */
+  .privacy-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .privacy-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .privacy-headline {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .privacy-subhead {
+    max-width: 680px;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .privacy-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+    font-family: 'Fira Code', monospace;
+  }
+
+  .meta-sep {
+    color: #334155;
+  }
+
+  /* Principles Section */
+  .principles-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .section-lead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .section-kicker {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #a78bfa;
+    text-transform: uppercase;
+    font-family: 'Fira Code', monospace;
+  }
+
+  .section-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .principle-card {
+    background: #0e1117;
+    border: 1px solid #1e2430;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .principle-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 4px;
+    padding: 0.15rem 0.45rem;
+    align-self: flex-start;
+  }
+
+  .principle-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .principle-desc {
+    font-size: 0.8438rem;
+    line-height: 1.6;
+    color: #8b9bb4;
+    margin: 0;
+  }
+
+  /* Table of Contents */
+  .toc-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    background: #0b0d13;
+    border: 1px solid #1c2230;
+    border-radius: 10px;
+  }
+
+  .toc-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.05em;
+    margin-right: 0.5rem;
+  }
+
+  .toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .toc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.55rem;
+    background: #141824;
+    border: 1px solid #202738;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+
+  .toc-link:hover {
+    background: #1e2436;
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #c4b5fd;
+  }
+
+  .toc-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6875rem;
+    color: #a78bfa;
+    font-weight: 600;
+  }
+
+  /* Main Clauses */
+  .privacy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .privacy-clause {
+    background: #0e1117;
+    border: 1px solid #1e2430;
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .clause-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #1a202c;
+  }
+
+  .clause-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .clause-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .clause-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 0.9063rem;
+    line-height: 1.75;
+    color: #8b9bb4;
+  }
+
+  :global(.clause-body p) {
+    margin: 0;
+  }
+
+  :global(.clause-body strong) {
+    color: #e2e8f0;
+  }
+
+  :global(.clause-body ul) {
+    margin: 0.35rem 0 0;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    list-style-type: disc;
+  }
+
+  :global(.clause-body li) {
+    color: #8b9bb4;
+    line-height: 1.7;
+    padding-left: 0.25rem;
+  }
+
+  :global(.clause-body li::marker) {
+    color: #a78bfa;
+  }
+
+  /* Embedded code styling */
+  :global(.clause-body code) {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8125rem;
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.1);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    white-space: nowrap;
+  }
+
+  /* Contact Box */
+  :global(.legal-contact-box) {
+    background: #080a0f;
+    border: 1px solid #1c2233;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin-top: 0.5rem;
+  }
+
+  :global(.legal-email-link) {
+    color: #a78bfa;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+
+  :global(.legal-email-link:hover) {
+    color: #c4b5fd;
+  }
+
+  /* Related Legal Card */
+  .related-legal-card {
+    background: #0e1117;
+    border: 1px solid #1e2430;
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .related-legal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 600px;
+  }
+
+  .related-legal-kicker {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #a78bfa;
+    letter-spacing: 0.05em;
+  }
+
+  .related-legal-title {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .related-legal-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #8b9bb4;
+    margin: 0;
+  }
+
+  .btn-legal-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.25rem;
+    background: #161b26;
+    border: 1px solid #242c3d;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .btn-legal-action:hover {
+    background: #1e2433;
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #c4b5fd;
+  }
+
+  .arrow-symbol {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-legal-action:hover .arrow-symbol {
+    transform: translateX(3px);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .privacy-page {
+      padding: 2.5rem 1rem 4rem;
+      gap: 2.5rem;
+    }
+
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .privacy-clause {
+      padding: 1.5rem;
+    }
+
+    .related-legal-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .btn-legal-action {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

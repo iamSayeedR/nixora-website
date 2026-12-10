@@ -6,6 +6,10 @@
   <div class="section-tint" aria-hidden="true"></div>
 
   <div class="lifecycle-content">
+    <div class="lifecycle-kicker-pill" data-reveal style="--reveal-delay: 0ms">
+      <span class="kicker-dot" aria-hidden="true"></span>
+      <span>Lifecycle intelligence</span>
+    </div>
 
     <!-- Heading -->
     <h2
@@ -13,7 +17,7 @@
       data-reveal
       style="--reveal-delay: 0ms"
     >
-      Lifecycle <span>Intelligence</span>
+      Lifecycle intelligence
     </h2>
 
     <!-- Subtitle -->
@@ -22,7 +26,7 @@
       data-reveal
       style="--reveal-delay: 40ms"
     >
-      Understand what changes. Know what needs attention.
+      Understand what changes. Know what needs attention
     </h3>
 
     <!-- Description -->
@@ -35,6 +39,24 @@
       track changes, understand their impact, and help identify potential
       issues before they affect application reliability.
     </p>
+
+    <div class="lifecycle-pillars" data-reveal style="--reveal-delay: 120ms">
+      <div class="lifecycle-pillar">
+        <span class="pillar-index">01</span>
+        <h4>Deployment history</h4>
+        <p>Track what changed across builds, configurations, and releases.</p>
+      </div>
+      <div class="lifecycle-pillar">
+        <span class="pillar-index">02</span>
+        <h4>Signal correlation</h4>
+        <p>Connect runtime signals and logs to recent deployment events.</p>
+      </div>
+      <div class="lifecycle-pillar">
+        <span class="pillar-index">03</span>
+        <h4>Early issue detection</h4>
+        <p>Surface regressions before they impact application reliability.</p>
+      </div>
+    </div>
 
   </div>
 </section>
@@ -96,7 +118,7 @@
   .lifecycle-content {
     position: relative;
     width: 100%;
-    max-width: 56rem;
+    max-width: 1160px;
     margin-inline: auto;
     text-align: center;
   }
@@ -121,21 +143,77 @@
     will-change: auto;
   }
 
+  .lifecycle-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .lifecycle-kicker-pill .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+
   /* Heading */
 
   .lifecycle-title {
-    margin-top: 1.25rem;
-    color: #fff;
-    font-size: 1.875rem;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.045em;
+    margin: 1rem 0 0;
+    color: #f4f4f6;
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
   }
 
-  /* Purple highlight */
+  .lifecycle-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.25rem;
+    text-align: left;
+  }
 
-  .lifecycle-title span {
+  .lifecycle-pillar {
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+  }
+
+  .pillar-index {
+    font-family: "Fira Code", monospace;
+    font-size: 0.72rem;
     color: #a78bfa;
+  }
+
+  .lifecycle-pillar h4 {
+    margin: 0.5rem 0 0.35rem;
+    color: #f4f4f6;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .lifecycle-pillar p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 768px) {
+    .lifecycle-pillars {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* Subtitle */
@@ -164,7 +242,7 @@
 
   @media (min-width: 640px) {
     .lifecycle-section {
-      padding: 4.5rem 2rem 2.25rem;
+      padding: 3.75rem 1.5rem;
     }
 
     .lifecycle-title {
@@ -188,7 +266,7 @@
 
   @media (min-width: 1024px) {
     .lifecycle-section {
-      padding: 5rem 3rem 2.5rem;
+      padding: 3.75rem 1.5rem;
     }
 
     .lifecycle-title {

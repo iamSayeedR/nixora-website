@@ -1,412 +1,314 @@
 ---
 const stages = [
   {
-    label: "STAGE 1",
+    stage: "Stage 1",
+    status: "Available today",
+    live: true,
     title: "Deployment",
-    description:
-      "Provide a reliable way to deploy applications and diagnose deployment failures.",
-    icon: "terminal",
+    description: "Web Dashboard & MCP deployments, failure diagnostics, and shareable live HTTPS endpoints (CLI in development).",
   },
   {
-    label: "STAGE 2",
-    title: "Lifecycle Management",
-    description:
-      "Expand into testing, monitoring, troubleshooting, releases, and ongoing operations.",
-    icon: "activity",
+    stage: "Stage 2",
+    status: "In development",
+    live: false,
+    title: "Lifecycle management",
+    description: "Structured MCP agent access, AI Companion workflows, and web dashboard.",
   },
   {
-    label: "STAGE 3",
-    title: "Infrastructure Control Plane",
-    description:
-      "Coordinate applications, agents, permissions, and operational workflows across supported infrastructure.",
-    icon: "network",
+    stage: "Stage 3",
+    status: "Long-term vision",
+    live: false,
+    title: "Control plane",
+    description: "Continuous monitoring, optimization, traffic routing, and team governance.",
   },
   {
-    label: "STAGE 4",
-    title: "Autonomous Operations",
-    description:
-      "Enable AI systems to perform authorized operational tasks, verify outcomes, and manage software with less manual intervention.",
-    icon: "loop",
+    stage: "Stage 4",
+    status: "Long-term vision",
+    live: false,
+    title: "Autonomous operations",
+    description: "Autonomous remediation, agent lifecycle management, and multi-agent workflows.",
   },
 ];
 ---
 
-<section class="difference-section">
-  <!-- Background tint -->
-  <div class="difference-background" aria-hidden="true"></div>
-
-  <div class="difference-container">
-
-    <!-- Header -->
-    <div class="difference-intro">
-      <p class="eyebrow">OUR DIFFERENCE</p>
-
-      <h2>
-        From deployment to <br />
-        autonomous operations.
-      </h2>
-
-      <p class="intro-description">
-        Nixora's long-term ambition is to move beyond deployment and
-        become an operational control layer for software created by humans
-        and AI agents.
+<section id="product-evolution" class="evolution-section">
+  <div class="evolution-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Product evolution</span>
+      </div>
+      <h2 class="section-title">From single-command deploy to autonomous operations</h2>
+      <p class="section-subtitle">
+        Nixora starts with reliable deployment and diagnosis today, expanding stage by stage into a full AI-native control plane.
       </p>
-
-      <p class="intro-caption">The strategy has four stages.</p>
     </div>
 
-    <!-- Stages -->
-    <div class="stages-grid">
-      {stages.map((stage) => (
-        <article class="stage-card">
-          <!-- Subtle top accent -->
-          <div class="stage-top-accent"></div>
+    <div class="evolution-board" id="evolution-board">
+      <div class="evo-track-wrap" aria-hidden="true">
+        <div class="evo-track-bg"></div>
+        <div class="evo-track-fill" id="evo-track-fill"></div>
+      </div>
 
-          <!-- Icon and stage label -->
-          <div class="stage-header">
-            <div class="stage-icon">
-
-              {stage.icon === "terminal" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="21"
-                  height="21"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="4 17 10 11 4 5" />
-                  <line x1="12" y1="19" x2="20" y2="19" />
-                </svg>
-              )}
-
-              {stage.icon === "activity" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="21"
-                  height="21"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
-                </svg>
-              )}
-
-              {stage.icon === "network" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="21"
-                  height="21"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="16" y="16" width="6" height="6" rx="1" />
-                  <rect x="2" y="16" width="6" height="6" rx="1" />
-                  <rect x="9" y="2" width="6" height="6" rx="1" />
-                  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
-                  <path d="M12 12V8" />
-                </svg>
-              )}
-
-              {stage.icon === "loop" && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="21"
-                  height="21"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 12a8 8 0 0 1-13.66 5.66" />
-                  <path d="M4 12a8 8 0 0 1 13.66-5.66" />
-                  <path d="M18 3v4h-4" />
-                  <path d="M6 21v-4h4" />
-                  <path d="m9.5 12 2 2 3.5-4" />
-                </svg>
-              )}
-
-            </div>
-
-            <p class="stage-label">{stage.label}</p>
-          </div>
-
-          <!-- Title -->
-          <h3>{stage.title}</h3>
-
-          <!-- Description -->
-          <p class="stage-description">{stage.description}</p>
-        </article>
-      ))}
+      <div class="stages-grid">
+        {
+          stages.map((item, idx) => (
+            <button
+              type="button"
+              class={`stage-card ${idx === 0 ? "is-active" : ""}`}
+              data-evo-index={idx}
+            >
+              <div class="stage-top">
+                <span class="stage-num">{item.stage}</span>
+                <span class={`stage-status ${item.live ? "is-live" : ""}`}>
+                  {item.live && <span class="status-dot" aria-hidden="true"></span>}
+                  {item.status}
+                </span>
+              </div>
+              <h3 class="stage-title">{item.title}</h3>
+              <p class="stage-desc">{item.description}</p>
+            </button>
+          ))
+        }
+      </div>
     </div>
-
   </div>
 </section>
 
+<script>
+  (() => {
+    const board = document.getElementById("evolution-board");
+    if (!board) return;
+
+    const cards = Array.from(board.querySelectorAll<HTMLButtonElement>("[data-evo-index]"));
+    const fill = document.getElementById("evo-track-fill");
+    if (!cards.length) return;
+
+    let current = 0;
+    let userLocked = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    function setActive(index: number) {
+      current = index;
+      cards.forEach((card, i) => {
+        card.classList.toggle("is-active", i === index);
+        card.classList.toggle("is-passed", i <= index);
+      });
+      if (fill) {
+        fill.style.width = `${((index + 1) / cards.length) * 100}%`;
+      }
+    }
+
+    function startLoop() {
+      if (userLocked || timer) return;
+      timer = setInterval(() => {
+        setActive((current + 1) % cards.length);
+      }, 2000);
+    }
+
+    function stopLoop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        userLocked = true;
+        stopLoop();
+        setActive(idx);
+      });
+    });
+
+    setActive(0);
+    startLoop();
+  })();
+</script>
+
 <style>
-  .difference-section {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    padding: 48px 0 96px;
+  .evolution-section {
+    padding: 3.75rem 1.5rem;
   }
 
-  .difference-container {
-    position: relative;
-    width: 100%;
-    max-width: 1280px;
+  .evolution-container {
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 0 48px;
-    box-sizing: border-box;
   }
 
-  /* Header */
-
-  .difference-intro {
-    width: 100%;
-    max-width: 768px;
-    margin: 0 auto 64px;
+  .section-header {
     text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.75rem;
   }
 
-  .eyebrow {
-    margin: 0 0 16px;
-    color: #a78bfa;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
   }
 
-  .difference-intro h2 {
-    margin: 0;
-    color: var(--foreground, #fff);
-    font-size: 44px;
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.85rem;
     line-height: 1.15;
-    letter-spacing: -0.04em;
   }
 
-  .intro-description {
-    max-width: 672px;
-    margin: 20px auto 0;
-    color: var(--muted-foreground, rgba(255, 255, 255, 0.55));
-    font-size: 15px;
-    line-height: 1.85;
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
   }
 
-  .intro-caption {
-    margin: 16px 0 0;
-    color: var(--muted-foreground, rgba(255, 255, 255, 0.55));
-    font-size: 14px;
+  .evolution-board {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.25rem;
   }
 
-  /* Stage cards */
+  .evo-track-wrap {
+    position: relative;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+  }
+
+  .evo-track-fill {
+    height: 100%;
+    width: 25%;
+    background: #a78bfa;
+    transition: width 0.4s ease;
+  }
 
   .stages-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: 0.85rem;
   }
 
   .stage-card {
-    position: relative;
+    text-align: left;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 1.15rem;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
     display: flex;
-    min-width: 0;
     flex-direction: column;
-    overflow: hidden;
-    padding: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.025);
+    gap: 0.55rem;
   }
 
-  .stage-card:hover .stage-top-accent {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(167, 139, 250, 0.4),
-      transparent
-    );
+  .stage-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
   }
 
-  .stage-header {
+  .stage-card.is-active {
+    background: #161a24;
+    border-color: rgba(167, 139, 250, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .stage-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 36px;
+    gap: 0.5rem;
   }
 
-  .stage-icon {
-    display: flex;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
+  .stage-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .stage-card.is-active .stage-num {
+    color: #c4b5fd;
+  }
+
+  .stage-status {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.02);
-    color: rgba(255, 255, 255, 0.82);
-    transition: border-color 220ms ease;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
   }
 
-  .stage-icon svg {
-    display: block;
-    width: 21px;
-    height: 21px;
+  .stage-status.is-live {
+    background: rgba(74, 222, 128, 0.1);
+    border-color: rgba(74, 222, 128, 0.28);
+    color: #86efac;
   }
 
-  .stage-label {
-    flex-shrink: 0;
-    margin: 0;
-    color: rgba(167, 139, 250, 0.8);
-    font-size: 10px;
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4ade80;
+  }
+
+  .stage-title {
+    font-size: 1.02rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    color: #f8fafc;
+    margin: 0;
   }
 
-  .stage-card h3 {
-    margin: 0;
-    min-height: 52px;
-    color: var(--foreground, #fff);
-    font-size: 17px;
-    font-weight: 600;
+  .stage-desc {
+    font-size: 0.85rem;
     line-height: 1.5;
-    overflow-wrap: anywhere;
+    color: #94a3b8;
+    margin: 0;
   }
 
-  .stage-description {
-    flex: 1;
-    margin: 12px 0 0;
-    color: var(--muted-foreground, rgba(255, 255, 255, 0.55));
-    font-size: 13px;
-    line-height: 1.85;
-    overflow-wrap: anywhere;
-  }
-
-  /* Tablet */
-
-  @media (max-width: 1024px) {
-    .difference-container {
-      padding: 0 32px;
-    }
-
+  @media (max-width: 960px) {
     .stages-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .stage-header {
-      margin-bottom: 28px;
-    }
-
-    .stage-card h3 {
-      min-height: auto;
     }
   }
 
-  /* Mobile */
-
-  @media (max-width: 600px) {
-    .difference-section {
-      padding: 36px 0 64px;
+  @media (max-width: 640px) {
+    .evolution-section {
+      padding: 2.75rem 1.15rem;
     }
 
-    .difference-container {
-      padding: 0 20px;
-    }
-
-    .difference-intro {
-      margin-bottom: 40px;
-    }
-
-    .eyebrow {
-      margin-bottom: 12px;
-      font-size: 10px;
-    }
-
-    .difference-intro h2 {
-      font-size: clamp(27px, 7vw, 32px);
-      line-height: 1.2;
-    }
-
-    .intro-description {
-      margin-top: 16px;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .intro-caption {
-      margin-top: 12px;
-      font-size: 12px;
+    .evolution-board {
+      padding: 0.9rem;
     }
 
     .stages-grid {
       grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .stage-card {
-      padding: 22px;
-    }
-
-    .stage-header {
-      margin-bottom: 24px;
-    }
-
-    .stage-icon {
-      width: 40px;
-      height: 40px;
-    }
-
-    .stage-card h3 {
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    .stage-description {
-      margin-top: 10px;
-      font-size: 12px;
-      line-height: 1.85;
     }
   }
-
-  @media (max-width: 380px) {
-    .difference-container {
-      padding: 0 16px;
-    }
-
-    .stage-card {
-      padding: 20px;
-    }
-  }
-
-  /* Reduced motion */
 
   @media (prefers-reduced-motion: reduce) {
-    .stage-card,
-    .stage-icon,
-    .stage-top-accent {
+    .evo-track-fill,
+    .stage-card {
       transition: none;
     }
   }

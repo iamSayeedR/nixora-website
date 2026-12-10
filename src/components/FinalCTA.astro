@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  title = "Tell us what you're building.",
+  title = "Tell us what you're building",
   description = "Our team reads every signup. We work directly with developers and founders to configure runtime infrastructure for modern AI software and autonomous agent workflows.",
 } = Astro.props;
 ---
@@ -27,8 +27,8 @@ const {
       </p>
 
       <div class="final-cta-actions">
-        <a href="/#early-access" class="shiny-cta primary-spot-btn">
-          <span>Save My Spot</span>
+        <a href="/early-access" class="shiny-cta primary-spot-btn">
+          <span>Get Early Access</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" />
             <path d="m12 5 7 7-7 7" />
@@ -45,7 +45,7 @@ const {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
           </svg>
-          <span>Talk To Us</span>
+          <span>Talk to the Founders</span>
         </a>
       </div>
 
@@ -53,11 +53,11 @@ const {
       <div class="cta-perks-strip">
         <div class="perk-item">
           <span class="perk-check">✓</span>
-          <span>Direct Slack with founders</span>
+          <span>Direct founder onboarding</span>
         </div>
         <div class="perk-item">
           <span class="perk-check">✓</span>
-          <span>Free during early access</span>
+          <span>Private developer preview</span>
         </div>
       </div>
     </div>
@@ -87,25 +87,12 @@ const {
     text-align: center;
     padding: 3.5rem 2.5rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
-    background: linear-gradient(180deg, rgba(20, 20, 26, 0.8) 0%, rgba(10, 10, 14, 0.95) 100%);
-    backdrop-filter: blur(16px);
-    box-shadow: 
-      0 20px 60px rgba(0, 0, 0, 0.6),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #0d0f14;
   }
 
   .card-glow {
-    position: absolute;
-    top: -80px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 480px;
-    height: 240px;
-    background: radial-gradient(circle, rgba(167, 139, 250, 0.22) 0%, transparent 70%);
-    filter: blur(40px);
-    pointer-events: none;
-    z-index: 0;
+    display: none;
   }
 
   .final-cta-title {
@@ -147,6 +134,7 @@ const {
     font-size: 0.9375rem;
     font-weight: 500;
     gap: 0.5rem;
+    border-radius: 8px;
   }
 
   .primary-spot-btn svg {
@@ -165,9 +153,9 @@ const {
     justify-content: center;
     gap: 0.5rem;
     min-height: 48px;
-    padding: 0.75rem 1.65rem;
+    padding: 0.75rem 1.75rem;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 9999px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, 0.04);
     color: #e4e4e7;
     font-size: 0.9375rem;

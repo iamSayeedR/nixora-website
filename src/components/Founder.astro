@@ -1,181 +1,522 @@
-<section id="founder" class="founder-section">
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const credentials = [
+  "Solo Technical Founder",
+  "Backend & Distributed Systems",
+  "Ex-Founding PM @ Journalyst (1,000+ users)",
+  "Open Source Contributor @ Hive (YC-funded)"
+];
+
+const techStack = [
+  "Java & Spring Boot",
+  "Apache Kafka",
+  "Docker & Kubernetes",
+  "Cloud Networking",
+  "Runtime Automation"
+];
+---
+
+<section id="founder" class:list={["founder-section", className]}>
   <div class="founder-inner">
-    <div class="founder-grid">
 
-      <!-- Founder Heading -->
-      <div class="founder-heading">
-        <p class="founder-eyebrow">Founder</p>
-
-        <h2>Sayeed Rizwan</h2>
+    <!-- Eyebrow & Kicker -->
+    <div class="founder-section-header">
+      <div class="founder-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Leadership</span>
       </div>
+      <h2 class="founder-section-title">The engineering behind Nixora</h2>
+    </div>
 
-      <!-- Founder Information -->
-      <div class="founder-content">
+    <!-- Founder Card Container -->
+    <div class="founder-card">
+      <div class="founder-grid">
 
-        <p>
-          Sayeed is a solo technical founder building Nixora. His background
-          spans backend engineering (Java, Spring Boot, Kafka, Docker,
-          Kubernetes) and product management, most recently as Founding PM
-          at Journalyst, an AI-powered trading analytics platform with
-          1,000+ beta users, and an open-source contributor to Hive
-          (YC-funded).
-        </p>
+        <!-- Left Column: Identity & Badges -->
+        <div class="founder-profile-col">
+          <div class="avatar-row">
+            <div class="avatar-ring">
+              <span class="avatar-initials">SR</span>
+            </div>
+            <div class="name-block">
+              <span class="role-badge">Founder &amp; CEO</span>
+              <h3 class="founder-name">Sayeed Rizwan</h3>
+            </div>
+          </div>
 
-        <p>
-          He's building Nixora because AI is now writing more code than any
-          team can safely deploy and maintain by hand.
-        </p>
+          <p class="founder-tagline">
+            Solo technical founder building the control plane for modern AI software and autonomous agents.
+          </p>
 
-        <!-- Links -->
-        <div class="founder-links">
-          <a
-            href="https://www.linkedin.com/in/sayeedrizwan/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="founder-link linkedin-link"
-          >
-            LinkedIn
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="credentials-list" aria-label="Founder Experience">
+            {credentials.map((cred) => (
+              <div class="credential-item">
+                <span class="cred-dot" aria-hidden="true"></span>
+                <span>{cred}</span>
+              </div>
+            ))}
+          </div>
 
-          <a
-            href="mailto:ceo@nixora.co.in"
-            class="founder-link email-link"
-          >
-            ceo@nixora.co.in
-          </a>
+          <!-- Direct Links -->
+          <div class="profile-actions">
+            <a
+              href="https://www.linkedin.com/in/sayeedrizwan/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-linkedin"
+              aria-label="Connect with Sayeed on LinkedIn"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <span>LinkedIn</span>
+              <span class="arrow-ext">↗</span>
+            </a>
+
+            <a
+              href="mailto:ceo@nixora.co.in"
+              class="btn-email"
+              aria-label="Email Sayeed directly"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>ceo@nixora.co.in</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Narrative & Thesis -->
+        <div class="founder-story-col">
+          
+          <!-- Quote Box -->
+          <blockquote class="founder-quote">
+            <span class="quote-mark">“</span>
+            <p>
+              AI is now writing more software than any engineering team can safely configure, deploy, and maintain by hand. Nixora is being built to close that operational gap.
+            </p>
+          </blockquote>
+
+          <!-- Bio Prose -->
+          <div class="bio-paragraphs">
+            <p>
+              Sayeed is a solo technical founder building Nixora. His background spans distributed backend systems (Java, Spring Boot, Apache Kafka, Docker, Kubernetes) and product management, most recently as Founding PM at Journalyst, an AI trading analytics platform scaled to 1,000+ beta users, and an open-source contributor to Hive (YC-funded).
+            </p>
+            <p>
+              Having seen firsthand how fast AI coding models generate application code while cloud infrastructure remains manual, fragmented, and brittle, he created Nixora to give developers and autonomous agents a single automated control plane from code to production.
+            </p>
+          </div>
+
+          <!-- Tech Stack Pill Row -->
+          <div class="stack-box">
+            <span class="stack-label">Core systems expertise</span>
+            <div class="stack-pills">
+              {techStack.map((tech) => (
+                <span class="tech-pill">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Meeting CTA -->
+          <div class="meeting-cta-bar">
+            <div class="meeting-text">
+              <span class="meeting-title">Want to discuss your deployment workflow?</span>
+              <span class="meeting-sub">Open to feedback from founders, engineers, and AI developers.</span>
+            </div>
+            <a
+              href="https://calendly.com/ceo-nixora/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-calendly"
+            >
+              Book 15-min Call →
+            </a>
+          </div>
+
         </div>
 
       </div>
     </div>
+
   </div>
 </section>
 
 <style>
-  /* Main Section */
   .founder-section {
-    padding: 6rem 1.5rem;
-    color: #fff;
+    position: relative;
+    padding: 3.5rem 1.5rem 2.5rem;
+    color: #ededed;
+    box-sizing: border-box;
   }
 
   .founder-inner {
-    max-width: 1152px;
+    max-width: 1160px;
     margin: 0 auto;
-  }
-
-  /* Layout */
-  .founder-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1.5fr;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  /* Heading */
-  .founder-heading {
-    padding-top: 0.25rem;
-  }
-
-  .founder-eyebrow {
-    margin: 0 0 1.25rem;
-    color: rgba(167, 139, 250, 0.8);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .founder-heading h2 {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.045em;
-  }
-
-  .founder-heading h2 span {
-    color: #a78bfa;
-  }
-
-  /* Content */
-  .founder-content {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 2.5rem;
   }
 
-  .founder-content > p {
+  /* Header */
+  .founder-section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .founder-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .founder-section-title {
     margin: 0;
-    color: rgba(255, 255, 255, 0.58);
-    font-size: 1rem;
-    line-height: 1.9;
+    color: #ededed;
+    font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
 
-  /* Links */
-  .founder-links {
+  /* Card */
+  .founder-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: #101217;
+    padding: 2.5rem;
+    box-sizing: border-box;
+  }
+
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3.5rem;
+    align-items: stretch;
+  }
+
+  /* Left Column */
+  .founder-profile-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: 100%;
+  }
+
+  .avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .avatar-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: #171a22;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .avatar-initials {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #ededed;
+  }
+
+  .name-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .role-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #a78bfa;
+    letter-spacing: 0.01em;
+  }
+
+  .founder-name {
+    margin: 0;
+    color: #ededed;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .founder-tagline {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .credentials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .credential-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: #ededed;
+    line-height: 1.45;
+  }
+
+  .cred-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+
+  .profile-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 2rem;
-    margin-top: 0.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    gap: 0.75rem;
+    margin-top: auto;
   }
 
-  .founder-link {
+  .btn-linkedin {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    font-size: 0.875rem;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: #171a22;
+    color: #ededed;
+    font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .linkedin-link {
-    color: #a78bfa;
+  .btn-linkedin:hover {
+    background: #20242f;
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
-  .linkedin-link:hover {
-    color: #c4b5fd;
+  .arrow-ext {
+    font-size: 0.75rem;
   }
 
-  .email-link {
-    color: rgba(255, 255, 255, 0.55);
+  .btn-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: transparent;
+    color: #a1a1aa;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .email-link:hover {
-    color: #fff;
+  .btn-email:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ededed;
   }
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .founder-section {
-      padding: 4rem 1.35rem;
-    }
+  /* Right Column */
+  .founder-story-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
 
+  .founder-quote {
+    position: relative;
+    margin: 0;
+    padding: 1.25rem 1.5rem 1.25rem 2rem;
+    border-left: 2px solid #a78bfa;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .quote-mark {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.75rem;
+    font-size: 1.75rem;
+    font-family: Georgia, serif;
+    color: rgba(167, 139, 250, 0.45);
+    line-height: 1;
+  }
+
+  .founder-quote p {
+    margin: 0;
+    color: #ededed;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  .bio-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bio-paragraphs p {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .stack-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: #0b0c10;
+  }
+
+  .stack-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #71717a;
+    letter-spacing: 0.01em;
+  }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tech-pill {
+    font-size: 0.75rem;
+    color: #a1a1aa;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .meeting-cta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: #0e1015;
+  }
+
+  .meeting-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .meeting-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .meeting-sub {
+    font-size: 0.78rem;
+    color: #71717a;
+  }
+
+  .btn-calendly {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 8px;
+    background: #171822;
+    color: #f4f4f6;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-calendly:hover {
+    border-color: rgba(167, 139, 250, 0.6);
+    background: #1f2130;
+    transform: translateY(-1px);
+  }
+
+  /* Responsive Rules */
+  @media (max-width: 1024px) {
     .founder-grid {
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .founder-section {
+      padding: 4rem 1.25rem;
     }
 
-    .founder-heading h2 {
-      font-size: clamp(2rem, 8vw, 2.5rem);
+    .founder-card {
+      padding: 1.75rem 1.35rem;
     }
 
-    .founder-content {
+    .founder-name {
+      font-size: 1.4rem;
+    }
+
+    .meeting-cta-bar {
+      flex-direction: column;
+      align-items: flex-start;
       gap: 1rem;
     }
 
-    .founder-content > p {
-      font-size: 0.925rem;
-      line-height: 1.85;
-    }
-
-    .founder-links {
-      gap: 1.5rem;
-      margin-top: 0.5rem;
+    .btn-calendly {
+      width: 100%;
+      justify-content: center;
     }
   }
 </style>

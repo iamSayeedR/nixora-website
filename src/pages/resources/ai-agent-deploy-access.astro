@@ -136,7 +136,7 @@ const sections = [
     paragraphs: [
       "Every layer above works. The trouble is doing all 5 by hand, for every tool, for every agent. Permissions live in your cloud console. Gates live in your CI settings. Logs live in 3 other places. It adds up fast, and the gaps between systems are where mistakes hide.",
       "A control plane is one layer that sits between your agents and your infrastructure. Agents ask it to deploy or change something. It checks permissions, applies the gates, makes the change, and writes the record. You define the rules once. Every agent follows them.",
-      "That is the idea behind Nixora. It is a control plane for AI-generated software, built for teams whose apps are written and shipped partly by agents. I won’t pretend it is the only way. Here is how I’d compare the 3 main options.",
+      "That is the idea behind Nixora. It is a control plane for AI-generated software and AI agents, built for teams whose apps and agents are written and shipped partly by agents. I won’t pretend it is the only way. Here is how I’d compare the 3 main options.",
     ],
     subsections: [
       {
@@ -324,7 +324,7 @@ const breadcrumbSchema = {
   description={articleDescription}
   jsonLd={[articleSchema, breadcrumbSchema]}
 >
-  <main class="article-page">
+  <div class="article-page">
     <!-- Article header -->
     <header class="article-header">
       <a href="/resources" class="back-link">
@@ -333,9 +333,12 @@ const breadcrumbSchema = {
       </a>
 
       <div class="article-meta">
-        <span class="category-badge">AI Infrastructure</span>
+        <span class="category-badge">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>AI infrastructure</span>
+        </span>
         <span class="meta-text">2026</span>
-        <span class="meta-dot"></span>
+        <span class="meta-dot" aria-hidden="true"></span>
         <span class="meta-text">8 min read</span>
       </div>
 
@@ -348,7 +351,11 @@ const breadcrumbSchema = {
       </p>
 
       <div class="author">
-        <div class="author-avatar">N</div>
+        <div class="author-avatar" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>
+          </svg>
+        </div>
         <div>
           <p class="author-name">Nixora</p>
           <p class="author-description">AI-native infrastructure</p>
@@ -358,7 +365,7 @@ const breadcrumbSchema = {
 
     <!-- Article content and table of contents -->
     <div class="article-layout">
-      <!-- Table of contents -->
+      <!-- Table of contents (Desktop sticky) -->
       <aside class="article-sidebar">
         <div class="sidebar-sticky">
           <p class="sidebar-heading">On this page</p>
@@ -379,6 +386,25 @@ const breadcrumbSchema = {
 
       <!-- Full article -->
       <article class="article-content">
+        <!-- Mobile Table of Contents -->
+        <details class="mobile-toc">
+          <summary class="mobile-toc-summary">
+            <span>On this page</span>
+            <span class="mobile-toc-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <nav aria-label="Mobile table of contents" class="mobile-toc-nav">
+            <ul class="mobile-toc-list">
+              {tableOfContents.map((item) => (
+                <li>
+                  <a href={`#${item.id}`} class="toc-link">
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+
         <!-- Introduction -->
         <div class="article-introduction">
           <div class="introduction-inner">
@@ -394,7 +420,7 @@ const breadcrumbSchema = {
               end, you get a setup you can finish this week.
             </p>
             <p class="article-paragraph">
-              I work on Nixora, a control plane for AI-generated software, so I
+              I work on Nixora, a control plane for AI-generated software and AI agents, so I
               have a bias. I’ll flag where it shows up.
             </p>
           </div>
@@ -415,16 +441,67 @@ const breadcrumbSchema = {
               </div>
             )}
 
-            {section.subsections?.map((subsection) => (
-              <div class="subsection">
-                <h3 class="subsection-heading">{subsection.title}</h3>
-                <div class="paragraph-group">
-                  {subsection.paragraphs.map((paragraph) => (
-                    <p class="article-paragraph">{paragraph}</p>
-                  ))}
-                </div>
+            {section.id === "production-risks" && section.subsections ? (
+              <div class="cards-grid-2">
+                {section.subsections.map((subsection, idx) => (
+                  <div class="structured-card">
+                    <span class="card-index">0{idx + 1}</span>
+                    <h3 class="card-heading">{subsection.title}</h3>
+                    {subsection.paragraphs.map((paragraph) => (
+                      <p class="card-paragraph">{paragraph}</p>
+                    ))}
+                  </div>
+                ))}
               </div>
-            ))}
+            ) : section.id === "control-plane" && section.subsections ? (
+              <div class="cards-grid-3">
+                {section.subsections.map((subsection, idx) => (
+                  <div class={`structured-card ${idx === 2 ? "structured-card-accent" : ""}`}>
+                    <span class="card-index">Option 0{idx + 1}</span>
+                    <h3 class="card-heading">{subsection.title}</h3>
+                    {subsection.paragraphs.map((paragraph) => (
+                      <p class="card-paragraph">{paragraph}</p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ) : section.id === "practical-setup" && section.subsections ? (
+              <div class="steps-checklist">
+                {section.subsections.map((subsection) => (
+                  <div class="step-item">
+                    <h3 class="card-heading">{subsection.title}</h3>
+                    {subsection.paragraphs.map((paragraph) => (
+                      <p class="card-paragraph">{paragraph}</p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ) : section.id === "common-mistakes" && section.subsections ? (
+              <div class="hairline-list">
+                {section.subsections.map((subsection, idx) => (
+                  <div class="hairline-row">
+                    <span class="row-num">0{idx + 1}</span>
+                    <div class="row-body">
+                      <h3 class="card-heading">{subsection.title}</h3>
+                      {subsection.paragraphs.map((paragraph) => (
+                        <p class="card-paragraph">{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              section.subsections?.map((subsection) => (
+                <div class="subsection">
+                  <h3 class="subsection-heading">{subsection.title}</h3>
+                  <div class="paragraph-group">
+                    {subsection.paragraphs.map((paragraph) => (
+                      <p class="article-paragraph">{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              ))
+            )}
 
             {section.closing && (
               <div class="section-closing">
@@ -434,7 +511,7 @@ const breadcrumbSchema = {
           </section>
         ))}
 
-        <!-- FAQ -->
+        <!-- FAQ Accordion -->
         <section id="faq" class="article-section">
           <div>
             <h2 class="section-heading">
@@ -443,12 +520,17 @@ const breadcrumbSchema = {
             <div class="section-divider"></div>
           </div>
 
-          <div class="faq-list">
-            {faqs.map((faq) => (
-              <div class="faq-item">
-                <h3 class="subsection-heading">{faq.question}</h3>
-                <p class="article-paragraph">{faq.answer}</p>
-              </div>
+          <div class="faq-accordion">
+            {faqs.map((faq, idx) => (
+              <details class="faq-item" open={idx === 0}>
+                <summary class="faq-summary">
+                  <span>{faq.question}</span>
+                  <span class="faq-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <div class="faq-answer">
+                  <p class="article-paragraph">{faq.answer}</p>
+                </div>
+              </details>
             ))}
           </div>
         </section>
@@ -481,17 +563,18 @@ const breadcrumbSchema = {
             </p>
 
             <p class="article-paragraph">
-              If you want help setting that up, join the Nixora waitlist at
-              <a
-                href="https://nixora.co.in/"
-                class="inline-link"
-              >
-                {" "}nixora.co.in
-              </a>. Tell us what your agents ship and where it hurts.
+              If you want help setting that up, join the Nixora waitlist and tell
+              us what your agents ship and where it hurts.
             </p>
           </div>
 
           <div class="cta-footer">
+            <a href="/early-access" class="shiny-cta cta-primary-btn">
+              <span>Join the waitlist</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
             <a href="/resources" class="resources-link">
               Explore more resources
               <span aria-hidden="true">→</span>
@@ -500,37 +583,39 @@ const breadcrumbSchema = {
         </section>
       </article>
     </div>
-  </main>
+  </div>
 </InnerLayout>
 
 <style>
   .article-page {
     position: relative;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: clip;
     background: var(--background);
-    color: #fff;
+    color: #f4f4f6;
   }
 
   /* Article header */
   .article-header {
     position: relative;
-    max-width: 1024px;
+    max-width: 1152px;
     margin-inline: auto;
-    padding: 40px 20px 48px;
+    padding: 32px 40px 36px;
+    box-sizing: border-box;
   }
 
   .back-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: rgb(255 255 255 / 45%);
+    color: #94a3b8;
     font-size: 14px;
+    text-decoration: none;
     transition: color 200ms ease;
   }
 
   .back-link:hover {
-    color: #a78bfa;
+    color: #c4b5fd;
   }
 
   .back-arrow {
@@ -545,26 +630,33 @@ const breadcrumbSchema = {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 16px;
-    margin-top: 40px;
+    gap: 10px 14px;
+    margin-top: 24px;
   }
 
   .category-badge {
     display: inline-flex;
     align-items: center;
-    border: 1px solid rgb(167 139 250 / 25%);
-    border-radius: 999px;
-    background: rgb(125 87 239 / 10%);
-    padding: 6px 12px;
-    color: #c4b5fd;
-    font-size: 11px;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.3rem 0.8rem;
+    color: #cbd5e1;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
   }
 
   .meta-text {
-    color: rgb(255 255 255 / 40%);
+    color: #64748b;
     font-size: 12px;
   }
 
@@ -572,60 +664,59 @@ const breadcrumbSchema = {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: rgb(255 255 255 / 25%);
+    background: rgba(255, 255, 255, 0.2);
   }
 
- .article-title {
-  max-width: 900px;
-  margin-top: 28px;
-  color: #fff;
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.035em;
-}
+  .article-title {
+    max-width: 820px;
+    margin: 20px 0 0;
+    color: #f4f4f6;
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
 
- .article-lead {
-  max-width: 768px;
-  margin-top: 28px;
-  color: rgb(255 255 255 / 60%);
-  font-size: 15px;
-  line-height: 1.9;
-}
+  .article-lead {
+    max-width: 720px;
+    margin: 18px 0 0;
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.7;
+  }
 
   .author {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 36px;
-    border-top: 1px solid rgb(255 255 255 / 10%);
-    padding-top: 24px;
+    margin-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
   }
 
   .author-avatar {
     display: flex;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(167 139 250 / 20%);
-    border-radius: 50%;
-    background: rgb(125 87 239 / 10%);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 10px;
+    background: rgba(167, 139, 250, 0.08);
     color: #c4b5fd;
-    font-size: 14px;
-    font-weight: 600;
   }
 
   .author-name {
-    color: rgb(255 255 255 / 85%);
+    margin: 0;
+    color: #f4f4f6;
     font-size: 14px;
     font-weight: 500;
   }
 
   .author-description {
-    margin-top: 2px;
-    color: rgb(255 255 255 / 40%);
+    margin: 2px 0 0;
+    color: #64748b;
     font-size: 12px;
   }
 
@@ -634,10 +725,11 @@ const breadcrumbSchema = {
     position: relative;
     display: grid;
     max-width: 1152px;
-    grid-template-columns: 200px minmax(0, 760px);
-    gap: 64px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 56px;
     margin-inline: auto;
-    padding: 0 40px 96px;
+    padding: 0 40px 88px;
+    box-sizing: border-box;
   }
 
   /* Table of contents */
@@ -647,27 +739,26 @@ const breadcrumbSchema = {
 
   .sidebar-sticky {
     position: sticky;
-    top: 112px;
+    top: 96px;
   }
 
   .sidebar-heading {
-    color: rgb(255 255 255 / 40%);
+    margin: 0;
+    color: #64748b;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-weight: 500;
   }
 
   .toc-nav {
-    margin-top: 20px;
-    border-left: 1px solid rgb(255 255 255 / 10%);
-    padding-left: 16px;
+    margin-top: 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: 14px;
   }
 
   .toc-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -675,14 +766,57 @@ const breadcrumbSchema = {
 
   .toc-link {
     display: block;
-    color: rgb(255 255 255 / 45%);
+    color: #94a3b8;
     font-size: 13px;
-    line-height: 1.55;
-    transition: color 200ms ease;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 150ms ease;
   }
 
   .toc-link:hover {
-    color: #c4b5fd;
+    color: #f4f4f6;
+  }
+
+  /* Mobile TOC */
+  .mobile-toc {
+    display: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: #0d0f14;
+  }
+
+  .mobile-toc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-toc-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toc[open] .mobile-toc-chevron {
+    transform: rotate(180deg);
+  }
+
+  .mobile-toc-nav {
+    padding: 0 16px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .mobile-toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0 0;
+    margin: 0;
+    list-style: none;
   }
 
   /* Article body */
@@ -690,147 +824,284 @@ const breadcrumbSchema = {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 64px;
+    gap: 48px;
   }
 
   .article-introduction {
-    border-left: 2px solid rgb(167 139 250 / 60%);
-    border-radius: 0 12px 12px 0;
-    background: rgb(125 87 239 / 4.5%);
-    padding: 24px 24px 24px 28px;
+    border-left: 2px solid rgba(167, 139, 250, 0.5);
+    border-radius: 0 10px 10px 0;
+    background: #0d0f14;
+    padding: 20px 24px;
   }
 
   .introduction-inner {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
   }
 
- .article-paragraph {
-  color: rgb(255 255 255 / 65%);
-  font-size: 15px;
-  line-height: 1.9;
-}
+  .article-paragraph {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.75;
+  }
 
   .article-section {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    scroll-margin-top: 112px;
+    gap: 20px;
+    scroll-margin-top: 96px;
   }
 
- .section-heading {
-  color: #fff;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.025em;
-}
+  .section-heading {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
 
   .section-divider {
     width: 100%;
     height: 1px;
-    margin-top: 16px;
-    background: linear-gradient(
-      to right,
-      rgb(167 139 250 / 35%),
-      rgb(255 255 255 / 8%),
-      transparent
-    );
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.08);
   }
 
   .paragraph-group {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .subsection {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+    padding-top: 8px;
   }
 
-.subsection-heading {
-  padding-top: 12px;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.02em;
-}
-
-  .section-closing {
-    border-left: 2px solid rgb(167 139 250 / 50%);
-    border-radius: 0 10px 10px 0;
-    background: rgb(125 87 239 / 4%);
-    padding: 16px 16px 16px 20px;
+  .subsection-heading {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
   }
 
-  /* FAQ */
-  .faq-list {
+  /* Structured Cards & Grids */
+  .cards-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .cards-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .structured-card {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 8px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+  }
+
+  .structured-card-accent {
+    border-color: rgba(167, 139, 250, 0.25);
+    background: #11131b;
+  }
+
+  .card-index {
+    font-family: "Fira Code", monospace;
+    font-size: 11px;
+    color: #a78bfa;
+  }
+
+  .card-heading {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .card-paragraph {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .steps-checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+  }
+
+  .hairline-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+    overflow: hidden;
+  }
+
+  .hairline-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hairline-row:last-child {
+    border-bottom: none;
+  }
+
+  .row-num {
+    font-family: "Fira Code", monospace;
+    font-size: 12px;
+    color: #a78bfa;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .row-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .section-closing {
+    border-left: 2px solid rgba(167, 139, 250, 0.45);
+    border-radius: 0 10px 10px 0;
+    background: #0d0f14;
+    padding: 14px 18px;
+  }
+
+  /* FAQ Accordion */
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+    overflow: hidden;
   }
 
   .faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-item[open] {
+    background: #11131b;
+  }
+
+  .faq-summary {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    color: #f4f4f6;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #64748b;
+    transition: transform 200ms ease;
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding: 0 20px 18px;
   }
 
   /* Closing CTA */
   .article-cta {
-    border: 1px solid rgb(167 139 250 / 20%);
-    border-radius: 16px;
-    background: linear-gradient(
-      135deg,
-      rgb(125 87 239 / 9%),
-      rgb(255 255 255 / 1.5%),
-      transparent
-    );
-    padding: 36px;
-    scroll-margin-top: 112px;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    border-radius: 14px;
+    background: #0d0f14;
+    padding: 32px;
+    scroll-margin-top: 96px;
   }
 
   .cta-heading {
-  color: #fff;
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-}
+    margin: 0;
+    color: #f4f4f6;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
 
   .cta-content {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    margin-top: 24px;
-  }
-
-  .inline-link {
-    color: #c4b5fd;
-    transition: color 200ms ease;
-  }
-
-  .inline-link:hover {
-    color: #fff;
+    gap: 14px;
+    margin-top: 18px;
   }
 
   .cta-footer {
-    margin-top: 28px;
-    border-top: 1px solid rgb(255 255 255 / 10%);
-    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+  }
+
+  .cta-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .resources-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #c4b5fd;
+    color: #cbd5e1;
     font-size: 14px;
     font-weight: 500;
+    text-decoration: none;
     transition: color 200ms ease;
   }
 
@@ -841,108 +1112,87 @@ const breadcrumbSchema = {
   /* Tablet */
   @media (max-width: 1023px) {
     .article-header {
-      max-width: 900px;
+      padding: 28px 24px 32px;
     }
 
     .article-layout {
       display: block;
-      max-width: 820px;
-      padding-inline: 32px;
+      padding: 0 24px 72px;
     }
 
     .article-sidebar {
       display: none;
     }
 
-    .article-content {
-      gap: 56px;
+    .mobile-toc {
+      display: block;
+    }
+
+    .cards-grid-3 {
+      grid-template-columns: 1fr;
     }
   }
 
   /* Mobile */
-@media (max-width: 640px) {
-  .article-header {
-    padding: 32px 20px 36px;
+  @media (max-width: 640px) {
+    .article-header {
+      padding: 20px 20px 28px;
+    }
+
+    .article-meta {
+      gap: 8px 12px;
+      margin-top: 20px;
+    }
+
+    .article-title {
+      margin-top: 16px;
+      font-size: 28px;
+      line-height: 1.18;
+    }
+
+    .article-lead {
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .author {
+      margin-top: 22px;
+      padding-top: 16px;
+    }
+
+    .article-layout {
+      padding: 0 20px 64px;
+    }
+
+    .article-content {
+      gap: 36px;
+    }
+
+    .cards-grid-2,
+    .steps-checklist {
+      grid-template-columns: 1fr;
+    }
+
+    .article-cta {
+      padding: 22px 18px;
+    }
+
+    .cta-footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .cta-primary-btn {
+      justify-content: center;
+    }
   }
-
-  .article-meta {
-    gap: 10px 12px;
-    margin-top: 32px;
-  }
-
-  .article-title {
-    margin-top: 24px;
-    font-size: 30px;
-    line-height: 1.2;
-  }
-
-  .article-lead {
-    margin-top: 20px;
-    font-size: 14px;
-  }
-
-  .author {
-    margin-top: 28px;
-    padding-top: 20px;
-  }
-
-  .article-layout {
-    padding: 0 20px 72px;
-  }
-
-  .article-content {
-    gap: 48px;
-  }
-
-  .article-introduction {
-    padding: 20px 16px 20px 20px;
-  }
-
-  .article-paragraph {
-    font-size: 14px;
-    line-height: 1.85;
-  }
-
-  .section-heading {
-    font-size: 22px;
-  }
-
-  .subsection-heading {
-    font-size: 17px;
-  }
-
-  .article-section {
-    gap: 20px;
-    scroll-margin-top: 88px;
-  }
-
-  .article-cta {
-    padding: 24px 20px;
-    scroll-margin-top: 88px;
-  }
-
-  .cta-heading {
-    font-size: 24px;
-  }
-
-  .cta-content {
-    gap: 16px;
-  }
-}
-
-
-  
-
-
-  
-  
 
   @media (prefers-reduced-motion: reduce) {
     .back-link,
     .back-arrow,
     .toc-link,
-    .inline-link,
-    .resources-link {
+    .resources-link,
+    .faq-chevron {
       transition: none;
     }
   }

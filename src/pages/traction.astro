@@ -31,27 +31,29 @@ const milestones = [
   {
     title: "Public CLI Launch (Market Validation)",
     description:
-      "Nixora CLI released for testing, reaching 65 developer installs, 47 real deployments, and 150+ waitlist signups."
+      "Nixora CLI released for testing, reaching 100 developer installs, 64 deployments, 12 returning users, and 150+ waitlist signups."
   }
 ];
 ---
 
 <InnerLayout
-  title="Developer Adoption & Milestones | Nixora Traction"
-  description="Factual metrics detailing Nixora CLI installs, real application deployments, and core engine milestones."
+  title="Nixora Traction | Product Progress & Early Adoption"
+  description="Explore Nixora's product milestones, early adoption, deployment progress, pilot interest and journey towards intelligent application and AI agent operations."
+  ogTitle="Nixora Progress | From Deployment to Autonomous Operations"
+  ogDescription="Follow Nixora's progress as it builds towards a future where AI-generated applications and agents can be deployed, operated and improved with less manual intervention."
   jsonLd={breadcrumbSchema}
 >
   <div class="traction-page">
 
     <!-- Page Header -->
     <section class="traction-hero">
-      <div class="section-label">
-        Traction & Milestones
+      <div class="traction-kicker-pill">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Traction &amp; milestones</span>
       </div>
 
       <h1 class="section-headline">
-        Blunt honesty over
-        <span class="accent"> marketing polish.</span>
+        Blunt honesty over marketing polish
       </h1>
 
       <p class="hero-description">
@@ -68,7 +70,7 @@ const milestones = [
     <section class="traction-details">
 
       <div class="details-heading">
-        <h2>Progress backed by numbers.</h2>
+        <h2>Progress backed by numbers</h2>
 
         <p>
           A closer look at the milestones we've reached as Nixora
@@ -81,7 +83,7 @@ const milestones = [
         <!-- Key Milestones -->
         <article class="detail-card">
           <div class="card-heading">
-            <h3>Key Milestones</h3>
+            <h3>Key Milestones (July - August 2026)</h3>
           </div>
 
           <div class="milestone-list">
@@ -108,6 +110,42 @@ const milestones = [
           </div>
         </article>
 
+        <!-- Current Reporting Placeholders (Section 6) -->
+        <article class="detail-card" style="margin-top: 1.5rem;">
+          <div class="card-heading">
+            <h3>Current Reporting Metrics (Private Preview)</h3>
+          </div>
+          <p style="font-size: 0.875rem; color: #94a3b8; margin: 0 0 1rem; line-height: 1.6;">
+            The figures above reflect our initial August 2026 CLI validation snapshot. Updated December 2026 telemetry and builder stories will be published here as private preview cohorts complete onboarding.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+            <div style="background: #12151d; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #94a3b8;">Total developers onboarded</div>
+              <div style="font-size: 0.9rem; color: #f8fafc; margin-top: 0.2rem;">100 installs · Pilot CLI</div>
+            </div>
+            <div style="background: #12151d; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #94a3b8;">Successful deployments</div>
+              <div style="font-size: 0.9rem; color: #f8fafc; margin-top: 0.2rem;">64 deployments · Pilot CLI</div>
+            </div>
+            <div style="background: #12151d; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #94a3b8;">Deployment success rate</div>
+              <div style="font-size: 0.9rem; color: #f8fafc; margin-top: 0.2rem;">Internal tracking · Update pending</div>
+            </div>
+            <div style="background: #12151d; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #94a3b8;">Repeat users &amp; apps deployed</div>
+              <div style="font-size: 0.9rem; color: #f8fafc; margin-top: 0.2rem;">12 returning users · Pilot CLI</div>
+            </div>
+            <div style="background: #12151d; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #94a3b8;">Customer testimonials &amp; case studies</div>
+              <div style="font-size: 0.9rem; color: #f8fafc; margin-top: 0.2rem;">In preparation with preview builders</div>
+            </div>
+            <div style="background: #12151d; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #94a3b8;">Customer interest &amp; partnerships</div>
+              <div style="font-size: 0.9rem; color: #f8fafc; margin-top: 0.2rem;">2 LOIs · 150+ early access sign-ups</div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -121,7 +159,7 @@ const milestones = [
   .traction-page {
     width: 100%;
     overflow: clip;
-    padding-top: 60px; /* pehle nested <main> se aa raha tha, ab yahan se */
+    padding-top: 1.5rem;
   }
 
   /* Hero */
@@ -134,27 +172,37 @@ const milestones = [
     text-align: center;
   }
 
-  .section-label {
-    display: inline-block;
-    margin-bottom: 1rem;
-    color: #a78bfa;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .traction-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
   }
 
   .traction-hero .section-headline {
     max-width: 750px;
     margin: 0 auto;
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    color: #f4f4f6;
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    font-weight: 500;
     line-height: 1.12;
+    letter-spacing: -0.035em;
     text-align: center;
-  }
-
-  .traction-hero .accent {
-    color: #a78bfa;
   }
 
   .hero-description {
@@ -186,16 +234,16 @@ const milestones = [
 
   .details-heading h2 {
     margin: 0;
-    color: #fff;
+    color: #f4f4f6;
     font-size: clamp(1.75rem, 3vw, 2.25rem);
-    font-weight: 650;
-    letter-spacing: -0.035em;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     line-height: 1.2;
   }
 
   .details-heading p {
     margin: 0.85rem auto 0;
-    color: #71717a;
+    color: #94a3b8;
     font-size: 0.9375rem;
     line-height: 1.75;
   }
@@ -214,9 +262,9 @@ const milestones = [
   .detail-card {
     min-width: 0;
     padding: 2rem;
-    border: 1px solid #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
-    background: #0a0a0a;
+    background: #0d0f14;
   }
 
   .card-heading {
@@ -224,14 +272,14 @@ const milestones = [
     align-items: center;
     gap: 0.85rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid #1a1a1a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .card-heading h3 {
     margin: 0;
-    color: #fff;
+    color: #f4f4f6;
     font-size: 1.0625rem;
-    font-weight: 650;
+    font-weight: 500;
     letter-spacing: -0.02em;
   }
 

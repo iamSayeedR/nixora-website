@@ -1,0 +1,1316 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+import EarlyAccess from "../components/EarlyAccess.astro";
+import { earlyAccessConfig } from "../config/earlyAccess";
+
+const benefits = [
+  {
+    num: "01",
+    title: "Early Product Access",
+    description: "Experience Nixora's available capabilities before wider public availability.",
+  },
+  {
+    num: "02",
+    title: "Hands-on Product Experience",
+    description: "Explore deployment workflows and supported operational capabilities with real projects.",
+  },
+  {
+    num: "03",
+    title: "Direct Founder Interaction",
+    description: "Communicate with the founding team, share feedback, and discuss product experiences.",
+  },
+  {
+    num: "04",
+    title: "Influence Product Development",
+    description: "Help us understand real-world operational bottlenecks and shape what Nixora builds next.",
+  },
+  {
+    num: "05",
+    title: "Early Feature Previews",
+    description: "Receive updates about new releases and opportunities to explore upcoming capabilities.",
+  },
+  {
+    num: "06",
+    title: "Join the Nixora Community",
+    description: "Become part of a growing community of developers and AI-native builders.",
+  },
+];
+
+const roadmapGroups = [
+  {
+    id: "today",
+    label: "Available Today (Pilot V1)",
+    live: true,
+    summary: "Web Dashboard & MCP Server capabilities live for early pilot builders.",
+    items: [
+      "Org-scoped workloads & GitHub / bundle deploy",
+      "Vite, Astro, static Next.js & Cloudflare Workers",
+      "Pre-flight checks, release diffs & secret scan",
+      "Production approvals, smoke tests & Lighthouse",
+      "Error-code knowledge base & streamed logs",
+      "MCP tools for deploy, status & diagnostics",
+    ],
+  },
+  {
+    id: "dev",
+    label: "In Development",
+    live: false,
+    summary: "Actively being built for upcoming early-access releases.",
+    items: [
+      "Nixora CLI workflow",
+      "Credits ledger & referral tracking",
+      "LLM-powered remediation & AI Companion",
+      "SigNoz observability on Web Dashboard",
+      "Multi-service deployment pipelines",
+    ],
+  },
+  {
+    id: "later",
+    label: "Coming Later",
+    live: false,
+    summary: "Longer-term direction toward autonomous operations.",
+    items: [
+      "Voice-driven AI operations",
+      "Autonomous troubleshooting & remediation",
+      "Application lifecycle management",
+      "Advanced monitoring & optimization",
+      "AI agent infrastructure & governance",
+    ],
+  },
+];
+
+const creditsPaths = [
+  {
+    badge: "20 Credits",
+    title: "Early-user reward",
+    description:
+      "Granted once per eligible account after you verify your account, receive early access, and complete your first successful Nixora deployment.",
+  },
+  {
+    badge: "10 Credits / referral",
+    title: "Referral reward (up to 5)",
+    description:
+      "Earned when a referred developer joins with your code, verifies, gets approved, deploys successfully, and stays in good standing for 7 days.",
+  },
+  {
+    badge: "No 1-month expiry",
+    title: "Founding benefit & rules",
+    description:
+      "Founding participants may receive additional launch-phase benefits. Credits are non-transferable internal promotional rewards (not cash, crypto, or AI tokens).",
+  },
+];
+
+const timelineSteps = [
+  {
+    step: "01",
+    title: "Registration",
+    description: "Submit your name and email to join the early access list.",
+  },
+  {
+    step: "02",
+    title: "Early Access Onboarding",
+    description: "Receive relevant updates and staged onboarding information.",
+  },
+  {
+    step: "03",
+    title: "Product Exploration",
+    description: "Experience available Web Dashboard and MCP deployment and diagnostic workflows.",
+  },
+  {
+    step: "04",
+    title: "Feedback & Collaboration",
+    description: "Share your experience directly with the founding team.",
+  },
+  {
+    step: "05",
+    title: "Wider Availability",
+    description: "Stay informed as Nixora expands toward broader release.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What is Nixora?",
+    a: "Nixora is building the operational layer for AI-generated software and AI agents. It starts with CLI deployment and failure diagnosis today, and is evolving toward an intelligent platform for managing applications and agents throughout their lifecycle.",
+  },
+  {
+    q: "Who can join the Early Access Program?",
+    a: "Individual developers, technical founders, AI-native startups, and engineering teams building applications or agents with AI coding tools are welcome to register.",
+  },
+  {
+    q: "Is early access free?",
+    a: earlyAccessConfig.pricingNote,
+  },
+  {
+    q: "What features will I get access to?",
+    a: "Pilot V1 includes the Web Dashboard (Vite, Astro, static Next.js, and Cloudflare SSR Workers from GitHub or source bundles, pre-flight checks, secret scans, production approvals, smoke tests, Lighthouse, and logs) plus MCP Server tools (list_deployments, get_diagnostic_report, create_deployment). LLM-based remediation and SigNoz integration are in development.",
+  },
+  {
+    q: "How do Nixora Credits and the referral programme work?",
+    a: "Under the proposed Founding Builder Programme, eligible early users receive 20 Nixora Credits after verifying their account, receiving early access, and completing their first successful deployment, plus 10 additional Credits per qualifying referral (up to 5 referrals; 7-day good-standing and anti-abuse checks apply). Credits have no one-month expiry during the initial programme, are non-transferable promotional rewards (not cash, crypto, or AI tokens), and have no fixed currency value. The Credits wallet and referral tracking are being rolled out alongside early access.",
+  },
+  {
+    q: "When will early access begin?",
+    a: `Onboarding happens in staged private preview cohorts. Wider public launch timeline: ${earlyAccessConfig.tentativeLaunchDate}`,
+  },
+  {
+    q: "How will I receive my invitation?",
+    a: "We review registrations in batches and personally send onboarding instructions to the email address you register with.",
+  },
+  {
+    q: "Can I provide feedback and influence development?",
+    a: "Yes. Early access is designed for direct collaboration with the founding team so real-world deployment and operational pain points directly guide our roadmap.",
+  },
+  {
+    q: "Will all planned features be available immediately?",
+    a: "No. Deployment and failure diagnosis are available today in private preview, while AI Companion improvements, MCP integrations, voice operations, and autonomous lifecycle workflows are in development or on the long-term roadmap.",
+  },
+  {
+    q: "Is Nixora ready for production use?",
+    a: "Nixora is currently in private developer preview while we harden infrastructure and expand reliability. For mission-critical production workloads, please discuss your setup directly with the founders before onboarding.",
+  },
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Early Access", item: "https://nixora.co.in/early-access/" },
+  ],
+};
+---
+
+<InnerLayout
+  title="Nixora Early Access | Experience the Future of AI Operations"
+  description="Get early access to Nixora, the intelligent operational platform for AI-generated applications and agents. Explore deployment, diagnostics, AI Companion, voice-enabled Copilot and the future of autonomous operations."
+  ogTitle="Experience the Future of AI Software & Agent Operations"
+  ogDescription="Your AI builds software and agents. Nixora is building the intelligence to run them. Join Nixora Early Access and be part of the journey towards intelligent deployment, AI-powered operations and autonomous software management."
+  twitterTitle="Nixora Early Access | AI Software & Agent Operations"
+  twitterDescription="Discover a new way to deploy, operate and manage AI-generated applications and agents. Join Nixora Early Access."
+  jsonLd={breadcrumbSchema}
+>
+  <div class="ea-page">
+    <!-- Section 1: Hero (First Fold with Sign-Up Form) -->
+    <section class="ea-section ea-hero">
+      <div class="ea-container ea-hero-grid">
+        <div class="ea-hero-copy">
+          <div class="ea-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>{earlyAccessConfig.programStatus}</span>
+          </div>
+
+          <h1 class="ea-hero-title">
+            Be Among the First to Experience the Future of AI Operations
+          </h1>
+
+          <p class="ea-hero-lead">
+            Get early access to Nixora, the operational layer for AI-generated software and AI agents. Experience a simpler way to deploy, manage, troubleshoot, and operate software.
+          </p>
+
+          <p class="ea-hero-sub">
+            Join our early access community and help shape the future of intelligent software operations.
+          </p>
+
+          <div class="ea-hero-actions">
+            <a href="#early-access-register" class="shiny-cta" data-ea-cta="hero">
+              <span>Join the Early Access Program</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="ea-status-strip">
+            <span><i class="dot-live" aria-hidden="true"></i> Available today: Web Dashboard &amp; MCP</span>
+            <span class="strip-sep" aria-hidden="true">·</span>
+            <span>In development: CLI &amp; AI Companion</span>
+            <span class="strip-sep" aria-hidden="true">·</span>
+            <span>{earlyAccessConfig.tentativeLaunchDate}</span>
+          </div>
+        </div>
+
+        <div id="early-access-register" class="ea-hero-form-slot">
+          <div class="ea-form-intro">
+            <h2 class="ea-form-heading">Get Your Early Access Invitation</h2>
+            <p class="ea-form-sub">
+              Register your interest and stay informed about early access announcements, product updates, and onboarding.
+            </p>
+          </div>
+          <EarlyAccess />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: What Early Users Can Expect (Unified Hairline Grid) -->
+    <section class="ea-section">
+      <div class="ea-container">
+        <div class="section-header">
+          <div class="ea-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>Early access benefits</span>
+          </div>
+          <h2 class="ea-h2">More Than Early Access. A Chance to Shape What Comes Next</h2>
+        </div>
+
+        <div class="benefits-board">
+          {
+            benefits.map((item) => (
+              <div class="benefit-cell">
+                <span class="ea-num">{item.num}</span>
+                <h3 class="ea-h3">{item.title}</h3>
+                <p class="ea-card-desc">{item.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: What Will You Get Access To? (Unified 3-Column Readiness Board) -->
+    <section class="ea-section">
+      <div class="ea-container">
+        <div class="section-header">
+          <div class="ea-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>Product readiness</span>
+          </div>
+          <h2 class="ea-h2">Explore What Nixora Is Building</h2>
+          <p class="ea-subtitle">
+            Clear separation between what is live today, what is actively in development, and our long-term roadmap.
+          </p>
+        </div>
+
+        <div class="readiness-board">
+          {
+            roadmapGroups.map((group) => (
+              <div class={`readiness-col ${group.live ? "is-live-col" : ""}`}>
+                <div class="readiness-head">
+                  <span class={`status-dot ${group.live ? "is-live" : ""}`} aria-hidden="true"></span>
+                  <span class="readiness-label">{group.label}</span>
+                </div>
+                <p class="rd-summary">{group.summary}</p>
+                <ul class="readiness-list">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4B: Founding Builder Credits & Referral Programme -->
+    <section id="credits-programme" class="ea-section">
+      <div class="ea-container">
+        <div class="ea-panel credits-split">
+          <div class="credits-copy">
+            <div class="ea-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>Founding Builder Programme · Proposed rollout</span>
+            </div>
+            <h2 class="ea-h2">Earn Nixora Credits for Early Participation &amp; Referrals</h2>
+            <p class="ea-body">
+              Join early, complete your first deployment, and invite fellow builders. Founding participants earn credits with no one-month expiry and may receive additional launch-phase benefits.
+            </p>
+
+            <ul class="credits-rules">
+              {
+                creditsPaths.map((item) => (
+                  <li>
+                    <strong>{item.title}</strong>
+                    <span>{item.description}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <aside class="credits-ledger-card" aria-label="Founding Builder Credits summary">
+            <div class="ledger-head">
+              <span class="ledger-title">Founding Builder Ledger</span>
+              <span class="ledger-status">Proposed rollout</span>
+            </div>
+
+            <div class="ledger-hero">
+              <div class="ledger-total">Up to 70</div>
+              <div class="ledger-sub">Nixora Credits (20 deploy + up to 50 referrals)</div>
+            </div>
+
+            <div class="ledger-rows">
+              <div class="ledger-row">
+                <span class="ledger-label">First successful deployment</span>
+                <span class="ledger-val is-accent">+20 Credits</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Qualifying referral (max 5)</span>
+                <span class="ledger-val">+10 / referral</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Expiry window</span>
+                <span class="ledger-val">No 1-month limit</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Referral standing check</span>
+                <span class="ledger-val">7 days active</span>
+              </div>
+            </div>
+
+            <p class="ledger-note">
+              Internal promotional rewards (not cash, crypto, or AI tokens) with no fixed currency value. Self-referrals and bots are ineligible.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Early Access Timeline -->
+    <section class="ea-section">
+      <div class="ea-container">
+        <div class="section-header">
+          <div class="ea-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>Early access timeline</span>
+          </div>
+          <h2 class="ea-h2">Your Journey with Nixora Starts Here</h2>
+          <p class="ea-launch-note">
+            Tentative wider launch: <strong>{earlyAccessConfig.tentativeLaunchDate}</strong>
+          </p>
+        </div>
+
+        <div class="timeline-board" id="ea-timeline-board">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-fill" id="ea-timeline-fill"></div>
+          </div>
+          <div class="timeline-steps">
+            {
+              timelineSteps.map((st, idx) => (
+                <div class={`timeline-step ${idx === 0 ? "is-active" : ""}`} data-tl-idx={idx}>
+                  <span class="ea-num">{st.step}</span>
+                  <h3 class="ea-h3">{st.title}</h3>
+                  <p class="ea-card-desc">{st.description}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ (Clean Accordion Panel) -->
+    <section class="ea-section">
+      <div class="ea-container">
+        <div class="section-header">
+          <div class="ea-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>Questions</span>
+          </div>
+          <h2 class="ea-h2">Early Access FAQ</h2>
+        </div>
+
+        <div class="faq-accordion">
+          {
+            faqs.map((item) => (
+              <details class="faq-row" name="early-access-faq">
+                <summary class="faq-q">
+                  <span>{item.q}</span>
+                  <span class="faq-chevron" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-a">{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Final CTA -->
+    <section class="ea-section ea-final">
+      <div class="ea-container">
+        <div class="ea-final-card">
+          <h2 class="ea-h2">Help Shape the Future of AI Software Operations</h2>
+          <p class="ea-subtitle">
+            Join the Nixora Early Access Program and become part of the next generation of intelligent software infrastructure.
+          </p>
+          <a href="#early-access-register" class="shiny-cta" data-ea-cta="final">
+            <span>Get Early Access</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
+              <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</InnerLayout>
+
+<script>
+  (() => {
+    const STORAGE_KEY = "nixora_ea_utm";
+    const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+    function getUtms() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl: Record<string, string> = {};
+      UTM_KEYS.forEach((k) => {
+        const val = params.get(k);
+        if (val) fromUrl[k] = val;
+      });
+      if (Object.keys(fromUrl).length > 0) {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fromUrl));
+        } catch {}
+        return fromUrl;
+      }
+      try {
+        const stored = sessionStorage.getItem(STORAGE_KEY);
+        return stored ? JSON.parse(stored) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function trackEvent(eventName: string, extra: Record<string, unknown> = {}) {
+      const payload = {
+        event: eventName,
+        path: window.location.pathname,
+        referrer: document.referrer || "direct",
+        ...getUtms(),
+        ...extra,
+      };
+      const w = window as unknown as Record<string, unknown>;
+      if (Array.isArray(w.dataLayer)) {
+        (w.dataLayer as unknown[]).push(payload);
+      }
+      if (typeof w.gtag === "function") {
+        (w.gtag as (cmd: string, name: string, params: Record<string, unknown>) => void)(
+          "event",
+          eventName,
+          payload
+        );
+      }
+      if (typeof w.plausible === "function") {
+        (w.plausible as (name: string, opts: { props: Record<string, unknown> }) => void)(
+          eventName,
+          { props: payload }
+        );
+      }
+      window.dispatchEvent(new CustomEvent("nixora:analytics", { detail: payload }));
+    }
+
+    trackEvent("early_access_page_view");
+
+    document.querySelectorAll<HTMLAnchorElement>("[data-ea-cta]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        trackEvent("early_access_cta_click", { cta_location: btn.dataset.eaCta || "unknown" });
+        const target = document.getElementById("early-access-register");
+        const nameInput = document.getElementById("name") as HTMLInputElement | null;
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => nameInput?.focus({ preventScroll: true }), 350);
+        }
+      });
+    });
+
+    // Subtle timeline progression
+    const tlBoard = document.getElementById("ea-timeline-board");
+    if (tlBoard) {
+      const steps = Array.from(tlBoard.querySelectorAll<HTMLElement>("[data-tl-idx]"));
+      const fill = document.getElementById("ea-timeline-fill");
+      let idx = 0;
+      if (steps.length) {
+        setInterval(() => {
+          idx = (idx + 1) % steps.length;
+          steps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+          if (fill) fill.style.transform = `scaleX(${(idx + 1) / steps.length})`;
+        }, 2400);
+      }
+    }
+
+    // Exclusive FAQ accordion: opening one closes any other open item
+    const faqRows = Array.from(document.querySelectorAll<HTMLDetailsElement>(".faq-accordion .faq-row"));
+    faqRows.forEach((row) => {
+      row.addEventListener("toggle", () => {
+        if (row.open) {
+          faqRows.forEach((other) => {
+            if (other !== row && other.open) other.open = false;
+          });
+        }
+      });
+    });
+
+    const formSection = document.getElementById("early-access");
+    const form = document.getElementById("waitlist-form");
+    const successEl = document.getElementById("form-success");
+
+    if (formSection && "IntersectionObserver" in window) {
+      let viewed = false;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (!viewed && entries.some((entry) => entry.isIntersecting)) {
+            viewed = true;
+            trackEvent("early_access_form_view");
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      obs.observe(formSection);
+    }
+
+    if (form) {
+      form.addEventListener("submit", () => {
+        trackEvent("early_access_form_submit");
+      });
+    }
+
+    if (successEl && "MutationObserver" in window) {
+      let succeeded = false;
+      const mObs = new MutationObserver(() => {
+        const display = window.getComputedStyle(successEl).display;
+        if (!succeeded && display !== "none") {
+          succeeded = true;
+          trackEvent("early_access_registration_success");
+          mObs.disconnect();
+        }
+      });
+      mObs.observe(successEl, { attributes: true, attributeFilter: ["style", "class"] });
+    }
+  })();
+</script>
+
+<style>
+  .ea-page {
+    width: 100%;
+  }
+
+  .ea-section {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .ea-hero {
+    padding: 4rem 1.5rem 3rem;
+  }
+
+  .ea-container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .ea-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .ea-hero-copy {
+    text-align: left;
+    min-width: 0;
+  }
+
+  .ea-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1.1rem;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .ea-hero-title {
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #f8fafc;
+    margin: 0 0 1rem;
+  }
+
+  .ea-hero-lead {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 0.65rem;
+    max-width: 560px;
+  }
+
+  .ea-hero-sub {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0 0 1.5rem;
+    max-width: 540px;
+  }
+
+  .ea-hero-actions {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .cta-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .ea-status-strip {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .ea-hero-form-slot {
+    min-width: 0;
+  }
+
+  .ea-form-intro {
+    margin-bottom: 0.85rem;
+  }
+
+  .ea-form-heading {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+    margin: 0 0 0.35rem;
+    line-height: 1.25;
+  }
+
+  .ea-form-sub {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .ea-hero-form-slot :global(#early-access) {
+    padding: 0 !important;
+  }
+
+  .ea-hero-form-slot :global(.early-access-content) {
+    max-width: 100%;
+  }
+
+  .ea-hero-form-slot :global(.early-access-layout) {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  .ea-hero-form-slot :global(.early-access-copy) {
+    display: none !important;
+  }
+
+  .ea-hero-form-slot :global(.early-access-card) {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ea-status-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+
+  .strip-sep {
+    color: rgba(255, 255, 255, 0.2);
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+
+  .ea-h2 {
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.75rem;
+    line-height: 1.18;
+  }
+
+  .ea-subtitle {
+    font-size: 0.975rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0 auto;
+  }
+
+  .ea-launch-note {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .ea-launch-note strong {
+    color: #c4b5fd;
+    font-weight: 500;
+  }
+
+  .ea-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 2rem;
+  }
+
+  .ea-what-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .ea-body {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin: 0 0 0.8rem;
+  }
+
+  .ea-body:last-child {
+    margin-bottom: 0;
+  }
+
+  .what-contrast {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contrast-row {
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 1.05rem 1.15rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .contrast-row:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .contrast-row.is-nixora {
+    border-color: rgba(167, 139, 250, 0.35);
+  }
+
+  .contrast-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-bottom: 0.3rem;
+  }
+
+  .contrast-tag.is-accent {
+    color: #c4b5fd;
+  }
+
+  .contrast-row p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  /* Unified Hairline Benefits Board */
+  .benefits-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .benefit-cell {
+    padding: 1.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease-out;
+  }
+
+  .benefit-cell:hover {
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .ea-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: #c4b5fd;
+  }
+
+  .ea-h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  .ea-card-desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  /* Clean 3-Column Readiness Board */
+  .readiness-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .readiness-col {
+    padding: 1.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s ease;
+  }
+
+  .readiness-col:hover {
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .readiness-col.is-live-col {
+    background: rgba(74, 222, 128, 0.02);
+  }
+
+  .readiness-col:last-child {
+    border-right: none;
+  }
+
+  .readiness-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .rd-summary {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0 0 1rem;
+  }
+
+  /* Founding Builder Credits & Referral Split */
+  .credits-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .credits-rules {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .credits-rules li {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .credits-rules li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .credits-rules strong {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .credits-rules span {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #94a3b8;
+  }
+
+  .credits-ledger-card {
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ledger-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .ledger-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .ledger-status {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .ledger-hero {
+    padding: 0.25rem 0;
+  }
+
+  .ledger-total {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger-sub {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .ledger-rows {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .ledger-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.8125rem;
+  }
+
+  .ledger-label {
+    color: #94a3b8;
+  }
+
+  .ledger-val {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: #e2e8f0;
+    text-align: right;
+  }
+
+  .ledger-val.is-accent {
+    color: #c4b5fd;
+  }
+
+  .ledger-note {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #64748b;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .status-dot.is-live {
+    background: #4ade80;
+  }
+
+  .readiness-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .readiness-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .readiness-list li {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #94a3b8;
+    padding-left: 0.85rem;
+    position: relative;
+  }
+
+  .readiness-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  /* Timeline Board */
+  .timeline-board {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+
+  .timeline-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-fill {
+    height: 100%;
+    width: 100%;
+    background: #a78bfa;
+    transform-origin: left;
+    transform: scaleX(0.2);
+    transition: transform 0.35s ease-out;
+  }
+
+  .timeline-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .timeline-step {
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .timeline-step.is-active {
+    background: #161a24;
+    border-color: rgba(167, 139, 250, 0.45);
+  }
+
+  /* Registration Banner above unmodified EarlyAccess component */
+  .ea-register-section {
+    padding-bottom: 0.5rem;
+  }
+
+  .ea-register-banner {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 0.25rem;
+  }
+
+  .ea-register-banner .ea-num {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  /* Clean FAQ Accordion */
+  .faq-accordion {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    margin: 0;
+    padding: 0 1.35rem 1.15rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .ea-final {
+    padding-bottom: 5rem;
+  }
+
+  .ea-final-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ea-final-card .ea-subtitle {
+    max-width: 600px;
+  }
+
+  @media (max-width: 1024px) {
+    .benefits-board,
+    .timeline-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .readiness-board {
+      grid-template-columns: 1fr;
+    }
+
+    .readiness-col {
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .readiness-col:last-child {
+      border-bottom: none;
+    }
+
+    .credits-split {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .ea-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ea-what-panel {
+      grid-template-columns: 1fr;
+      padding: 1.35rem;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ea-section {
+      padding: 2.75rem 1.15rem;
+    }
+
+    .ea-hero {
+      padding: 3rem 1.15rem 2.25rem;
+    }
+
+    .benefits-board,
+    .readiness-board,
+    .timeline-steps {
+      grid-template-columns: 1fr;
+    }
+
+    .benefit-cell,
+    .readiness-col {
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .ea-final-card {
+      padding: 2rem 1.25rem;
+    }
+  }
+</style>

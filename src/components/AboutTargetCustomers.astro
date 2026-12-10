@@ -1,321 +1,407 @@
 ---
 const segments = [
   {
-    name: "Individual developers",
-    description:
-      "Developers building applications with AI coding tools who want a simpler deployment experience.",
+    role: "Individual Developers",
+    badge: "Solo Builders",
+    headline: "Zero-friction deployments for AI-assisted engineers",
+    description: "Developers generating apps with Cursor, Claude, or Codex who want instant live URLs without wrestling with Dockerfiles, port mappings, or reverse proxies.",
+    highlights: ["Single CLI command (nixora deploy)", "Instant public HTTPS URL", "Automatic runtime detection"]
   },
   {
-    name: "AI-native builders and startups",
-    description:
-      "Small teams creating multiple applications and agents without wanting to manage every infrastructure component themselves.",
+    role: "AI-Native Startups",
+    badge: "High Velocity",
+    headline: "Ship dozens of services without a dedicated DevOps hire",
+    description: "Fast-moving teams shipping multiple apps, landing pages, and agent services weekly without having to configure cloud networking or infrastructure plumbing.",
+    highlights: ["Multi-service support", "Isolated container sandboxes", "Predictable compute costs"]
   },
   {
-    name: "Engineering teams",
-    description:
-      "Teams that need consistent deployment and operational workflows across different applications and environments.",
+    role: "Engineering Teams",
+    badge: "Team Consistency",
+    headline: "Standardized environments across every application",
+    description: "Teams that need reliable preview environments, unified build pipelines, and automated root-cause diagnosis when deployments fail.",
+    highlights: ["Shared environment variables", "Consistent production builds", "Instant diagnostic guidance"]
   },
   {
-    name: "Enterprises",
-    description:
-      "Organizations that want to integrate deployment and operational management with their existing infrastructure, security controls, and CI/CD processes.",
+    role: "AI Agent Developers",
+    badge: "Emerging Workloads",
+    headline: "Production runtime for autonomous agents & MCP servers",
+    description: "Builders developing long-running agents, Model Context Protocol (MCP) servers, and tool execution sandboxes that require stable compute and persistent networking.",
+    highlights: ["Persistent background compute", "MCP server connectivity", "Continuous uptime monitoring"]
   },
   {
-    name: "AI agent developers",
-    description:
-      "Teams that need to deploy, test, and eventually manage agents as reliable production workloads.",
-  },
+    role: "Enterprise Teams",
+    badge: "Governance & Control",
+    headline: "Centralized operational control plane for company software & AI agents",
+    description: "Organizations seeking to integrate AI-generated software and agent workflows with existing enterprise security controls, CI/CD pipelines, and infrastructure governance.",
+    highlights: ["Centralized observability", "Resource quota enforcement", "Enterprise audit integration"]
+  }
 ];
 ---
 
-<section class="target-customers">
-  <div class="target-inner">
+<section id="customers" class="target-customers-section">
+  <div class="target-container">
 
-    <!-- Heading -->
+    <!-- Header -->
     <header class="target-header">
-      <p class="target-eyebrow">Target customers</p>
-
-      <h2>
-        Who Nixora is <span>built for.</span>
+      <div class="target-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Target Customers</span>
+      </div>
+      <h2 class="target-headline">
+        Who Nixora is built for
       </h2>
-
-      <p class="target-description">
-        Nixora is intended to serve several customer groups, from individual
-        developers to enterprise teams.
+      <p class="target-subhead">
+        From solo founders shipping prototypes in minutes to engineering teams managing fleets of services, Nixora provides the operational foundation.
       </p>
     </header>
 
-    <!-- Customer Segments -->
-    <div class="segments-list">
+    <!-- Cards Grid -->
+    <div class="segments-grid">
       {segments.map((segment) => (
-        <article class="segment-row">
-          <div class="segment-heading">
-            <h3>{segment.name}</h3>
+        <article class="segment-card">
+          <div class="card-top-row">
+            <span class="segment-role">{segment.role}</span>
+            <span class="segment-badge">{segment.badge}</span>
           </div>
 
-          <p class="segment-description">
-            {segment.description}
-          </p>
+          <h3 class="segment-headline">{segment.headline}</h3>
+          
+          <p class="segment-desc">{segment.description}</p>
+
+          <ul class="segment-highlights" aria-label="Key Capabilities">
+            {segment.highlights.map((item) => (
+              <li>
+                <svg
+                  class="check-bullet"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </article>
       ))}
     </div>
 
-    <!-- Disclaimer and Product Link -->
-    <div class="target-footer">
-      <p class="target-note">
-        These are target customer segments. Supporting each segment's
-        complete requirements will require product development and customer
-        validation.
-      </p>
-
-      <a href="/product" class="product-link">
-        <span>See what's live today</span>
-        <svg
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M5 12h14" />
-          <path d="m12 5 7 7-7 7" />
-        </svg>
-      </a>
+    <!-- Bottom Action Row -->
+    <div class="target-action-box">
+      <div class="action-text">
+        <p class="action-note">
+          Have an architecture question or need custom deployment support for your team?
+        </p>
+      </div>
+      <div class="action-buttons">
+        <a href="/product" class="btn-primary">
+          Explore Product Capabilities
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+        <a href="https://calendly.com/ceo-nixora/30min" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Book Founder Call →
+        </a>
+      </div>
     </div>
 
   </div>
 </section>
 
 <style>
-  /* Main Section */
-  .target-customers {
+  .target-customers-section {
     position: relative;
-    overflow: clip;
-    padding: 6rem 1.5rem;
-    color: #fff;
+    padding: 3.5rem 1.5rem;
+    color: #ededed;
+    box-sizing: border-box;
   }
 
-  .target-inner {
-    max-width: 1152px;
+  .target-container {
+    max-width: 1160px;
     margin: 0 auto;
-  }
-
-  /* Heading */
-  .target-header {
-    max-width: 672px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .target-eyebrow {
-    margin: 0;
-    color: #a78bfa;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .target-header h2 {
-    margin: 1rem 0 0;
-    color: #fff;
-    font-size: clamp(1.5rem, 4vw, 3rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.04em;
-  }
-
-  .target-header h2 span {
-    color: #a78bfa;
-  }
-
-  .target-description {
-    margin: 1.25rem auto 0;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 0.95rem;
-    line-height: 1.8;
-  }
-
-  /* Customer Segments */
-  .segments-list {
-    overflow: hidden;
-    margin-top: 3rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .segment-row {
-    position: relative;
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.5rem 1.75rem;
-    transition: background 0.3s ease;
-  }
-
-  .segment-row:not(:last-child) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  }
-
-  .segment-row::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 2px;
-    background: #a78bfa;
-    transform: scaleY(0);
-    transform-origin: center;
-    transition: transform 0.3s ease;
-  }
-
-  .segment-row:hover {
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  .segment-row:hover::before {
-    transform: scaleY(1);
-  }
-
-  .segment-heading h3 {
-    margin: 0;
-    color: #fff;
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    transition: color 0.3s ease;
-  }
-
-  .segment-row:hover h3 {
-    color: #a78bfa;
-  }
-
-  .segment-description {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 0.9rem;
-    line-height: 1.8;
-  }
-
-  /* Footer */
-  .target-footer {
     display: flex;
     flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* Header */
+  .target-header {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 1rem;
-    margin-top: 1.5rem;
   }
 
-  .target-note {
-    max-width: 672px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 0.8rem;
-    line-height: 1.8;
-  }
-
-  .product-link {
+  .target-kicker {
     display: inline-flex;
-    width: fit-content;
-    flex-shrink: 0;
     align-items: center;
     gap: 0.5rem;
-    color: rgba(255, 255, 255, 0.7);
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .target-headline {
+    margin: 0;
+    color: #ededed;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .target-subhead {
+    max-width: 36rem;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  /* Grid */
+  .segments-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+  }
+
+  .segment-card {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #101217;
+    box-sizing: border-box;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .segment-card:nth-child(4),
+  .segment-card:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .segment-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .segment-role {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #ededed;
+    letter-spacing: 0;
+  }
+
+  .segment-badge {
+    font-size: 0.75rem;
+    font-weight: 400;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #a1a1aa;
+  }
+
+  .segment-headline {
+    margin: 0 0 0.75rem;
+    color: #ededed;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .segment-desc {
+    margin: 0 0 1.5rem;
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    flex-grow: 1;
+  }
+
+  .segment-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .segment-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: #a1a1aa;
+    line-height: 1.5;
+  }
+
+  .check-bullet {
+    color: #4cc38a;
+    flex-shrink: 0;
+  }
+
+  /* Bottom Action Box */
+  .target-action-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+    box-sizing: border-box;
+  }
+
+  .action-note {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: #ededed;
+    color: #0b0d14;
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .product-link svg {
-    transition: transform 0.3s ease;
+  .btn-primary:hover {
+    background: #ffffff;
   }
 
-  .product-link:hover {
-    color: #a78bfa;
+  .btn-primary:active {
+    transform: scale(0.98);
   }
 
-  .product-link:hover svg {
-    transform: translateX(4px);
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: transparent;
+    color: #ededed;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.04);
   }
 
   /* Responsive */
-  @media (min-width: 1024px) {
-    .segment-row {
-      grid-template-columns: 18rem 1fr;
-      align-items: baseline;
-      gap: 1.5rem;
-      padding: 1.75rem 2.25rem;
+  @media (max-width: 1024px) {
+    .segments-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .segment-description {
-      font-size: 1rem;
-      line-height: 2;
+    .segment-card,
+    .segment-card:nth-child(4),
+    .segment-card:nth-child(5) {
+      grid-column: span 1;
     }
 
-    .target-footer {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      margin-top: 2rem;
+    .segment-card:nth-child(5) {
+      grid-column: span 2;
     }
   }
 
   @media (max-width: 768px) {
-    .target-customers {
-      padding: 4rem 1.35rem;
+    .target-customers-section {
+      padding: 4rem 1.25rem;
     }
 
-    .segments-list {
-      margin-top: 2.5rem;
+    .segments-grid {
+      grid-template-columns: 1fr;
     }
 
-    .segment-row {
-      padding: 1.5rem 1.25rem;
+    .segment-card,
+    .segment-card:nth-child(4),
+    .segment-card:nth-child(5) {
+      grid-column: span 1;
     }
 
-    .segment-heading h3 {
-      font-size: 1.05rem;
+    .target-action-box {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.5rem;
     }
 
-    .segment-description {
-      font-size: 0.875rem;
-      line-height: 1.8;
-    }
-
-    .target-footer {
+    .action-buttons {
       width: 100%;
-      align-items: center;
-      text-align: center;
+      flex-direction: column;
     }
 
-    .target-note {
+    .btn-primary, .btn-secondary {
       width: 100%;
-      max-width: 100%;
-      text-align: center;
-    }
-
-    .product-link {
-      align-self: center;
       justify-content: center;
-    }
-  }
-
-  /* Reduced Motion */
-  @media (prefers-reduced-motion: reduce) {
-    .segment-row,
-    .segment-row::before,
-    .segment-heading h3,
-    .product-link,
-    .product-link svg {
-      transition: none;
     }
   }
 </style>

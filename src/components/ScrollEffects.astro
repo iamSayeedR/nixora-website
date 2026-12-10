@@ -206,28 +206,7 @@
         );
       });
 
-      // ---------- Section exit: blur + fade (desktop only) ----------
-      if (main.tagName === "MAIN" && window.matchMedia("(min-width: 769px)").matches) {
-        const holder =
-          main.children.length === 1 ? (main.children[0] as HTMLElement) : main;
-        const sections = Array.from(holder.children) as HTMLElement[];
-        sections.forEach((sec, i) => {
-          if (i === sections.length - 1) return;
-          gsap.to(sec, {
-            opacity: 0.2,
-            filter: "blur(5px)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: sec,
-              start: "bottom 30%",
-              end: "bottom 0%",
-              scrub: true,
-              onLeaveBack: () => gsap.set(sec, { clearProps: "filter,opacity" }),
-            },
-          });
-        });
-      }
-
+      // Clean unslop pass: Removed section-level exit blur
       root.classList.remove("anim");
     };
 

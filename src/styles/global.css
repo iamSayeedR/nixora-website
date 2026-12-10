@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", "Fira Code", monospace;
 }
 
@@ -13,19 +13,23 @@
     box-sizing: border-box;
   }
   html {
-    /* scroll-behavior: smooth; */
-    scroll-padding-top: 60px;
-    /* overflow-x: hidden; */
+    scroll-padding-top: 64px;
     width: 100%;
   }
   body {
-    background-color: #111;
-    color: #fff;
+    background-color: #0b0c10;
+    background-image:
+      radial-gradient(ellipse 85% 42% at 50% -6%, rgba(167, 139, 250, 0.08), transparent 72%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #f4f4f6;
     font-family:
       "Inter",
       -apple-system,
       BlinkMacSystemFont,
       "Segoe UI",
+      Roboto,
       sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -42,34 +46,31 @@
   }
 }
 
-/* ─────────────── Custom Scrollbar Styling ─────────────── */
-/* Firefox */
+/* ─────────────── Quiet Scrollbar ─────────────── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #7c3aed #0a0a0a;
+  scrollbar-color: #272832 #0b0c10;
 }
 
-/* WebKit (Chrome, Safari, Edge) */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #0b0c10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
-  border-radius: 9999px;
-  border: 2px solid #0a0a0a;
+  background: #272832;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #c4b5fd 0%, #8b5cf6 100%);
+  background: #3f4050;
 }
 
-/* ─────────────── Fixed Header Scroll Behavior ─────────────── */
+/* ─────────────── Quiet Fixed Header ─────────────── */
 .site-header {
   position: fixed;
   top: 0;
@@ -81,176 +82,132 @@
   justify-content: space-between;
   padding: 0 2rem;
   height: 60px;
-  background-color: transparent;
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
-  border-bottom: 1px solid transparent;
+  background-color: rgba(11, 12, 16, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   transition:
-    background-color 300ms ease,
-    border-color 300ms ease,
-    backdrop-filter 300ms ease,
-    -webkit-backdrop-filter 300ms ease;
-  will-change: background-color, border-color, backdrop-filter;
+    background-color 200ms ease,
+    border-color 200ms ease;
 }
 
 .site-header.scrolled {
-  background-color: rgba(17, 17, 17, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(11, 12, 16, 0.95);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Page main container spacing for fixed header */
 main {
   padding-top: 60px;
 }
 
 /* ─────────────── Typography ─────────────── */
 .section-headline {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: #fff;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #f4f4f6;
   margin: 0;
   display: block;
   width: 100%;
 }
+
 .section-headline .accent {
   color: #a78bfa;
 }
 
 .section-headline-sm {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.025em;
-  color: #fff;
+  color: #f4f4f6;
   margin: 0;
   display: block;
   width: 100%;
 }
+
 .section-headline-sm .accent {
   color: #a78bfa;
 }
 
 .section-para {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.7;
   color: #a1a1aa;
-  max-width: 640px;
+  max-width: 600px;
   width: 100%;
   display: block;
   margin: 0;
 }
+
 .section-para .highlight {
-  color: #fff;
+  color: #f4f4f6;
   font-weight: 500;
 }
 
-/* ─────────────── Shiny pill CTA button ─────────────── */
-@keyframes cta-border-spin {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
+/* ─────────────── Tactile Clean CTA ─────────────── */
 .shiny-cta {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1.3rem;
-  border-radius: 9999px;
-  background-color: #0c0a12;
-  color: #fff;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 8px;
+  background-color: #171822;
+  color: #f4f4f6;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
   font-family: inherit;
-  overflow: hidden;
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.4);
   transition:
-    background-color 250ms ease,
-    box-shadow 250ms ease,
-    border-color 250ms ease;
-  isolation: isolate;
-  min-height: 44px;
-}
-
-.shiny-cta::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 250%;
-  height: 400%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0%,
-    transparent 50%,
-    rgba(167, 139, 250, 0.3) 65%,
-    rgba(255, 255, 255, 0.95) 82%,
-    rgba(167, 139, 250, 1) 92%,
-    transparent 100%
-  );
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: cta-border-spin 3s linear infinite;
-  z-index: -2;
-  pointer-events: none;
-}
-
-.shiny-cta::after {
-  content: "";
-  position: absolute;
-  inset: 1.5px;
-  border-radius: 9999px;
-  background-color: #0c0a12;
-  z-index: -1;
-  pointer-events: none;
-  transition: background-color 250ms ease;
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 40px;
 }
 
 .shiny-cta:hover {
+  background-color: #1e202e;
   border-color: rgba(167, 139, 250, 0.6);
-  box-shadow: 0 0 28px rgba(167, 139, 250, 0.45);
+  color: #ffffff;
 }
 
-.shiny-cta:hover::after {
-  background-color: #161126;
+.shiny-cta:active {
+  transform: scale(0.98);
 }
 
-/* ─────────────── Pills & badges ─────────────── */
+/* ─────────────── Calm Announcement Pill ─────────────── */
 .announcement-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.3rem 0.85rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  border: 1px solid rgba(167, 139, 250, 0.25);
-  background: rgba(167, 139, 250, 0.07);
-  font-size: 0.8125rem;
-  color: #a78bfa;
-  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  font-weight: 400;
   max-width: 100%;
 }
 
 .announcement-pill .new-badge {
-  background: #a78bfa;
-  color: #000;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.1rem 0.45rem;
+  background: rgba(167, 139, 250, 0.15);
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.05rem 0.4rem;
   border-radius: 9999px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   flex-shrink: 0;
 }
 
@@ -258,52 +215,47 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  border: 1px solid rgba(167, 139, 250, 0.2);
-  background: rgba(167, 139, 250, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
   font-size: 0.7rem;
-  color: #a78bfa;
-  font-weight: 500;
-  font-style: italic;
+  color: #71717a;
+  font-weight: 400;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-/* ─────────────── Separators ─────────────── */
-.separator {
-  display: none;
-}
-
-/* ─────────────── Feature cell grid ─────────────── */
+/* ─────────────── Feature Cell Grid ─────────────── */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1px;
-  border: 1px solid #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   overflow: hidden;
-  background: #1f1f1f;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .feature-cell {
-  background: #111;
+  background: #101217;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-/* ─────────────── Animated counter ─────────────── */
+/* ─────────────── Metrics & Numbers ─────────────── */
 .stat-number {
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  color: #f4f4f6;
 }
 
-/* ─────────────── Responsive Layout Rules ─────────────── */
+/* ─────────────── Responsive Layout ─────────────── */
 @media (max-width: 992px) {
   .hero-cards-grid {
     grid-template-columns: repeat(2, 1fr) !important;
@@ -311,6 +263,9 @@ main {
 }
 
 @media (max-width: 768px) {
+  .site-header {
+    padding: 0 1.25rem;
+  }
   .arch-grid {
     grid-template-columns: 1fr !important;
   }
@@ -344,11 +299,11 @@ main {
     padding-right: 1.25rem !important;
   }
   .section-headline {
-    font-size: clamp(1.75rem, 6.5vw, 2.5rem) !important;
+    font-size: clamp(1.75rem, 6vw, 2.25rem) !important;
   }
   .section-para {
     font-size: 0.9375rem !important;
-    line-height: 1.65 !important;
+    line-height: 1.6 !important;
   }
 }
 
@@ -356,14 +311,9 @@ main {
   .traction-grid {
     grid-template-columns: 1fr !important;
   }
-  .announcement-pill {
-    font-size: 0.75rem !important;
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
-  }
 }
-/* Screen reader only - visible to crawlers, hidden from visual display */
+
+/* Screen reader only */
 .sr-only {
   position: absolute;
   width: 1px;

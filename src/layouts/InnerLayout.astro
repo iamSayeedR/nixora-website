@@ -6,13 +6,37 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
   image?: string;
   canonicalURL?: string;
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
 }
-const { title, description, image, canonicalURL, jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  twitterTitle,
+  twitterDescription,
+  image,
+  canonicalURL,
+  jsonLd,
+} = Astro.props;
 ---
-<Layout title={title} description={description} image={image} canonicalURL={canonicalURL} jsonLd={jsonLd}>
+<Layout
+  title={title}
+  description={description}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  twitterTitle={twitterTitle}
+  twitterDescription={twitterDescription}
+  image={image}
+  canonicalURL={canonicalURL}
+  jsonLd={jsonLd}
+>
   <Header />
   <main id="main-content" style="min-height:80vh;">
     <slot />

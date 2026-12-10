@@ -1,0 +1,228 @@
+---
+const differentiators = [
+  {
+    num: "01",
+    title: "Outcome-oriented execution",
+    status: "CLI today · NL in dev",
+    live: true,
+    description: "Describe the outcome you want instead of wiring containers, ports, and networking manually.",
+  },
+  {
+    num: "02",
+    title: "Intelligent diagnosis",
+    status: "Available today",
+    live: true,
+    description: "Isolate deployment errors from logs and surface actionable root-cause fix guidance.",
+  },
+  {
+    num: "03",
+    title: "Agent-native operations",
+    status: "In development",
+    live: false,
+    description: "Let AI coding agents deploy and verify apps through scoped MCP workflows.",
+  },
+  {
+    num: "04",
+    title: "Lifecycle management",
+    status: "Long-term vision",
+    live: false,
+    description: "Expand from deployment into monitoring, optimization, governance, and autonomous ops.",
+  },
+];
+---
+
+<section id="why-nixora" class="why-section">
+  <div class="why-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Why Nixora</span>
+      </div>
+      <h2 class="section-title">Why Nixora?</h2>
+      <p class="section-subtitle">
+        Not just another hosting dashboard. An intelligent execution layer built for AI-generated software and agents.
+      </p>
+    </div>
+
+    <div class="why-board">
+      {
+        differentiators.map((item) => (
+          <article class="why-cell">
+            <div class="why-cell-top">
+              <span class="why-num">{item.num}</span>
+              <span class="why-status">
+                <span class={`status-dot ${item.live ? "is-live" : ""}`} aria-hidden="true"></span>
+                {item.status}
+              </span>
+            </div>
+            <h3 class="why-cell-title">{item.title}</h3>
+            <p class="why-cell-desc">{item.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-section {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .why-container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.25rem;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .why-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .why-cell {
+    padding: 1.35rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .why-cell:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .why-cell:last-child {
+    border-right: none;
+  }
+
+  .why-cell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .why-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #c4b5fd;
+  }
+
+  .why-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: #64748b;
+  }
+
+  .status-dot.is-live {
+    background: #4ade80;
+  }
+
+  .why-cell-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  .why-cell-desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .why-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .why-cell {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .why-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .why-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .why-section {
+      padding: 2.75rem 1.15rem;
+    }
+
+    .why-board {
+      grid-template-columns: 1fr;
+    }
+
+    .why-cell {
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .why-cell:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

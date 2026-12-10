@@ -7,6 +7,10 @@ import ScrollEffects from '../components/ScrollEffects.astro';   // 👈 ye add 
 interface Props {
   title: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
   image?: string;
   canonicalURL?: string;
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
@@ -16,15 +20,30 @@ interface Props {
 const {
   title,
   description = "Nixora is being built as the control plane for AI-generated software and AI agents: understand, deploy, operate, and evolve the infrastructure around them.",
-  image = "/og-image-v2.png",
+  ogTitle,
+  ogDescription,
+  twitterTitle,
+  twitterDescription,
+  image = "/og-image.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://nixora.co.in").href,
   jsonLd,
   googleVerification
 } = Astro.props;
 
+const resolvedOgTitle = ogTitle ?? title;
+const resolvedOgDescription = ogDescription ?? description;
+const resolvedTwitterTitle = twitterTitle ?? resolvedOgTitle;
+const resolvedTwitterDescription = twitterDescription ?? resolvedOgDescription;
+
+const vercelOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : null;
 const siteUrl = "https://nixora.co.in/";
-const imageUrl = new URL(image, siteUrl).href;
-const imageUrlWebp = new URL(image.replace(/\.png$/, '.webp'), siteUrl).href;
+const imageOrigin = vercelOrigin ?? siteUrl;
+const imageUrl = new URL(image, imageOrigin).href;
+const imageUrlWebp = new URL(image.replace(/\.png$/, '.webp'), imageOrigin).href;
 const logoUrl = new URL("/logo-full.jpg", siteUrl).href;
 
 // Enhanced Nixora Entity Schema (@graph) per claude-seo E-E-A-T & Schema guidelines
@@ -133,9 +152,10 @@ const nixoraSchema = {
   <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonicalURL} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
+  <meta property="og:title" content={resolvedOgTitle} />
+  <meta property="og:description" content={resolvedOgDescription} />
   <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Nixora" />
@@ -149,11 +169,11 @@ const nixoraSchema = {
 
   <meta
     name="twitter:title"
-    content={title}
+    content={resolvedTwitterTitle}
   />
   <meta
     name="twitter:description"
-    content={description}
+    content={resolvedTwitterDescription}
   />
   <meta
     name="twitter:image"
@@ -161,7 +181,7 @@ const nixoraSchema = {
   />
   <meta
     name="twitter:image:alt"
-    content="Nixora — The Control Plane for AI-generated Software and AI Agents"
+    content="Nixora: The Control Plane for AI-generated Software and AI Agents"
   />
 
 
@@ -196,7 +216,28 @@ const nixoraSchema = {
   <a href="#main-content" class="skip-link">Skip to content</a>
   <CursorGlow />
   <slot />
-  <ScrollEffects /> 
+  <ScrollEffects />
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var utms = new URLSearchParams();
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        var v = params.get(k);
+        if (v) utms.set(k, v);
+      });
+      var qs = utms.toString();
+      if (qs) {
+        try {
+          var obj = {};
+          utms.forEach(function (val, key) { obj[key] = val; });
+          sessionStorage.setItem("nixora_ea_utm", JSON.stringify(obj));
+        } catch (e) {}
+        document.querySelectorAll('a[href="/early-access"]').forEach(function (a) {
+          a.setAttribute("href", "/early-access?" + qs);
+        });
+      }
+    })();
+  </script>
   <style>
     .skip-link {
       position: absolute;

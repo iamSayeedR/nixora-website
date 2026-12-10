@@ -6,14 +6,111 @@ const comparisons = [
   {
     title: "Nixora vs Vercel",
     slug: "/compare/nixora-vs-vercel/",
-    description: "Compare Vercel's frontend-focused web platform with Nixora's control plane built specifically for full-stack AI-generated applications and persistent AI agents.",
-    focus: "Developer Platforms"
+    tag: "Developer platforms",
+    headline: "Frontend Edge Cloud vs Full-Stack AI Control Plane",
+    description: "Compare Vercel's Git-first web platform against Nixora's control plane built specifically for full-stack AI-generated applications, persistent runtimes, and autonomous agents.",
+    pills: ["Next.js / Edge Functions", "Background Containers", "Persistent WebSockets"],
+    highlights: [
+      { label: "Vercel", text: "Optimized for static sites, Next.js, and serverless edge functions" },
+      { label: "Nixora", text: "Persistent container compute for full-stack apps and long-running AI agents" }
+    ]
   },
   {
-    title: "Nixora vs Traditional Cloud Deployment",
+    title: "Nixora vs Traditional Cloud",
     slug: "/compare/nixora-vs-traditional-cloud/",
-    description: "Compare manual Dockerfile setup, cloud compute configuration, and ingress routing against Nixora's zero-config CLI deployment and diagnostic engine.",
-    focus: "Cloud Infrastructure"
+    tag: "Cloud infrastructure",
+    headline: "Manual DevOps Plumbing vs Automated Control Plane",
+    description: "Compare manual Dockerfiles, cloud server provisioning, and ingress configuration (AWS, GCP, DigitalOcean) against Nixora's zero-config CLI deployment and diagnostic engine.",
+    pills: ["Dockerfiles & VPCs", "Zero-Config Ingress", "Autonomous Diagnostics"],
+    highlights: [
+      { label: "Traditional", text: "Full control but requires 20–45 mins of manual Docker and networking setup" },
+      { label: "Nixora", text: "Single CLI command (<code>nixora deploy</code>), ships with automated HTTPS in &lt;15s" }
+    ]
+  }
+];
+
+const matrixRows = [
+  {
+    feature: "Primary Product Focus",
+    traditional: "Broad cloud infrastructure & managed services (AWS)",
+    vercel: "Application deployment, frontend edge & serverless (Vercel) / app infra (Railway)",
+    nixora: "Intelligent operational layer for AI software & agents",
+    nixoraHighlight: true
+  },
+  {
+    feature: "Operational Interaction Model",
+    traditional: "IAM, consoles, Terraform, or custom automation",
+    vercel: "Git push, dashboards, and service templates",
+    nixora: "Web Dashboard & MCP today; CLI, natural-language & voice AI Companion (in development)",
+    nixoraHighlight: true
+  },
+  {
+    feature: "Deployment & Runtime Setup",
+    traditional: "Full control via VPCs, ECS/EKS, EC2, or IaC",
+    vercel: "Managed builds, hosting, and service runtimes",
+    nixora: "Zero-config container deployment via <code>nixora deploy</code> (available today)",
+    nixoraHighlight: true
+  },
+  {
+    feature: "Failure Diagnosis",
+    traditional: "CloudWatch logs & manual metric correlation",
+    vercel: "Build logs and runtime log streams",
+    nixora: "Root-cause deployment diagnosis (available today)",
+    nixoraHighlight: true
+  },
+  {
+    feature: "Agent-Native Infrastructure (MCP)",
+    traditional: "Custom API / SDK wiring required",
+    vercel: "CLI/API integrations",
+    nixora: "MCP-based agent workflows & scoped permissions (in development)",
+    nixoraHighlight: true
+  },
+  {
+    feature: "Autonomous Lifecycle Operations",
+    traditional: "Manual runbooks & third-party APM tooling",
+    vercel: "Autoscaling and deployment rollbacks",
+    nixora: "Continuous monitoring, remediation & governance (long-term vision)",
+    nixoraHighlight: true
+  }
+];
+
+const paradigms = [
+  {
+    num: "01",
+    name: "Vercel",
+    platforms: "Frontend & Serverless Application Deployment",
+    description: "Focuses on application deployment, preview workflows, and global edge/serverless hosting for modern web apps.",
+    pros: "Fast Git-push previews, edge routing, and mature frontend DX",
+    cons: "Built around web deployment workflows rather than an AI operations companion",
+    bestFor: "Teams focused primarily on Next.js, web apps, and serverless endpoints"
+  },
+  {
+    num: "02",
+    name: "Railway",
+    platforms: "Application Infrastructure & Service Deployment",
+    description: "Focuses on developer-friendly application infrastructure, managed databases, and multi-service deployments.",
+    pros: "Clean canvas UI, persistent services, and quick database provisioning",
+    cons: "Still requires developers to manage service config and troubleshooting manually",
+    bestFor: "Developers wanting managed service hosting without AWS complexity"
+  },
+  {
+    num: "03",
+    name: "AWS & Cloud Hyperscalers",
+    platforms: "AWS · Google Cloud · Azure",
+    description: "Provides a broad cloud infrastructure and managed services ecosystem with deep configurability at global scale.",
+    pros: "Complete architectural flexibility, compliance, and raw cloud primitives",
+    cons: "High operational overhead across IAM, networking, containers, and debugging",
+    bestFor: "Organizations with dedicated platform and DevOps engineering teams"
+  },
+  {
+    num: "04",
+    name: "Nixora",
+    platforms: "Intelligent Operational Layer for AI Software & Agents",
+    description: "Aims to become an intelligent operational layer that executes and manages deployment, diagnosis, and agent workflows.",
+    pros: "Web Dashboard & MCP deploy & diagnosis today; CLI & AI Companion in development",
+    cons: "Currently in private preview; broader lifecycle and autonomous features are on the roadmap",
+    bestFor: "Builders and teams shipping AI-generated software and agents",
+    isFeatured: true
   }
 ];
 
@@ -28,379 +125,770 @@ const breadcrumbSchema = {
 ---
 
 <InnerLayout
-  title="Developer Platform Comparisons | Nixora"
-  description="Compare Nixora with traditional cloud platforms and developer deployment tools. Understand how an AI-native control plane helps manage AI-generated software and agents."
+  title="Nixora Comparisons | A New Approach to Software & Agent Operations"
+  description="Explore how Nixora approaches the deployment and operation of AI-generated applications and agents, compared with traditional development, deployment and infrastructure platforms."
+  ogTitle="A Different Approach to AI Software & Agent Operations"
+  ogDescription="Explore the difference between platforms that provide infrastructure tools and an intelligent operational platform designed to take on more of the work involved in running AI software and agents."
   jsonLd={breadcrumbSchema}
 >
-  <main class="compare-page">
+  <div class="compare-page">
 
     <!-- Page Header -->
     <header class="compare-header">
-      <div class="compare-eyebrow">Platform Architecture</div>
+      <div class="compare-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Platform Architecture</span>
+      </div>
 
-      <h1 class="section-headline">
-        Developer Platform <span class="accent">Comparisons</span>
+      <h1 class="compare-headline">
+        Developer Platform Comparisons
       </h1>
 
-      <p class="section-para">
-        Factual architectural comparisons between Nixora's control plane for AI-generated software and agents and existing developer hosting platforms.
+      <p class="compare-subhead">
+        Architectural trade-offs between traditional cloud servers, serverless frontend platforms, and Nixora's control plane for AI-generated workloads.
       </p>
     </header>
 
-    <!-- Comparisons Grid -->
-    <div class="comparisons-grid">
+    <!-- Top 2 Detailed Platform Comparisons (Bento Split) -->
+    <section class="comparisons-split" aria-label="Target platform comparisons">
       {comparisons.map((comp) => (
-        <article class="compare-card">
-
-          <div class="compare-focus">
-            {comp.focus}
+        <article class="platform-card">
+          <div class="platform-top">
+            <span class="platform-tag">{comp.tag}</span>
+            <div class="platform-pills">
+              {comp.pills.map((p) => (
+                <span class="tech-tag">{p}</span>
+              ))}
+            </div>
           </div>
 
-          <h2>
-            <a href={comp.slug}>
+          <h2 class="platform-title">
+            <a href={comp.slug} class="platform-title-link">
               {comp.title}
             </a>
           </h2>
 
-          <p class="compare-description">
+          <p class="platform-headline">{comp.headline}</p>
+
+          <p class="platform-desc">
             {comp.description}
           </p>
 
-          <div class="compare-link-wrap">
-            <a href={comp.slug} class="compare-link">
-              View comparison <span aria-hidden="true">→</span>
-            </a>
+          <div class="platform-highlights">
+            {comp.highlights.map((h) => (
+              <div class="highlight-row">
+                <span class="highlight-badge">{h.label}</span>
+                <span class="highlight-text" set:html={h.text} />
+              </div>
+            ))}
           </div>
 
+          <div class="platform-footer">
+            <a href={comp.slug} class="btn-compare-action">
+              <span>View full technical comparison</span>
+              <span class="arrow-symbol">→</span>
+            </a>
+          </div>
         </article>
       ))}
-    </div>
+    </section>
 
-    <!-- Editorial Context -->
-    <section class="compare-overview">
-      <div class="overview-section">
-        <h2>The Deployment Landscape for AI-Generated Software</h2>
-        <p>
-          AI coding agents such as Cursor, Claude Code, Codex, and Gemini CLI enable developers to produce working software prototypes, backend APIs, and agent workflows in minutes. However, moving generated applications from a local development environment into production requires solving an operational challenge: containerization, port mapping, environment provisioning, networking, failure diagnosis, and persistent hosting.
+    <!-- Side-by-Side Architectural Matrix -->
+    <section class="matrix-section" aria-label="Architectural comparison matrix">
+      <div class="matrix-header">
+        <span class="matrix-kicker">FEATURE-BY-FEATURE BREAKDOWN</span>
+        <h2 class="matrix-title">Architectural Capability Matrix</h2>
+        <p class="matrix-desc">
+          How Nixora's AI control plane compares against traditional infrastructure and frontend clouds on core operational dimensions.
         </p>
-        <p>
-          When choosing an infrastructure target for AI-generated code, engineering teams typically navigate three distinct approaches:
+      </div>
+
+      <div class="table-container">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col" class="th-feature">CAPABILITY</th>
+              <th scope="col" class="th-traditional">TRADITIONAL CLOUD (AWS/GCP)</th>
+              <th scope="col" class="th-vercel">FRONTEND CLOUD (VERCEL)</th>
+              <th scope="col" class="th-nixora">NIXORA (CONTROL PLANE)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matrixRows.map((row) => (
+              <tr>
+                <td class="td-feature">{row.feature}</td>
+                <td class="td-traditional">{row.traditional}</td>
+                <td class="td-vercel">{row.vercel}</td>
+                <td class="td-nixora">
+                  <span class="nixora-cell-content">
+                    <span class="nixora-check">✓</span>
+                    <span set:html={row.nixora} />
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- The 3 Deployment Paradigms -->
+    <section class="paradigms-section" aria-label="The three deployment paradigms">
+      <div class="paradigms-header">
+        <span class="matrix-kicker">THE DEPLOYMENT LANDSCAPE</span>
+        <h2 class="matrix-title">Three Architectural Approaches</h2>
+        <p class="matrix-desc">
+          When deploying code generated by AI coding tools, teams choose between raw infrastructure, serverless runtimes, or an automated control plane.
         </p>
       </div>
 
       <div class="paradigms-grid">
-        <div class="paradigm-card">
-          <div class="paradigm-num">01</div>
-          <h3>Traditional Cloud Infrastructure</h3>
-          <p>
-            Platforms such as AWS, Google Cloud, and DigitalOcean provide raw virtual machines, container clusters, and flexible networking. They grant complete operational control, but require manual Dockerfiles, reverse proxies, and infrastructure configuration for every project.
-          </p>
-          <div class="paradigm-meta">Best for: Enterprise teams with dedicated DevOps resources.</div>
-        </div>
+        {paradigms.map((p) => (
+          <article class:list={["paradigm-card", p.isFeatured ? "paradigm-featured" : ""]}>
+            <div class="paradigm-card-top">
+              <span class="paradigm-num">{p.num}</span>
+              <span class="paradigm-platforms">{p.platforms}</span>
+            </div>
 
-        <div class="paradigm-card">
-          <div class="paradigm-num">02</div>
-          <h3>Frontend & Serverless Clouds</h3>
-          <p>
-            Platforms like Vercel and Netlify excel at frontend web hosting, Git-push workflows, and serverless edge functions. However, applications with persistent backend processes, WebSocket connections, or background agent loops often hit serverless execution constraints.
-          </p>
-          <div class="paradigm-meta">Best for: Next.js, static sites, and frontend-heavy web apps.</div>
-        </div>
+            <h3 class="paradigm-title">{p.name}</h3>
 
-        <div class="paradigm-card paradigm-card-highlight">
-          <div class="paradigm-num">03</div>
-          <h3>AI-Native Control Planes (Nixora)</h3>
-          <p>
-            Nixora is being built as the operational control plane specifically designed for AI-generated software and AI agents. It simplifies deployment to a single CLI command (<code>nixora deploy</code>), automatically diagnoses deployment failures (<code>nixora diagnose</code>), and provides a long-term roadmap toward agent-native MCP deployment, monitoring, and autonomous operations.
-          </p>
-          <div class="paradigm-meta">Best for: Developers building with AI coding agents and autonomous workflows.</div>
-        </div>
+            <p class="paradigm-desc">{p.description}</p>
+
+            <div class="paradigm-tradeoffs">
+              <div class="tradeoff-item">
+                <span class="tradeoff-label label-pro">Strength:</span>
+                <span class="tradeoff-val">{p.pros}</span>
+              </div>
+              <div class="tradeoff-item">
+                <span class="tradeoff-label label-con">Constraint:</span>
+                <span class="tradeoff-val">{p.cons}</span>
+              </div>
+            </div>
+
+            <div class="paradigm-footer">
+              <span class="best-for-label">Best for:</span>
+              <span class="best-for-text">{p.bestFor}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Evaluation Framework Bento -->
+    <section class="evaluation-section" aria-label="Evaluation framework">
+      <div class="evaluation-header">
+        <span class="matrix-kicker">SELECTION FRAMEWORK</span>
+        <h2 class="matrix-title">How to Choose the Right Architecture</h2>
+        <p class="matrix-desc">
+          Key decision criteria when evaluating deployment platforms for AI-generated applications and agent workloads.
+        </p>
       </div>
 
-      <div class="overview-section">
-        <h2>Evaluating the Right Architecture for Your Workload</h2>
-        <p>
-          Every deployment model represents architectural trade-offs between flexibility, setup friction, and workload compatibility:
-        </p>
-        <ul class="compare-bullet-list">
-          <li>
-            <strong>Application Architecture:</strong> If your project is primarily a static frontend or serverless Next.js website, a platform like Vercel is well-established and mature. If your application requires a persistent container, background processes, or Python/FastAPI runtimes generated by AI coding tools, containerized deployment provides greater architectural flexibility.
-          </li>
-          <li>
-            <strong>DevOps Overhead:</strong> If your team has dedicated infrastructure engineers who maintain Terraform scripts and Kubernetes clusters, traditional cloud providers offer maximum configurability. If your priority is shipping AI-generated applications rapidly without authoring Dockerfiles or server configs, automated containerization reduces setup friction.
-          </li>
-          <li>
-            <strong>Diagnostic Capabilities:</strong> When an AI coding agent outputs application code, initial deployments frequently fail due to port binding mismatches or missing environment variables. An operational platform with built-in failure diagnosis helps developers identify and resolve configuration errors immediately.
-          </li>
-        </ul>
-        <p>
-          Explore our detailed technical comparisons above to understand how Nixora's CLI deployment model compares to <a href="/compare/nixora-vs-vercel/" class="inline-link">Vercel</a> and <a href="/compare/nixora-vs-traditional-cloud/" class="inline-link">Traditional Cloud Infrastructure</a>.
-        </p>
+      <div class="criteria-grid">
+        <div class="criteria-card">
+          <div class="criteria-num">01</div>
+          <h3 class="criteria-title">Application Runtime Profile</h3>
+          <p class="criteria-desc">
+            Static landing pages and frontend Next.js apps fit naturally into serverless platforms. However, if your AI coding agent outputs a Python/FastAPI backend, background worker, or stateful agent, persistent container compute is required.
+          </p>
+        </div>
+
+        <div class="criteria-card">
+          <div class="criteria-num">02</div>
+          <h3 class="criteria-title">DevOps & Operational Overhead</h3>
+          <p class="criteria-desc">
+            Dedicated infrastructure teams can maintain Terraform scripts and Kubernetes clusters. For builders and product teams moving at AI velocity, automated zero-config containerization eliminates the 20–45 minute manual setup tax per service.
+          </p>
+        </div>
+
+        <div class="criteria-card">
+          <div class="criteria-num">03</div>
+          <h3 class="criteria-title">Diagnostic & Failure Resolution</h3>
+          <p class="criteria-desc">
+            AI-generated applications frequently experience initial port collisions (3000 vs 8080) or missing environment keys. A control plane with built-in runtime diagnosis translates cryptic exit codes into actionable fixes immediately.
+          </p>
+        </div>
       </div>
     </section>
 
     <FinalCTA />
-  </main>
+  </div>
 </InnerLayout>
 
 <style>
   .compare-page {
     width: 100%;
-    max-width: 1150px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 4rem 2rem 5rem;
+    padding: 4rem 1.5rem 5rem;
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
+    gap: 4.5rem;
+    box-sizing: border-box;
+    color: #f4f4f6;
   }
 
+  /* Header */
   .compare-header {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    gap: 1.15rem;
   }
 
-  .compare-eyebrow {
-    font-size: 0.72rem;
-    color: #a78bfa;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-weight: 700;
-    font-family: 'Fira Code', monospace;
-  }
-
-  .compare-header .section-headline {
-    margin: 0;
-  }
-
-  .compare-header .section-para {
-    max-width: 640px;
-    margin: 0;
-  }
-
-  .comparisons-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .compare-card {
-    min-width: 0;
-    background: #0a0a0a;
-    border: 1px solid #1f1f1f;
-    border-radius: 12px;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    transition: border-color 0.25s ease;
-  }
-
-  .compare-card:hover {
-    border-color: rgba(167, 139, 250, 0.4);
-  }
-
-  .compare-focus {
-    width: fit-content;
-    font-size: 0.72rem;
-    color: #a78bfa;
-    font-family: 'Fira Code', monospace;
-    letter-spacing: 0.02em;
-  }
-
-  .compare-card h2 {
-    font-size: 1.25rem;
-    line-height: 1.4;
-    font-weight: 700;
-    margin: 0;
-  }
-
-  .compare-card h2 a {
-    color: #fff;
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .compare-card h2 a:hover {
-    color: #a78bfa;
-  }
-
-  .compare-description {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: #a1a1aa;
-    margin: 0;
-  }
-
-  .compare-link-wrap {
-    margin-top: auto;
-    padding-top: 0.5rem;
-  }
-
-  .compare-link {
-    color: #a78bfa;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
+  .compare-kicker-pill {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.08);
+    color: #c4b5fd;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .compare-headline {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+  .compare-subhead {
+    max-width: 680px;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  /* 2 Platform Comparison Cards */
+  .comparisons-split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .platform-card {
+    display: flex;
+    flex-direction: column;
+    padding: 2.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #101217;
+    box-sizing: border-box;
+    gap: 1.1rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .platform-card:hover {
+    border-color: rgba(167, 139, 250, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .platform-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .platform-tag {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #a78bfa;
+    letter-spacing: 0.04em;
+  }
+
+  .platform-pills {
+    display: flex;
     gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .tech-tag {
+    font-size: 0.6875rem;
+    color: #71717a;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .platform-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  .platform-title-link {
+    color: #ffffff;
+    text-decoration: none;
     transition: color 0.2s ease;
   }
 
-  .compare-link:hover {
+  .platform-title-link:hover {
     color: #c4b5fd;
   }
 
-  /* Overview & Content Expansion */
-  .compare-overview {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    border-top: 1px solid #1f1f1f;
-    padding-top: 3.5rem;
+  .platform-headline {
+    margin: 0;
+    color: #c4b5fd;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
   }
 
-  .overview-section {
+  .platform-desc {
+    margin: 0;
+    color: #8e9099;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    flex-grow: 1;
+  }
+
+  .platform-highlights {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 0.6rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    background: #0b0c10;
+  }
+
+  .highlight-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .highlight-badge {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #a78bfa;
+    flex-shrink: 0;
+  }
+
+  .highlight-text {
+    color: #a1a1aa;
+    line-height: 1.5;
+  }
+
+  .platform-footer {
+    padding-top: 0.5rem;
+    margin-top: auto;
+  }
+
+  .btn-compare-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    background: #a78bfa;
+    color: #0b0c10;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-compare-action:hover {
+    background: #c4b5fd;
+    transform: translateY(-1px);
+  }
+
+  .arrow-symbol {
+    transition: transform 0.2s ease;
+  }
+
+  .btn-compare-action:hover .arrow-symbol {
+    transform: translateX(3px);
+  }
+
+  /* Architectural Matrix Table */
+  .matrix-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .matrix-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .matrix-kicker {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #a78bfa;
+    letter-spacing: 0.08em;
+  }
+
+  .matrix-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+
+  .matrix-desc {
+    margin: 0;
     color: #a1a1aa;
     font-size: 0.95rem;
-    line-height: 1.85;
+    line-height: 1.7;
   }
 
-  .overview-section h2 {
-    font-size: 1.45rem;
-    color: #fff;
-    font-weight: 700;
-    margin: 0;
-    letter-spacing: -0.02em;
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #101217;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 780px;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  .matrix-table thead tr {
+    background: #0d0e13;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .matrix-table th {
+    padding: 1.15rem 1.25rem;
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #71717a;
+  }
+
+  .th-nixora {
+    color: #c4b5fd !important;
+    background: rgba(167, 139, 250, 0.06);
+    border-left: 1px solid rgba(167, 139, 250, 0.15);
+  }
+
+  .matrix-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.15s ease;
+  }
+
+  .matrix-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .matrix-table td {
+    padding: 1.15rem 1.25rem;
+    vertical-align: middle;
+  }
+
+  .td-feature {
+    color: #ffffff;
+    font-weight: 500;
+    width: 24%;
+  }
+
+  .td-traditional, .td-vercel {
+    color: #8e9099;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    width: 25%;
+  }
+
+  .td-nixora {
+    background: rgba(167, 139, 250, 0.04);
+    border-left: 1px solid rgba(167, 139, 250, 0.12);
+    width: 26%;
+  }
+
+  .nixora-cell-content {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .nixora-check {
+    color: #4ade80;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .highlight-text :global(code),
+  .nixora-cell-content :global(code) {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.12);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* 3 Deployment Paradigms Grid */
+  .paradigms-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .paradigms-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
   .paradigms-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
 
   .paradigm-card {
-    background: #0d0d0f;
-    border: 1px solid #1f1f1f;
-    border-radius: 12px;
-    padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    padding: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #101217;
+    box-sizing: border-box;
+    gap: 1rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
   }
 
-  .paradigm-card-highlight {
-    border-color: rgba(167, 139, 250, 0.35);
-    background: rgba(167, 139, 250, 0.03);
+  .paradigm-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .paradigm-featured {
+    border-color: rgba(167, 139, 250, 0.3);
+    background: #12141c;
+  }
+
+  .paradigm-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .paradigm-num {
-    font-family: 'Fira Code', monospace;
+    font-family: "Fira Code", monospace;
     font-size: 0.75rem;
-    color: #a78bfa;
     font-weight: 700;
-  }
-
-  .paradigm-card h3 {
-    font-size: 1.1rem;
-    color: #fff;
-    font-weight: 600;
-    margin: 0;
-  }
-
-  .paradigm-card p {
-    font-size: 0.875rem;
-    color: #a1a1aa;
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  .paradigm-meta {
-    font-size: 0.75rem;
     color: #71717a;
-    margin-top: auto;
-    padding-top: 0.75rem;
-    border-top: 1px solid #1a1a1a;
   }
 
-  .compare-bullet-list {
+  .paradigm-featured .paradigm-num {
+    color: #a78bfa;
+  }
+
+  .paradigm-platforms {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    color: #71717a;
+  }
+
+  .paradigm-title {
     margin: 0;
-    padding-left: 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .paradigm-desc {
+    margin: 0;
+    color: #8e9099;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    flex-grow: 1;
+  }
+
+  .paradigm-tradeoffs {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    background: #0b0c10;
+    font-size: 0.8rem;
   }
 
-  .compare-bullet-list li {
+  .tradeoff-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .tradeoff-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .label-pro { color: #cbd5e1; }
+  .label-con { color: #94a3b8; }
+
+  .tradeoff-val {
     color: #a1a1aa;
-    font-size: 0.95rem;
-    line-height: 1.8;
+    line-height: 1.45;
   }
 
-  .compare-bullet-list strong {
-    color: #fff;
+  .paradigm-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: auto;
   }
 
-  .inline-link {
-    color: #a78bfa;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
+  .best-for-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
   }
 
-  .inline-link:hover {
+  .best-for-text {
+    font-size: 0.8125rem;
     color: #c4b5fd;
+    font-weight: 500;
+    line-height: 1.4;
   }
 
-  code {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.825rem;
+  /* Evaluation Criteria Bento */
+  .evaluation-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .evaluation-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .criteria-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0e1015;
+    box-sizing: border-box;
+  }
+
+  .criteria-num {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: #a78bfa;
-    background: rgba(167, 139, 250, 0.1);
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
   }
 
-  @media (max-width: 900px) {
+  .criteria-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .criteria-desc {
+    margin: 0;
+    color: #8e9099;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  /* Responsive Rules */
+  @media (max-width: 1024px) {
+    .comparisons-split {
+      grid-template-columns: 1fr;
+    }
+
     .paradigms-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .criteria-grid {
       grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 768px) {
     .compare-page {
-      padding: 3.5rem 1.5rem 4rem;
-      gap: 2.75rem;
+      padding: 3rem 1.25rem 4rem;
+      gap: 3.5rem;
     }
 
-    .comparisons-grid {
-      grid-template-columns: 1fr;
+    .platform-card {
+      padding: 1.5rem 1.25rem;
     }
 
-    .compare-card {
-      padding: 1.75rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .compare-page {
-      padding: 3rem 1rem 3.5rem;
+    .paradigm-card {
+      padding: 1.5rem 1.25rem;
     }
 
-    .compare-card {
-      padding: 1.5rem;
-    }
-
-    .compare-card h2 {
-      font-size: 1.15rem;
+    .criteria-card {
+      padding: 1.5rem 1.25rem;
     }
   }
 </style>

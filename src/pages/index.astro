@@ -2,11 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import HowNixoraWorks from '../components/HowNixoraWorks.astro';
+import WhyNixora from '../components/WhyNixora.astro';
+import AICompanionHome from '../components/AICompanionHome.astro';
 import DeployIntro from '../components/DeployIntro.astro';
-import AssistantSection from '../components/AssistantSection.astro';
-import Features from '../components/Features.astro';
+import UseCases from '../components/UseCases.astro';
+import SecurityTrust from '../components/SecurityTrust.astro';
 import FAQ from '../components/FAQ.astro';
-import EarlyAccess from '../components/EarlyAccess.astro';
+import FinalCTA from '../components/FinalCTA.astro';
 import Footer from '../components/Footer.astro';
 
 const faqQuestions = [
@@ -229,26 +232,33 @@ const homepageSchema = {
 ---
 
 <Layout
-title="Nixora: The Control Plane for AI-generated Software and AI Agents"  
-description="Nixora is being built as the control plane for AI-generated software and AI agents: understand, deploy, operate, and evolve the infrastructure around them."
+  title="Nixora | AI Software & Agent Operations"
+  description="Your AI builds software and agents. Nixora is building the intelligence to deploy, diagnose, test and operate them, from production deployment to autonomous operations."
+  ogTitle="Your AI Builds Software & Agents. Nixora Runs Them."
+  ogDescription="Nixora is building an intelligent operational platform for AI-generated applications and agents. From deployment and troubleshooting to AI Companion, voice-enabled Copilot and autonomous operations."
   jsonLd={[homepageSchema, { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqQuestions }]}
 >
   <a href="#main-content" class="skip-link">Skip to content</a>
   <Header />
   <main id="main-content" class="home-scroll">
-    <!-- 1. Hero: headline + announcement pill + CTA + terminal visual -->
+    <!-- 1. Hero: Positioning, value prop, CTAs, and operational overview -->
     <Hero />
-    <!-- 2. Control plane vision section ("It's not just deployment") with Architecture Diagram -->
-    <AssistantSection />
-    <!-- 3. Feature proof-of-concept: "It all starts with nixora deploy" -->
+    <!-- 2. How Nixora Works: 5-stage operational workflow -->
+    <HowNixoraWorks />
+    <!-- 3. Why Nixora: 4 core differentiators -->
+    <WhyNixora />
+    <!-- 4. AI Operations Companion: Understand, Assist, Execute + Voice -->
+    <AICompanionHome />
+    <!-- 5. Product Demonstration: Verified CLI deployment workflow -->
     <DeployIntro />
-    <!-- 4. Features & Roadmap: 6 Redesigned Cards with SVG line icons & hover animations -->
-    <Features />
-
-    <!-- 5. FAQ Section for AI Search Crawlers & User Intent -->
+    <!-- 6. Use Cases: What you can do with Nixora -->
+    <UseCases />
+    <!-- 7. Security & Trust: Isolation, permissions, approvals, audit trails -->
+    <SecurityTrust />
+    <!-- 8. FAQ Section -->
     <FAQ />
-    <!-- 6. Early Access: Name + Email capture form -->
-    <EarlyAccess />
+    <!-- 9. Closing CTA linking to /early-access -->
+    <FinalCTA />
   </main>
   <Footer />
 

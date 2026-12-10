@@ -1,0 +1,228 @@
+---
+const pillars = [
+  {
+    title: "Environment & credential isolation",
+    status: "Available today (container isolation)",
+    live: true,
+    description: "Isolated containers and HTTPS termination keep runtime environments separated.",
+  },
+  {
+    title: "Operational safety & verification",
+    status: "Available today (health checks)",
+    live: true,
+    description: "Verify runtime startup and surface structured diagnostics instead of silent failures.",
+  },
+  {
+    title: "Permission-based execution",
+    status: "In development",
+    live: false,
+    description: "Scoped boundaries so users and agents only run explicitly permitted actions.",
+  },
+  {
+    title: "Human approval for sensitive actions",
+    status: "In development",
+    live: false,
+    description: "Guided confirmation gates before destructive changes or production rollouts.",
+  },
+  {
+    title: "Audit trails",
+    status: "In development",
+    live: false,
+    description: "Verifiable logs recording who or which agent requested each action and what changed.",
+  },
+  {
+    title: "Controlled AI agent access",
+    status: "Long-term vision",
+    live: false,
+    description: "Policy-governed MCP workflows and guardrails for multi-agent operations.",
+  },
+];
+---
+
+<section id="security-trust" class="security-section">
+  <div class="security-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Security &amp; trust</span>
+      </div>
+      <h2 class="section-title">Designed for safe, accountable execution</h2>
+      <p class="section-subtitle">
+        Container isolation and deployment verification run today; permissioned agent controls and audit trails are in active development.
+      </p>
+    </div>
+
+    <div class="sec-board">
+      {
+        pillars.map((item) => (
+          <article class="sec-cell">
+            <div class="sec-status">
+              <span class={`status-dot ${item.live ? "is-live" : ""}`} aria-hidden="true"></span>
+              <span>{item.status}</span>
+            </div>
+            <h3 class="sec-title">{item.title}</h3>
+            <p class="sec-desc">{item.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .security-section {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .security-container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2.25rem;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .sec-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .sec-cell {
+    padding: 1.35rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .sec-cell:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .sec-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .sec-cell:nth-last-child(-n+3) {
+    border-bottom: none;
+  }
+
+  .sec-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: #64748b;
+  }
+
+  .status-dot.is-live {
+    background: #4ade80;
+  }
+
+  .sec-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  .sec-desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .sec-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sec-cell:nth-child(3n) {
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .sec-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .sec-cell:nth-last-child(-n+3) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .sec-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .security-section {
+      padding: 2.75rem 1.15rem;
+    }
+
+    .sec-board {
+      grid-template-columns: 1fr;
+    }
+
+    .sec-cell {
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .sec-cell:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

@@ -1,839 +1,548 @@
 ---
 const steps = [
   {
-    actor: "AI CODING AGENT",
+    step: "01",
+    actor: "AI coding agent",
+    role: "agent",
     title: "Generate",
-    description:
-      "An AI coding agent generates an application or AI agent from a user's requirements.",
-    icon: "code",
+    description: "Writes app code, dependencies, and config.",
+    event: "agent -> workspace: wrote server.js & package.json",
   },
   {
-    actor: "AI CODING AGENT",
-    title: "Request deployment",
-    description:
-      "The agent requests deployment through Nixora using the planned MCP integration.",
-    icon: "plug",
+    step: "02",
+    actor: "AI coding agent",
+    role: "agent",
+    title: "Request",
+    description: "Calls Nixora to deploy the build.",
+    event: "agent -> mcp: deploy_app({ dir: './my-api' })",
   },
   {
-    actor: "NIXORA",
+    step: "03",
+    actor: "Nixora",
+    role: "nixora",
     title: "Deploy",
-    description:
-      "Nixora deploys the application or AI agent through a supported workflow.",
-    icon: "upload",
+    description: "Builds runtime and starts the process.",
+    event: "nixora: provisioning runtime node@20...",
   },
   {
-    actor: "NIXORA",
+    step: "04",
+    actor: "Nixora",
+    role: "nixora",
     title: "Diagnose",
-    description:
-      "If deployment fails, Nixora identifies the issue and provides diagnostic information.",
-    icon: "diagnose",
+    description: "Captures logs and isolates root cause.",
+    event: "nixora: detected EADDRINUSE on 0.0.0.0:3000",
   },
   {
-    actor: "AI CODING AGENT",
+    step: "05",
+    actor: "AI coding agent",
+    role: "agent",
     title: "Correct",
-    description:
-      "The coding agent or AI Companion proposes or performs an authorized correction.",
-    icon: "sparkles",
+    description: "Patches port binding from diagnostic data.",
+    event: "agent -> patch: server.listen(process.env.PORT)",
   },
   {
-    actor: "NIXORA",
+    step: "06",
+    actor: "Nixora",
+    role: "nixora",
     title: "Verify",
-    description:
-      "Nixora verifies that the updated application or agent is running successfully.",
-    icon: "shield",
+    description: "Re-deploys and confirms HTTP 200 health.",
+    event: "nixora: HTTP 200 OK · https://app.nixora.co.in",
   },
   {
-    actor: "NIXORA",
+    step: "07",
+    actor: "Nixora",
+    role: "nixora",
     title: "Manage",
-    description:
-      "Nixora helps monitor and manage applications and AI agents over time.",
-    icon: "activity",
+    description: "Streams live status back to the agent.",
+    event: "nixora -> mcp: status=healthy, uptime=99.98%",
   },
 ];
 ---
 
-<section class="agent-workflow">
-  <div class="workflow-background"></div>
-
-  <div class="workflow-container">
-
-    <!-- Section intro -->
-    <div class="workflow-intro">
-      <p class="workflow-eyebrow">Planned integration</p>
-
-      <h2>
-        How AI Coding Agents <br />Will Use
-         <span> Nixora</span>
-      </h2>
-
-      <p class="workflow-subtitle">
-        Nixora aims to integrate with AI coding tools, allowing agents to
-        interact with deployment workflows through a unified control plane.
+<section id="agent-workflow" class="agent-workflow-section">
+  <div class="agent-workflow-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Agent workflow · In development</span>
+      </div>
+      <h2 class="section-title">Closed-loop agent deployment</h2>
+      <p class="section-subtitle">
+        Planned workflow showing how coding agents will write and patch code via MCP while Nixora executes builds, diagnoses failures, and verifies live health.
       </p>
     </div>
 
-    <!-- Deployment workflow -->
-    <div class="workflow-panel">
-      <div class="workflow-panel-header">
-        <div>
-          <h3>Deployment pipeline</h3>
-          <p>From generated code to ongoing operations</p>
+    <div class="workflow-panel" id="agent-wf-panel">
+      <div class="wf-ticker-bar">
+        <div class="wf-ticker-left">
+          <span class="wf-live-dot" aria-hidden="true"></span>
+          <span class="wf-step-counter" id="wf-step-counter">01 / 07</span>
+          <span class="wf-actor-badge" id="wf-actor-badge">AI coding agent</span>
+          <code class="wf-event-text" id="wf-event-text">agent -> workspace: wrote server.js &amp; package.json</code>
+        </div>
+        <div class="wf-ticker-controls">
+          <span class="wf-hint">Click any step</span>
+          <button type="button" class="wf-toggle-btn" id="wf-toggle-btn" aria-label="Pause workflow animation">
+            Pause
+          </button>
         </div>
       </div>
 
-      <div class="workflow-grid">
-        {steps.map((step) => (
-          <div class="workflow-step">
-            <div class="step-icon-wrap">
-              <div class="step-icon">
-                {step.icon === "code" && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16" />
-                  </svg>
-                )}
+      <div class="wf-progress-track" aria-hidden="true">
+        <div class="wf-progress-fill" id="wf-progress-fill"></div>
+      </div>
 
-                {step.icon === "plug" && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v5" />
-                  </svg>
-                )}
-
-                {step.icon === "upload" && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M7.5 18.5H17a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.2a4.7 4.7 0 0 0 1.5 9.3Z" />
-                    <path d="M12 16V10m-2.5 2.5L12 10l2.5 2.5" />
-                  </svg>
-                )}
-
-                {step.icon === "diagnose" && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <circle cx="10.5" cy="10.5" r="6.5" />
-                    <path d="m15.5 15.5 5 5M8 10.5h2l1.5-2.5 1.5 5 1-2.5h1" />
-                  </svg>
-                )}
-
-                {step.icon === "sparkles" && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
-                    <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 3l.7 1.8L7.5 5.5l-1.8.7L5 8l-.7-1.8-1.8-.7 1.8-.7L5 3Z" />
-                  </svg>
-                )}
-
-                {step.icon === "shield" && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                )}
-
-                {step.icon === "activity" && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M3 12h4l3-8 4 16 3-8h4" />
-                  </svg>
-                )}
+      <div class="wf-grid" role="tablist" aria-label="Agent deployment loop steps">
+        {
+          steps.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              class={`wf-step-card ${idx === 0 ? "is-active" : ""}`}
+              data-wf-index={idx}
+              data-wf-role={item.role}
+              data-wf-actor={item.actor}
+              data-wf-event={item.event}
+            >
+              <div class="wf-step-top">
+                <span class="wf-step-num">{item.step}</span>
+                <span class={`wf-role-tag ${item.role === "nixora" ? "is-nixora" : "is-agent"}`}>
+                  {item.role === "nixora" ? "Nixora" : "Agent"}
+                </span>
               </div>
-            </div>
+              <h3 class="wf-step-title">{item.title}</h3>
+              <p class="wf-step-desc">{item.description}</p>
+            </button>
+          ))
+        }
+      </div>
 
-            <p class="step-actor">{step.actor}</p>
-            <h3 class="step-title">{step.title}</h3>
-            <p class="step-description">{step.description}</p>
+      <div class="wf-capabilities">
+        <div class="wf-cap-item">
+          <div class="wf-cap-head">
+            <span class="wf-cap-title">MCP integration</span>
+            <span class="wf-cap-pill">In development</span>
           </div>
-        ))}
+          <p class="wf-cap-desc">Structured tool access so AI coding agents can deploy, read diagnostics, and inspect live state.</p>
+        </div>
+        <div class="wf-cap-item">
+          <div class="wf-cap-head">
+            <span class="wf-cap-title">Permissions &amp; audit trails</span>
+            <span class="wf-cap-pill">In development</span>
+          </div>
+          <p class="wf-cap-desc">Scoped execution boundaries with verifiable logs for every agent-initiated infrastructure action.</p>
+        </div>
       </div>
     </div>
-
-    <!-- Supporting capabilities -->
-    <div class="workflow-capabilities">
-
-      <article class="capability-card">
-        <div class="capability-icon">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v5" />
-          </svg>
-        </div>
-
-        <h3>MCP Integration</h3>
-
-        <p>
-          A planned MCP server will allow compatible AI coding tools to
-          interact with Nixora and request deployments.
-        </p>
-      </article>
-
-      <article class="capability-card">
-        <div class="capability-icon">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="4" y="10" width="16" height="11" rx="2" />
-            <path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3" />
-          </svg>
-        </div>
-
-        <h3>Permissions &amp; Audit Trails</h3>
-
-        <p>
-          Nixora aims to give AI agents controlled access to infrastructure,
-          with authorized actions and traceable operations.
-        </p>
-      </article>
-
-    </div>
-
-    <!-- Future scope note -->
-    <p class="workflow-note">
-      This workflow represents Nixora's intended direction. MCP integration,
-      agent permissions, and the broader capabilities described here are
-      planned and are not part of the current product.
-    </p>
-
   </div>
 </section>
 
+<script>
+  (() => {
+    const panel = document.getElementById("agent-wf-panel");
+    if (!panel) return;
+
+    const cards = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-wf-index]"));
+    const counterEl = document.getElementById("wf-step-counter");
+    const actorEl = document.getElementById("wf-actor-badge");
+    const eventEl = document.getElementById("wf-event-text");
+    const fillEl = document.getElementById("wf-progress-fill");
+    const toggleBtn = document.getElementById("wf-toggle-btn");
+
+    if (!cards.length) return;
+
+    let current = 0;
+    let paused = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    function setActive(index: number) {
+      current = index;
+      const target = cards[index];
+      if (!target) return;
+
+      const role = target.dataset.wfRole || "agent";
+      const actor = target.dataset.wfActor || "";
+      const evt = target.dataset.wfEvent || "";
+
+      cards.forEach((card, i) => {
+        const active = i === index;
+        card.classList.toggle("is-active", active);
+        card.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `0${index + 1} / 0${cards.length}`;
+      }
+      if (actorEl) {
+        actorEl.textContent = actor;
+        actorEl.classList.toggle("is-nixora", role === "nixora");
+      }
+      if (eventEl) {
+        eventEl.textContent = evt;
+      }
+      if (fillEl) {
+        const pct = ((index + 1) / cards.length) * 100;
+        fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function startLoop() {
+      if (paused || timer) return;
+      timer = setInterval(() => {
+        setActive((current + 1) % cards.length);
+      }, 1800);
+    }
+
+    function stopLoop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        setActive(idx);
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        paused = !paused;
+        toggleBtn.textContent = paused ? "Play" : "Pause";
+        if (paused) {
+          stopLoop();
+        } else {
+          startLoop();
+        }
+      });
+    }
+
+    setActive(0);
+    startLoop();
+  })();
+</script>
+
 <style>
-  .agent-workflow {
-    --workflow-accent: #a78bfa;
-    --workflow-muted: var(--muted-foreground, #99939f);
-    --workflow-foreground: var(--foreground, #f5f3f7);
-
+  .agent-workflow-section {
+    padding: 3.75rem 1.5rem;
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 64px 0 20px;
-    color: var(--workflow-foreground);
   }
 
-  .workflow-container {
-    position: relative;
-    width: 100%;
-    max-width: 1280px;
+  .agent-workflow-container {
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 0 40px;
   }
 
-  /* Intro */
-
-  .workflow-intro {
-    max-width: 760px;
-    margin: 0 auto 56px;
+  .section-header {
     text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.75rem;
   }
 
-  .workflow-eyebrow {
-    margin: 0 0 16px;
-    color: var(--workflow-accent);
-    font-size: 11px;
-    font-weight: 650;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
   }
 
-  .workflow-intro h2 {
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.85rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
     margin: 0;
-    font-size: clamp(29px, 4vw, 44px);
-    font-weight: 650;
-    line-height: 1.2;
-    letter-spacing: -0.045em;
   }
-
-  .workflow-intro h2 span {
-    color: var(--workflow-accent);
-  }
-
-  .workflow-subtitle {
-    max-width: 650px;
-    margin: 18px auto 0;
-    color: var(--workflow-muted);
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  /* Main panel */
 
   .workflow-panel {
-    padding: 32px 36px 38px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.025);
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.25rem;
   }
 
-  .workflow-panel-header {
+  .wf-ticker-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 38px;
-    padding-bottom: 23px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
   }
 
-  .workflow-panel-header h3 {
-    margin: 0;
-    color: var(--workflow-foreground);
-    font-size: 14px;
-    font-weight: 650;
-  }
-
-  .workflow-panel-header p {
-    margin: 6px 0 0;
-    color: var(--workflow-muted);
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
-  .workflow-count {
-    flex-shrink: 0;
-    padding: 7px 12px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 999px;
-    background: rgba(167, 139, 250, 0.07);
-    color: var(--workflow-accent);
-    font-size: 10px;
-    font-weight: 550;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
-
-  /* Workflow grid */
-
-  .workflow-grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  /* Mobile vertical connecting line */
-
-  .workflow-grid::before {
-    position: absolute;
-    top: 27px;
-    bottom: 27px;
-    left: 26px;
-    z-index: 0;
-    width: 1px;
-    background: linear-gradient(
-      180deg,
-      rgba(167, 139, 250, 0.15),
-      rgba(167, 139, 250, 0.65) 50%,
-      rgba(167, 139, 250, 0.15)
-    );
-    content: "";
-  }
-
-  .workflow-grid::after {
-    position: absolute;
-    top: 26px;
-    left: 7.14%;
-    z-index: 3;
-    display: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #c4b5fd;
-    box-shadow: 0 0 12px 3px rgba(167, 139, 250, 0.55);
-    content: "";
-    opacity: 0;
-  }
-
-  .workflow-step {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 54px minmax(0, 1fr);
-    align-items: start;
-    column-gap: 17px;
+  .wf-ticker-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     min-width: 0;
-    padding: 0 0 30px;
-    text-align: left;
+    flex: 1 1 320px;
+    flex-wrap: wrap;
   }
 
-  .workflow-step:last-child {
-    padding-bottom: 0;
-  }
-
-  .step-icon-wrap {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    width: 54px;
-    height: 54px;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-  }
-
-  .step-icon {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    width: 50px;
-    height: 50px;
+  .wf-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #4ade80;
     flex-shrink: 0;
+  }
+
+  .wf-step-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+
+  .wf-actor-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.14);
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    flex-shrink: 0;
+  }
+
+  .wf-actor-badge.is-nixora {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .wf-event-text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+  }
+
+  .wf-ticker-controls {
+    display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .wf-hint {
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .wf-toggle-btn {
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 9px;
-   background: rgba(255, 255, 255, 0.02);
-    color: rgba(255, 255, 255, 0.82);
-    transition: border-color 220ms ease;
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
-  .step-icon svg,
-  .capability-icon svg {
-    display: block;
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transform: none;
-    animation: none;
-    transition: none;
+  .wf-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
   }
 
-  .workflow-step:hover .step-icon {
-     border-color: rgba(255, 255, 255, 0.2);
-  background: #151515;
+  .wf-progress-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 1rem;
   }
 
-  .step-actor {
-    grid-column: 2;
-    margin: 2px 0 6px;
-    color: rgba(255, 255, 255, 0.42);
-    font-size: 9px;
-    font-weight: 650;
-    line-height: 1.5;
-    letter-spacing: 0.13em;
+  .wf-progress-fill {
+    height: 100%;
+    width: 14.28%;
+    background: #a78bfa;
+    transition: width 0.35s ease;
   }
 
-  .step-title {
-    grid-column: 2;
-    margin: 0;
-    color: var(--workflow-foreground);
-    font-size: 14px;
-    font-weight: 650;
-    line-height: 1.5;
-  }
-
-  .step-description {
-    grid-column: 2;
-    width: 100%;
-    margin: 7px 0 0;
-    color: var(--workflow-muted);
-    font-size: 12px;
-    line-height: 1.75;
-  }
-
-  /* Supporting capability cards */
-
-  .workflow-capabilities {
+  .wf-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    margin-top: 20px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.65rem;
   }
 
-  .capability-card {
-    min-width: 0;
-    padding: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.025);
-    transition:
-      border-color 300ms ease,
-      background-color 300ms ease,
-      transform 300ms ease;
-  }
-
-  .capability-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(167, 139, 250, 0.3);
-    background: rgba(167, 139, 250, 0.025);
-  }
-
-  .capability-icon {
+  .wf-step-card {
+    text-align: left;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 0.9rem 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
     display: flex;
-    width: 40px;
-    height: 40px;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .wf-step-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .wf-step-card.is-active {
+    background: #161a24;
+    border-color: rgba(167, 139, 250, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .wf-step-top {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.02);
-     color: rgba(255, 255, 255, 0.82);
-    transition: border-color 220ms ease;
+    justify-content: space-between;
+    gap: 0.35rem;
   }
 
-.capability-card:hover .capability-icon {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: #151515;
-}
-
-  .capability-icon svg {
-    width: 19px;
-    height: 19px;
+  .wf-step-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #64748b;
   }
 
-  .capability-card h3 {
+  .wf-step-card.is-active .wf-step-num {
+    color: #e2e8f0;
+  }
+
+  .wf-role-tag {
+    font-size: 0.6875rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.1);
+  }
+
+  .wf-role-tag.is-nixora {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .wf-step-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #f8fafc;
     margin: 0;
-    color: var(--workflow-foreground);
-    font-size: 15px;
-    font-weight: 650;
+  }
+
+  .wf-step-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .wf-capabilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  .wf-cap-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+
+  .wf-cap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .wf-cap-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+
+  .wf-cap-pill {
+    font-size: 0.72rem;
+    color: #c4b5fd;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+  }
+
+  .wf-cap-desc {
+    font-size: 0.83rem;
     line-height: 1.5;
+    color: #94a3b8;
+    margin: 0;
   }
 
-  .capability-card p {
-    margin: 10px 0 0;
-    color: var(--workflow-muted);
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  /* Future scope note */
-
-  .workflow-note {
-    max-width: 850px;
-    margin: 22px auto 0;
-    color: rgba(160, 154, 168, 0.65);
-    font-size: 11px;
-    line-height: 1.8;
-    text-align: center;
-  }
-
-  /* Animations */
-
-  @keyframes workflow-signal {
-    0% {
-      left: 7.14%;
-      opacity: 0;
-    }
-
-    12% {
-      opacity: 1;
-    }
-
-    85% {
-      opacity: 1;
-    }
-
-    100% {
-      left: 92.86%;
-      opacity: 0;
+  @media (max-width: 1024px) {
+    .wf-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
-  /* Larger phones */
-
-  @media (min-width: 480px) {
-    .agent-workflow {
-      padding: 72px 0 24px;
-    }
-
-    .workflow-container {
-      padding: 0 24px;
+  @media (max-width: 640px) {
+    .agent-workflow-section {
+      padding: 2.75rem 1.15rem;
     }
 
     .workflow-panel {
-      padding: 28px 26px 32px;
+      padding: 0.9rem;
     }
 
-    .workflow-step {
-      grid-template-columns: 58px minmax(0, 1fr);
-      column-gap: 20px;
-      padding-bottom: 34px;
+    .wf-grid {
+      grid-template-columns: 1fr;
     }
 
-    .workflow-grid::before {
-      left: 28px;
+    .wf-step-card {
+      padding: 0.8rem 0.9rem;
     }
 
-    .step-icon-wrap {
-      width: 58px;
-      height: 58px;
+    .wf-capabilities {
+      grid-template-columns: 1fr;
     }
 
-    .step-icon {
-      width: 54px;
-      height: 54px;
-    }
-  }
-
-  /* Tablet */
-
-  @media (min-width: 640px) {
-    .agent-workflow {
-      padding: 80px 0 28px;
-    }
-
-    .workflow-container {
-      padding: 0 32px;
-    }
-
-    .workflow-intro {
-      margin-bottom: 48px;
-    }
-
-    .workflow-panel {
-      padding: 32px 28px 36px;
-    }
-
-    .workflow-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 28px;
-      row-gap: 36px;
-    }
-
-    .workflow-grid::before {
+    .wf-hint {
       display: none;
     }
-
-    .workflow-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0;
-      text-align: center;
-    }
-
-    .step-icon-wrap {
-      width: 60px;
-      height: 60px;
-      margin-bottom: 16px;
-    }
-
-    .step-actor {
-      min-height: 26px;
-      margin: 0 0 7px;
-      font-size: 9px;
-    }
-
-    .step-title {
-      min-height: 42px;
-      font-size: 15px;
-    }
-
-    .step-description {
-      margin-top: 8px;
-      font-size: 12px;
-    }
-
-    .workflow-capabilities {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .capability-card {
-      padding: 24px;
-    }
   }
-
-  /* Wider tablets */
-
-  @media (min-width: 900px) {
-    .workflow-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 26px;
-      row-gap: 40px;
-    }
-
-    .workflow-panel {
-      padding: 36px 32px 40px;
-    }
-
-    .step-description {
-      max-width: 245px;
-    }
-  }
-
-  /* Desktop */
-
-  @media (min-width: 1200px) {
-    .agent-workflow {
-      padding: 96px 0 32px;
-    }
-
-    .workflow-container {
-      padding: 0 40px;
-    }
-
-    .workflow-intro {
-      max-width: 760px;
-      margin-bottom: 64px;
-    }
-
-    .workflow-panel {
-      padding: 36px 30px 40px;
-    }
-
-    .workflow-grid {
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      column-gap: 14px;
-      row-gap: 0;
-    }
-
- 
-
-    .workflow-grid::after {
-      display: block;
-      top: 26px;
-      left: 7.14%;
-    }
-
-    .step-icon-wrap {
-      margin-bottom: 18px;
-    }
-
-    .step-title {
-      font-size: 14px;
-    }
-
-    .step-description {
-      max-width: none;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    .workflow-capabilities {
-      gap: 20px;
-      margin-top: 22px;
-    }
-  }
-
-  /* Large desktop */
-
-  @media (min-width: 1440px) {
-    .workflow-container {
-      max-width: 1320px;
-    }
-
-    .workflow-panel {
-      padding-right: 38px;
-      padding-left: 38px;
-    }
-
-    .workflow-grid {
-      column-gap: 20px;
-    }
-
-    .step-description {
-      font-size: 12px;
-    }
-  }
-
-  /* Compact mobile screens */
-
-  @media (max-width: 380px) {
-    .agent-workflow {
-      padding: 56px 0 16px;
-    }
-
-    .workflow-container {
-      padding: 0 14px;
-    }
-
-    .workflow-intro {
-      margin-bottom: 34px;
-    }
-
-    .workflow-intro h2 {
-      font-size: 27px;
-    }
-
-    .workflow-subtitle {
-      font-size: 12px;
-      line-height: 1.75;
-    }
-
-    .workflow-panel {
-      padding: 21px 15px 25px;
-      border-radius: 13px;
-    }
-
-    .workflow-panel-header {
-      gap: 9px;
-      margin-bottom: 28px;
-      padding-bottom: 17px;
-    }
-
-    .workflow-panel-header h3 {
-      font-size: 13px;
-    }
-
-    .workflow-panel-header p {
-      font-size: 11px;
-    }
-
-    .workflow-count {
-      padding: 6px 8px;
-      font-size: 8px;
-    }
-
-    .workflow-step {
-      grid-template-columns: 48px minmax(0, 1fr);
-      column-gap: 13px;
-      padding-bottom: 28px;
-    }
-
-    .workflow-grid::before {
-      left: 23px;
-    }
-
-    .step-icon-wrap {
-      width: 48px;
-      height: 48px;
-    }
-
-    .step-icon {
-      width: 45px;
-      height: 45px;
-    }
-
-    .step-icon svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .step-actor {
-      font-size: 8px;
-      letter-spacing: 0.1em;
-    }
-
-    .step-title {
-      min-height: 0;
-      font-size: 13px;
-    }
-
-    .step-description {
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    .capability-card {
-      padding: 20px;
-    }
-
-    .workflow-note {
-      font-size: 10px;
-    }
-  }
-
-  /* Reduced motion accessibility */
 
   @media (prefers-reduced-motion: reduce) {
-    .agent-workflow *,
-    .agent-workflow *::before,
-    .agent-workflow *::after {
-      scroll-behavior: auto !important;
-      animation: none !important;
-      transition: none !important;
-    }
-
-    .workflow-grid::after {
-      display: none;
+    .wf-progress-fill,
+    .wf-step-card {
+      transition: none;
     }
   }
 </style>

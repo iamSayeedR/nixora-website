@@ -1,97 +1,249 @@
-<section
-  aria-labelledby="long-term-vision-heading"
-  class="long-term-vision"
->
-  <div class="vision-inner">
+---
+interface Props {
+  class?: string;
+}
 
-    <!-- Vision Introduction -->
+const { class: className } = Astro.props;
+
+const capabilityPillars = [
+  {
+    num: "01",
+    title: "Zero-Config Containerization",
+    desc: "Dynamically detects runtime stacks (Node, Python, Bun, Go) and builds optimized production containers without manual Dockerfiles.",
+    tag: "Runtime Engine"
+  },
+  {
+    num: "02",
+    title: "Automated Ingress & HTTPS",
+    desc: "Instant reverse proxy routing, automated port-binding discovery, and automated SSL certificate provisioning on live endpoints.",
+    tag: "Networking"
+  },
+  {
+    num: "03",
+    title: "Persistent Isolated Compute",
+    desc: "Dedicated container sandboxes provisioned in under 15 seconds with persistent storage and reproducible environments.",
+    tag: "Compute Layer"
+  },
+  {
+    num: "04",
+    title: "Autonomous Diagnostics",
+    desc: "Real-time error interception that translates silent crash loops and container exit codes into actionable root-cause fixes.",
+    tag: "Observability"
+  }
+];
+
+const companionModes = [
+  {
+    stage: "Stage 01 · Active today",
+    stageStatus: "active",
+    title: "Advice-Only Diagnostics",
+    subtitle: "Explain & Suggest",
+    desc: "Intercepts runtime errors, port conflicts, and dependency mismatches. Explains the failure in plain English and provides instant copy-paste fix commands.",
+    command: "$ nixora diagnose",
+    commandOutput: "→ Port 3000 collision detected\n→ Fix: Auto-remap ingress to 3001"
+  },
+  {
+    stage: "Stage 02 · In rollout",
+    stageStatus: "rollout",
+    title: "Guided Remediation",
+    subtitle: "Interactive Repair",
+    desc: "Walks developers through multi-step incident resolution, environment variable synchronization, and safe rollback workflows with explicit human approval.",
+    command: "$ nixora heal --guided",
+    commandOutput: "[?] Apply container patch & restart? (Y/n)\n✓ Verified healthcheck: HTTP 200 OK"
+  },
+  {
+    stage: "Stage 03 · Research & roadmap",
+    stageStatus: "roadmap",
+    title: "Autonomous Autopilot",
+    subtitle: "Self-Healing Infrastructure",
+    desc: "Authorized background autonomy that predicts memory exhaustion, mitigates cold starts, restarts stalled workers, and enforces organizational compliance policies.",
+    command: "$ nixora autopilot status",
+    commandOutput: "● Policy: Zero-downtime rolling update\n● Auto-scaled 2 replicas (0s downtime)"
+  }
+];
+---
+
+<section
+  id="vision"
+  aria-labelledby="long-term-vision-heading"
+  class:list={["long-term-vision-section", className]}
+>
+  <div class="vision-container">
+
+    <!-- Section Header -->
     <header class="vision-header">
-      <div class="vision-eyebrow">
-        <p>Long-term vision</p>
+      <div class="vision-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Long-Term Vision</span>
       </div>
 
-      <h2 id="long-term-vision-heading">
-        The future of software
-        <br class="desktop-break" />
-        <span> needs a new foundation.</span>
+      <h2 id="long-term-vision-heading" class="vision-headline">
+        The future of software and agents needs a new operational foundation
       </h2>
 
-      <p class="vision-description">
-        Nixora&apos;s long-term vision is to become the control plane for
-        AI-generated software and AI agents.
+      <p class="vision-subhead">
+        Nixora is building the control plane where AI-generated software and autonomous agents live, operate, and self-heal.
       </p>
     </header>
 
-    <!-- Main Narrative -->
-    <div class="vision-content">
+    <!-- The Paradigm Shift: 2-Column Comparison Bento -->
+    <div class="paradigm-bento">
+      
+      <!-- The Shift Card -->
+      <article class="bento-card bento-card-shift">
+        <div class="bento-badge bento-badge-shift">
+          <span class="badge-index">01</span>
+          <span class="badge-label">The Creation Velocity</span>
+        </div>
 
-      <!-- The Changing Landscape -->
-      <div class="changing-landscape">
-        <p>
-          As software becomes easier to create,
-          operating it reliably becomes a bigger challenge.
-        </p>
-      </div>
+        <h3 class="bento-title">
+          Software and agent creation is becoming near-instant
+        </h3>
 
-      <p class="landscape-description">
-        As AI makes software creation faster and more accessible, the number
-        of applications and agents that need to be deployed and maintained
-        will continue to grow. Managing every workload manually will become
-        increasingly difficult.
-      </p>
-
-      <!-- Nixora's Role -->
-      <div class="nixora-role">
-        <p class="section-label">
-          Where Nixora comes in
+        <p class="bento-desc">
+          AI coding agents like Cursor, Claude, and Codex have compressed application authoring from weeks into minutes. Teams can now generate complete full-stack applications, internal dashboards, and multi-agent workflows at unprecedented speed.
         </p>
 
-        <p class="role-description">
-          Nixora aims to provide the infrastructure and operational layer
-          that helps users
-          <span> deploy, operate, troubleshoot, govern, and manage </span>
-          those workloads through a unified platform.
+        <div class="bento-metric-box">
+          <div class="metric-row">
+            <span class="metric-label">Code Output</span>
+            <span class="metric-val text-green">100+ files generated in seconds</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Developer Role</span>
+            <span class="metric-val">Moving from syntax authoring to architecture review</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Bottleneck Card -->
+      <article class="bento-card bento-card-bottleneck">
+        <div class="bento-badge bento-badge-bottleneck">
+          <span class="badge-index">02</span>
+          <span class="badge-label">The Operational Bottleneck</span>
+        </div>
+
+        <h3 class="bento-title">
+          Traditional ops tools were built for human release cycles
+        </h3>
+
+        <p class="bento-desc">
+          When teams generate dozens of applications weekly, manual Dockerfiles, reverse proxies, port conflicts, TLS certificates, and silent crash loops become an intolerable drag. Without automated operations, AI velocity dies in infrastructure plumbing.
         </p>
-      </div>
 
-      <!-- AI Companion -->
-      <div class="ai-companion">
-        <h3>AI Companion</h3>
-
-        <p>
-          The AI Companion will eventually help users move from manually
-          performing operational tasks toward safely delegating authorized
-          work to AI.
-        </p>
-      </div>
-
-      <!-- Closing Thought -->
-      <p class="closing-thought">
-        The goal is to make software operations simpler, more reliable, and
-        more accessible as AI-generated software becomes increasingly
-        common.
-      </p>
+        <div class="bento-metric-box">
+          <div class="metric-row">
+            <span class="metric-label">Deployment Overhead</span>
+            <span class="metric-val text-red">20–45 mins manual debugging per service</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Common Failure</span>
+            <span class="metric-val">Port mismatches, missing env, container restart loops</span>
+          </div>
+        </div>
+      </article>
 
     </div>
 
-    <!-- Core Mission -->
-    <div class="core-mission">
-      <div class="mission-background" aria-hidden="true"></div>
+    <!-- Where Nixora Comes In: Control Plane Architecture -->
+    <div class="solution-panel">
+      <div class="solution-panel-header">
+        <div class="solution-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Where Nixora Comes In</span>
+          <span class="eyebrow-line"></span>
+        </div>
 
-      <div class="mission-content">
-        <p class="mission-label">
-          Nixora's Core Vision
+        <h3 class="solution-title">
+          One unified operational layer for modern software &amp; AI agents
+        </h3>
+
+        <p class="solution-desc">
+          Nixora provides the infrastructure abstractions needed to deploy, operate, troubleshoot, govern, and manage AI-generated workloads through a single deterministic platform.
+        </p>
+      </div>
+
+      <!-- 4 Pillars Grid -->
+      <div class="pillars-grid">
+        {capabilityPillars.map((pillar) => (
+          <div class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">{pillar.num}</span>
+              <span class="pillar-tag">{pillar.tag}</span>
+            </div>
+            <h4 class="pillar-title">{pillar.title}</h4>
+            <p class="pillar-desc">{pillar.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- AI Companion Spectrum -->
+    <div class="companion-section">
+      <div class="companion-header">
+        <div class="companion-kicker">Operational Intelligence</div>
+        <h3 class="companion-title">
+          The AI Companion: Safe Delegation Spectrum
+        </h3>
+        <p class="companion-desc">
+          Nixora is designed to help engineering teams move safely from manual firefighting toward verified autonomous delegation.
+        </p>
+      </div>
+
+      <div class="companion-grid">
+        {companionModes.map((mode) => (
+          <article class={`companion-card mode-${mode.stageStatus}`}>
+            <div class="companion-stage-badge">
+              <span class="status-indicator"></span>
+              <span>{mode.stage}</span>
+            </div>
+
+            <div class="companion-card-body">
+              <h4 class="mode-title">{mode.title}</h4>
+              <p class="mode-sub">{mode.subtitle}</p>
+              <p class="mode-desc">{mode.desc}</p>
+            </div>
+
+            <div class="terminal-preview">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <pre class="terminal-pre"><code>{mode.command}</code><code>{mode.commandOutput}</code></pre>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Core Thesis / Manifesto Card -->
+    <div class="manifesto-card">
+      <div class="manifesto-inner">
+        <div class="manifesto-kicker">Nixora Core Thesis</div>
+
+        <div class="manifesto-statements">
+          <p class="statement-dim">
+            AI helps developers and teams create software and agents.
+          </p>
+          <p class="statement-highlight">
+            Nixora builds the engine to deploy, operate, and govern them.
+          </p>
+        </div>
+
+        <p class="manifesto-footnote">
+          From solo developers running AI coding tools to enterprises orchestrating autonomous agent fleets, we ensure modern software and agents run reliably in production.
         </p>
 
-        <p class="mission-first">
-          AI helps people build software.
-        </p>
-
-        <p class="mission-second">
-          Nixora aims to help them deploy, operate
-          <br class="desktop-break" />
-          and manage it.
-        </p>
+        <div class="manifesto-pillars-strip">
+          <span class="strip-item">Zero-Config Deployment</span>
+          <span class="strip-sep">/</span>
+          <span class="strip-item">Automated Networking</span>
+          <span class="strip-sep">/</span>
+          <span class="strip-item">Root-Cause Diagnosis</span>
+          <span class="strip-sep">/</span>
+          <span class="strip-item">Agent Orchestration</span>
+        </div>
       </div>
     </div>
 
@@ -99,277 +251,567 @@
 </section>
 
 <style>
-  /* Main Section */
-  .long-term-vision {
+  /* Base Section */
+  .long-term-vision-section {
     position: relative;
-    isolation: isolate;
-    overflow: clip;
-    padding: 6rem 1.25rem;
-    color: #fff;
+    padding: 3.5rem 1.5rem;
+    color: #ededed;
+    box-sizing: border-box;
   }
 
-  .vision-inner {
-    max-width: 1024px;
+  .vision-container {
+    max-width: 1160px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
   }
 
-  /* Vision Introduction */
+  /* Header */
   .vision-header {
-    max-width: 900px;
+    max-width: 800px;
     margin: 0 auto;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
   }
 
-  .vision-eyebrow {
+  .vision-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .vision-headline {
+    margin: 0;
+    color: #ededed;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .vision-subhead {
+    max-width: 36rem;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  /* Paradigm Bento */
+  .paradigm-bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #101217;
+    box-sizing: border-box;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bento-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .bento-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .badge-index {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: #71717a;
+  }
+
+  .bento-badge-shift .badge-label {
+    color: #4cc38a;
+  }
+
+  .bento-badge-bottleneck .badge-label {
+    color: #e5484d;
+  }
+
+  .bento-title {
+    margin: 0 0 0.75rem;
+    color: #ededed;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .bento-desc {
+    margin: 0 0 1.5rem;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    flex-grow: 1;
+  }
+
+  .bento-metric-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    background: #0b0c10;
+  }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .metric-label {
+    color: #71717a;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .metric-val {
+    color: #ededed;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .text-green {
+    color: #4cc38a;
+  }
+
+  .text-red {
+    color: #e5484d;
+  }
+
+  /* Solution Panel */
+  .solution-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: #0e1015;
+    box-sizing: border-box;
+  }
+
+  .solution-panel-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .solution-eyebrow {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 1rem;
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .eyebrow-line {
+    width: 2rem;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .solution-title {
+    margin: 0;
+    color: #ededed;
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .solution-desc {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .pillar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: #12151c;
+    box-sizing: border-box;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pillar-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pillar-num {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: #71717a;
+  }
+
+  .pillar-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #a1a1aa;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .pillar-title {
+    margin: 0;
+    min-height: 2.75rem;
+    color: #ededed;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .pillar-desc {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  /* Companion Section */
+  .companion-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .companion-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
     gap: 0.75rem;
   }
 
-  .vision-eyebrow p {
+  .companion-kicker {
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .companion-title {
     margin: 0;
-    color: #a78bfa;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-  }
-
-  .vision-eyebrow span {
-    width: 2rem;
-    height: 1px;
-    background: rgba(167, 139, 250, 0.7);
-  }
-
-  .vision-header h2 {
-    margin: 1.5rem auto 0;
-    color: #fff;
-    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
-    font-weight: 600;
-    line-height: 1.13;
-    letter-spacing: -0.05em;
-  }
-
-  .vision-header h2 span {
-    color: #a78bfa;
-  }
-
-  .vision-description {
-    max-width: 672px;
-    margin: 1.5rem auto 0;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 1rem;
-    line-height: 2;
-  }
-
-  /* Main Narrative */
-  .vision-content {
-    max-width: 768px;
-    margin: 4rem auto 0;
-    text-align: center;
-  }
-
-  .changing-landscape p {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    color: #ededed;
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
     font-weight: 500;
-    line-height: 1.55;
-    letter-spacing: -0.035em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
-  .changing-landscape span {
-    color: #a78bfa;
-  }
-
-  .landscape-description {
-    max-width: 672px;
-    margin: 1.5rem auto 0;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1rem;
-    line-height: 2;
-  }
-
-  /* Nixora's Role */
-  .nixora-role {
-    margin-top: 3.5rem;
-    padding: 3rem 0;
-  }
-
-  .section-label {
+  .companion-desc {
     margin: 0;
-    color: #a78bfa;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-
-  .role-description {
-    max-width: 768px;
-    margin: 1.25rem auto 0;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 1.25rem;
-    font-weight: 500;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
     line-height: 1.75;
-    letter-spacing: -0.025em;
   }
 
-  .role-description span {
-    color: #a78bfa;
+  .companion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
   }
 
-  /* AI Companion */
-  .ai-companion {
-    max-width: 672px;
-    margin: 3.5rem auto 0;
+  .companion-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #101217;
+    box-sizing: border-box;
+    gap: 1.25rem;
   }
 
-  .ai-companion h3 {
-    margin: 0;
-    color: #fff;
-    font-size: 1.875rem;
-    font-weight: 600;
-    letter-spacing: -0.035em;
-  }
-
-  .ai-companion p {
-    margin: 1rem auto 0;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1rem;
-    line-height: 2;
-  }
-
-  /* Closing Thought */
-  .closing-thought {
-    max-width: 672px;
-    margin: 2.5rem auto 0;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1rem;
-    line-height: 2;
-  }
-
-  /* Core Mission */
-  .core-mission {
-    position: relative;
-    overflow: hidden;
-    margin-top: 5rem;
-    padding: 5rem 1rem;
-    text-align: center;
-  }
-
-  .mission-background {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse at 50% 100%,
-      rgba(125, 87, 239, 0.08),
-      transparent 65%
-    );
-  }
-
-  .mission-content {
-    position: relative;
-    max-width: 896px;
-    margin: 0 auto;
-  }
-
-  .mission-label {
-    margin: 0;
-    color: #a78bfa;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-  }
-
-  .mission-first {
-    margin: 2rem 0 0;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: clamp(1.4rem, 2.7vw, 2rem);
+  .companion-stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    line-height: 1.6;
-    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: #a1a1aa;
+    letter-spacing: 0.01em;
   }
 
-  .mission-second {
-    margin: 0.75rem 0 0;
+  .status-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .mode-active .status-indicator {
+    background: #4cc38a;
+  }
+
+  .mode-rollout .status-indicator {
+    background: #a78bfa;
+  }
+
+  .mode-roadmap .status-indicator {
+    background: #71717a;
+  }
+
+  .companion-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+  }
+
+  .mode-title {
+    margin: 0;
+    color: #ededed;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .mode-sub {
+    margin: 0;
     color: #a78bfa;
-    font-size: clamp(1.4rem, 3vw, 2.6rem);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.045em;
+    font-size: 0.8125rem;
+    font-weight: 500;
   }
 
-  /* Responsive */
+  .mode-desc {
+    margin: 0.5rem 0 0;
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .terminal-preview {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    background: #08090c;
+    padding: 0.875rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .terminal-dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .dot.red { background: rgba(239, 68, 68, 0.5); }
+  .dot.yellow { background: rgba(234, 179, 8, 0.5); }
+  .dot.green { background: rgba(34, 197, 94, 0.5); }
+
+  .terminal-pre {
+    margin: 0;
+    font-family: "Fira Code", monospace;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #e4e4e7;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .terminal-pre code:first-child {
+    display: block;
+    color: #c4b5fd;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  .terminal-pre code:last-child {
+    color: #9ca3af;
+  }
+
+  /* Manifesto Card */
+  .manifesto-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+    box-sizing: border-box;
+  }
+
+  .manifesto-inner {
+    padding: 3rem 2.5rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .manifesto-kicker {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #a1a1aa;
+  }
+
+  .manifesto-statements {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .statement-dim {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .statement-highlight {
+    margin: 0;
+    color: #ededed;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .manifesto-footnote {
+    margin: 0;
+    color: #71717a;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    max-width: 640px;
+  }
+
+  .manifesto-pillars-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    font-size: 0.8125rem;
+    color: #a1a1aa;
+    font-weight: 400;
+  }
+
+  .strip-sep {
+    color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Responsive Rules */
+  @media (max-width: 1024px) {
+    .pillars-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .companion-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 768px) {
-    .long-term-vision {
-      padding: 4.5rem 1.35rem;
+    .long-term-vision-section {
+      padding: 4rem 1.25rem;
     }
 
-    .vision-header h2 {
-      font-size: clamp(2.1rem, 7vw, 3rem);
+    .vision-container {
+      gap: 3.5rem;
     }
 
-    .vision-description {
-      font-size: 0.95rem;
-      line-height: 1.85;
+    .paradigm-bento {
+      grid-template-columns: 1fr;
     }
 
-    .vision-content {
-      margin-top: 3rem;
+    .bento-card {
+      padding: 1.75rem;
     }
 
-    .changing-landscape p {
-      font-size: 1.5rem;
-      line-height: 1.5;
+    .solution-panel {
+      padding: 2rem 1.5rem;
     }
 
-    .landscape-description,
-    .ai-companion p,
-    .closing-thought {
-      font-size: 0.95rem;
-      line-height: 1.9;
+    .pillars-grid {
+      grid-template-columns: 1fr;
     }
 
-    .nixora-role {
-      margin-top: 2.5rem;
-      padding: 2rem 0;
+    .manifesto-inner {
+      padding: 2.5rem 1.5rem;
     }
 
-    .role-description {
-      font-size: 1.1rem;
-      line-height: 1.7;
+    .manifesto-pillars-strip {
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
-    .ai-companion {
-      margin-top: 2.5rem;
-    }
-
-    .ai-companion h3 {
-      font-size: 1.6rem;
-    }
-
-    .closing-thought {
-      margin-top: 2rem;
-    }
-
-    .core-mission {
-      margin-top: 3.5rem;
-      padding: 3.5rem 0;
-    }
-
-    .mission-first {
-      margin-top: 1.5rem;
-    }
-
-    .mission-second {
-      font-size: clamp(1.5rem, 6vw, 2.25rem);
-    }
-
-    .desktop-break {
+    .strip-sep {
       display: none;
     }
   }

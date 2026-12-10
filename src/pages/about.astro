@@ -42,82 +42,102 @@ const breadcrumbSchema = {
 
 const milestones = [
   {
-    date: "JULY 2026",
+    date: "August 2026",
     title: "Founded & Core Engine Built",
     description:
       "Nixora founded by Sayeed Rizwan. Initial core engine built for automated containerization, SSL generation, and compute allocation."
   },
   {
-    date: "AUGUST 2026",
+    date: "September 2026",
     title: "Public CLI Launched",
     description:
-      "Nixora CLI released for testing, reaching 65 developer installs, 47 real application deployments, and 150+ waitlist signups."
+      "Nixora CLI released for testing, reaching 100 developer installs, 64 deployments, 12 returning users, and 150+ early access sign-ups."
   }
 ];
 ---
 
 <InnerLayout
-  title="About Nixora | Control Plane for AI Software and AI Agents"
-  description="About Nixora: company story, market vision, and founder bio for Sayeed Rizwan. Building the control plane where AI-generated software and AI agents operate."
+  title="About Nixora | Rethinking How Software & Agents Get Operated"
+  description="Nixora is building a future where developers can focus on creating software and agents while intelligent systems take care of deploying, operating and continuously improving them."
+  ogTitle="Nixora | Beyond Building Software & Agents"
+  ogDescription="AI has changed how software and agents are created. Nixora is working towards changing how they get operated, bringing applications, AI agents and autonomous operations together."
   jsonLd={[personSchema, breadcrumbSchema]}
 >
-  <main class="about-page">
+  <div class="about-page">
 
-    <!-- About Hero -->
+    <!-- About Hero (2-column split matching Home & Product) -->
     <section class="about-hero">
-      <div class="about-hero-inner">
-        <p class="eyebrow">About Nixora</p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker-pill">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>About Nixora</span>
+          </div>
 
-        <h1>
-          Built for the next generation
-          <br />
-          of <span>software.</span>
-        </h1>
+          <h1>
+            Built for the next generation
+            of <span>software &amp; AI agents</span>
+          </h1>
 
-        <p class="hero-description">
-          We're building the infrastructure that helps AI-generated
-          applications and agents move beyond code and into reliable,
-          real-world use.
-        </p>
-      </div>
-    </section>
-
-    <!-- Company Journey -->
-    <section class="company-story">
-      <div class="story-inner">
-
-        <div class="journey-heading">
-          <h2>Building Nixora</h2>
-
-          <p>A look at our progress so far.</p>
-        </div>
-
-        <div class="timeline-grid">
-          {milestones.map((milestone) => (
-            <article class="timeline-card">
-              <span class="timeline-date">{milestone.date}</span>
-
-              <h3>{milestone.title}</h3>
-
-              <p>{milestone.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <!-- Why Nixora Exists -->
-        <div class="problem-section">
-          <h2>
-            The problem we're <span>solving.</span>
-          </h2>
-
-          <p>
-            AI has made creating software faster than ever. But deploying
-            applications, managing infrastructure, and keeping everything
-            running reliably still involve significant operational complexity.
-            Nixora is being built to address that gap.
+          <p class="hero-description">
+            We're building the infrastructure that helps AI-generated
+            applications and agents move beyond code and into reliable,
+            real-world use.
           </p>
+
+          <div class="hero-actions">
+            <a href="/early-access" class="shiny-cta">
+              <span>Get Early Access</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="cta-icon"
+              >
+                <path
+                  d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://calendly.com/ceo-nixora/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="secondary-cta"
+              data-calendly
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Talk to the Founders</span>
+            </a>
+          </div>
         </div>
 
+        <div class="hero-milestones-panel" aria-label="Building Nixora milestones">
+          <div class="milestones-header">
+            <span class="milestones-title">Building Nixora</span>
+            <span class="milestones-sub">Progress so far</span>
+          </div>
+
+          <div class="milestones-list">
+            {milestones.map((milestone, idx) => (
+              <article class="milestone-row">
+                <div class="milestone-top">
+                  <span class="milestone-date">{milestone.date}</span>
+                  <span class="milestone-index">{`0${idx + 1}`}</span>
+                </div>
+                <h3>{milestone.title}</h3>
+                <p>{milestone.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
 
@@ -132,57 +152,69 @@ const milestones = [
 
     <!-- Final CTA -->
     <FinalCTA />
-  </main>
+  </div>
 </InnerLayout>
 
 <style>
   .about-page {
     position: relative;
     overflow: clip;
-    color: #fff;
+    color: #ededed;
   }
 
   .about-hero {
     position: relative;
-    padding: 1.5rem 1.5rem 2.5rem;
-    text-align: center;
+    padding: 4.5rem 1.5rem 4rem;
   }
 
-  @media (max-width: 768px) {
-    .about-hero {
-      padding: 1rem 1.35rem 2rem;
-    }
-  }
-
-  .about-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .about-hero-inner {
-    position: relative;
-    max-width: 850px;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 3.5rem;
+    width: 100%;
+    max-width: 1160px;
     margin: 0 auto;
   }
 
-  .eyebrow {
-    margin: 0;
-    color: #a78bfa;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .hero-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
   }
 
   .about-hero h1 {
-    margin: 1.35rem auto 0;
-    font-size: clamp(2.25rem, 5vw, 3.1rem);
-    font-weight: 650;
-    line-height: 1.15;
-    letter-spacing: -0.045em;
-    color: #fff;
+    margin: 0;
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #f4f4f6;
+    text-wrap: balance;
   }
 
   .about-hero h1 span {
@@ -190,157 +222,171 @@ const milestones = [
   }
 
   .hero-description {
-    max-width: 620px;
-    margin: 1.4rem auto 0;
-    color: #a1a1aa;
-    font-size: 0.95rem;
-    line-height: 1.85;
-  }
-
-  /* Company Story */
-  .company-story {
-    position: relative;
-    padding: 3rem 1.5rem 6rem;
-  }
-
-  .story-inner {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  /* Timeline Heading */
-  .journey-heading {
-    text-align: center;
-  }
-
-  .journey-heading h2,
-  .problem-section h2 {
+    max-width: 520px;
     margin: 0;
-    color: #fff;
-    font-size: clamp(1.55rem, 3vw, 2rem);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.035em;
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
-  .journey-heading p {
-    margin: 0.65rem 0 0;
-    color: #71717a;
-    font-size: 0.875rem;
-    line-height: 1.7;
-  }
-
-  /* Timeline Cards */
-  .timeline-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 2.5rem;
-  }
-
-  .timeline-card {
+  .hero-actions {
     display: flex;
-    min-height: 220px;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 2.25rem 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.02);
-    text-align: center;
-    transition:
-      border-color 0.3s ease,
-      background 0.3s ease;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
   }
 
-  .timeline-card:hover {
-    border-color: rgba(167, 139, 250, 0.3);
-    background: rgba(125, 87, 239, 0.025);
-  }
-
-  .timeline-date {
+  .hero-actions .shiny-cta {
     display: inline-flex;
     align-items: center;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    border-radius: 999px;
-    background: rgba(167, 139, 250, 0.06);
-    color: #a78bfa;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
   }
 
-  .timeline-card h3 {
-    margin: 1.25rem 0 0;
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 550;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
+  .cta-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
   }
 
-  .timeline-card p {
-    max-width: 390px;
-    margin: 0.75rem 0 0;
-    color: #a1a1aa;
-    font-size: 0.85rem;
-    line-height: 1.8;
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #e2e8f0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Problem Section */
-  .problem-section {
-    max-width: 760px;
-    margin: 6rem auto 0;
-    text-align: center;
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
   }
 
-  .problem-section h2 span {
-    color: #a78bfa;
+  /* Right Column: Milestones Panel */
+  .hero-milestones-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: #101217;
+    box-sizing: border-box;
   }
 
-  .problem-section p {
-    max-width: 680px;
-    margin: 1.25rem auto 0;
-    color: #a1a1aa;
-    font-size: 0.95rem;
-    line-height: 1.9;
+  .milestones-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 0.25rem 0.25rem;
+  }
+
+  .milestones-title {
+    color: #f4f4f6;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .milestones-sub {
+    color: #71717a;
+    font-size: 0.75rem;
+  }
+
+  .milestones-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .milestone-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: #0b0d14;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .milestone-row:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .milestone-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .milestone-date {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .milestone-index {
+    color: #71717a;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .milestone-row h3 {
+    margin: 0;
+    color: #ededed;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .milestone-row p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
   @media (max-width: 768px) {
     .about-hero {
-      padding: 1rem 1.35rem 2rem;
+      padding: 2.5rem 1.5rem 3rem;
     }
 
-    .desktop-break {
-      display: none;
-    }
-
-    .company-story {
-      padding: 2.5rem 1.35rem 4.5rem;
-    }
-
-    .timeline-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .timeline-card {
-      min-height: auto;
-      padding: 2rem 1.5rem;
-    }
-
-    .problem-section {
-      margin-top: 4.5rem;
+    .milestone-row {
+      padding: 1rem;
     }
   }
 
   /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
-    .timeline-card {
+    .milestone-row,
+    .secondary-cta {
       transition: none;
     }
   }
