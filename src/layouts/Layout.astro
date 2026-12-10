@@ -1,5 +1,8 @@
 
 ---
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import '../styles/global.css';
 import CursorGlow from '../components/CursorGlow.astro';
 import ScrollEffects from '../components/ScrollEffects.astro';   // 👈 ye add karo
@@ -42,8 +45,25 @@ const vercelOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
     : null;
 const siteUrl = "https://nixora.co.in/";
 const imageOrigin = vercelOrigin ?? siteUrl;
-const imageUrl = new URL(image, imageOrigin).href;
-const imageUrlWebp = new URL(image.replace(/\.png$/, '.webp'), imageOrigin).href;
+
+function versionedImageUrl(imagePath: string): string {
+  const url = new URL(imagePath, imageOrigin);
+  if (imagePath.startsWith("/")) {
+    const cleanPath = imagePath.split("?")[0].replace(/^\/+/, "");
+    const diskPath = path.resolve(process.cwd(), "public", cleanPath);
+    if (existsSync(diskPath)) {
+      const hash = createHash("sha256")
+        .update(readFileSync(diskPath))
+        .digest("hex")
+        .slice(0, 8);
+      url.searchParams.set("v", hash);
+    }
+  }
+  return url.href;
+}
+
+const imageUrl = versionedImageUrl(image);
+const imageUrlWebp = versionedImageUrl(image.replace(/\.png$/, '.webp'));
 const logoUrl = new URL("/logo-full.jpg", siteUrl).href;
 
 // Enhanced Nixora Entity Schema (@graph) per claude-seo E-E-A-T & Schema guidelines
