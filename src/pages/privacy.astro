@@ -257,13 +257,12 @@ const sections = [
     gap: 0.5rem;
     padding: 0.35rem 0.85rem;
     background: rgba(167, 139, 250, 0.08);
-    border: 1px solid rgba(167, 139, 250, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
     font-size: 0.75rem;
-    font-weight: 600;
-    color: #c4b5fd;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-weight: 500;
+    color: #cbd5e1;
   }
 
   .kicker-dot {
@@ -295,9 +294,9 @@ const sections = [
     align-items: center;
     gap: 0.75rem;
     font-size: 0.8125rem;
-    color: #64748b;
+    font-variant-numeric: tabular-nums;
+    color: #71717a;
     margin-top: 0.25rem;
-    font-family: 'Fira Code', monospace;
   }
 
   .meta-sep {
@@ -318,12 +317,9 @@ const sections = [
   }
 
   .section-kicker {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: #a78bfa;
-    text-transform: uppercase;
-    font-family: 'Fira Code', monospace;
   }
 
   .section-title {
@@ -351,9 +347,9 @@ const sections = [
   }
 
   .principle-num {
-    font-family: 'Fira Code', monospace;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: #a78bfa;
     background: rgba(167, 139, 250, 0.1);
     border: 1px solid rgba(167, 139, 250, 0.25);
@@ -390,11 +386,9 @@ const sections = [
   }
 
   .toc-label {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: #64748b;
-    letter-spacing: 0.05em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #71717a;
     margin-right: 0.5rem;
   }
 
@@ -415,7 +409,7 @@ const sections = [
     font-size: 0.75rem;
     color: #94a3b8;
     text-decoration: none;
-    transition: all 0.15s ease;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .toc-link:hover {
@@ -425,10 +419,10 @@ const sections = [
   }
 
   .toc-num {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     color: #a78bfa;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   /* Main Clauses */
@@ -458,9 +452,9 @@ const sections = [
   }
 
   .clause-num {
-    font-family: 'Fira Code', monospace;
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: #a78bfa;
     background: rgba(167, 139, 250, 0.1);
     border: 1px solid rgba(167, 139, 250, 0.25);
@@ -567,11 +561,9 @@ const sections = [
   }
 
   .related-legal-kicker {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.6875rem;
-    font-weight: 700;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: #a78bfa;
-    letter-spacing: 0.05em;
   }
 
   .related-legal-title {
@@ -602,7 +594,7 @@ const sections = [
     color: #ffffff;
     text-decoration: none;
     white-space: nowrap;
-    transition: all 0.2s ease;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-legal-action:hover {

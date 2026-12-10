@@ -31,9 +31,7 @@ const gridResources = [
     title: "Where to Deploy AI-Built Apps: An Honest Comparison",
     description:
       "Compare Render, Railway, Fly.io, Vercel, and Nixora to find the right deployment platform for your AI-built app.",
-    href: "/resources/where-to-deploy-ai-built-apps",
-    snippetLabel: "PLATFORM BENCHMARK",
-    snippet: "$ nixora compare --target=runtime\n→ Nixora: Zero Dockerfile, <15s deploy\n→ Traditional: Manual Docker & networking"
+    href: "/resources/where-to-deploy-ai-built-apps"
   },
   {
     category: "AI Infrastructure",
@@ -42,9 +40,7 @@ const gridResources = [
     title: "AI Agent Control Plane: Ultimate Guide for 2026",
     description:
       "Learn how an AI agent control plane helps teams govern AI-generated code, manage deployments, enforce policies, and maintain control as agents become more autonomous.",
-    href: "/resources/ai-agent-control-plane",
-    snippetLabel: "CONTROL PLANE ARCHITECTURE",
-    snippet: "Architecture: Gateway -> Policy Gate -> Runtime\n● Active Agents: 4 worker pods\n● Policy: Zero-downtime rolling deploys"
+    href: "/resources/ai-agent-control-plane"
   },
   {
     category: "AI Infrastructure",
@@ -53,9 +49,7 @@ const gridResources = [
     title: "MCP Servers: The Field-Tested Guide for 2026",
     description:
       "Understand how MCP servers connect AI models to tools and systems, and how to build, secure, deploy, and govern them in production.",
-    href: "/resources/mcp-servers-guide",
-    snippetLabel: "MODEL CONTEXT PROTOCOL",
-    snippet: "POST /mcp/v1/tools/call\n{\n  \"tool\": \"container_remediation\",\n  \"params\": { \"port\": 3001 }\n}"
+    href: "/resources/mcp-servers-guide"
   },
   {
     category: "Deployment",
@@ -64,9 +58,7 @@ const gridResources = [
     title: "How to Deploy Gemini CLI, Codex & Open-Source AI Agent Apps to Production",
     description:
       "Complete guide for containerizing and deploying applications built with Gemini CLI, Codex, Devstral, and open-source AI coding agents using Nixora.",
-    href: "/resources/deploy-gemini-codex-open-source-ai-apps/",
-    snippetLabel: "AGENT RUNTIME ENGINE",
-    snippet: "$ nixora deploy --from=gemini-cli\n✓ Detected: Python FastAPI + SQLite\n✓ Containerized & live in 11.8s"
+    href: "/resources/deploy-gemini-codex-open-source-ai-apps/"
   },
   {
     category: "Architecture Guide",
@@ -75,9 +67,7 @@ const gridResources = [
     title: "Model Context Protocol (MCP) for Cloud Infrastructure & AI Agent Deployment",
     description:
       "An architectural deep dive into how Model Context Protocol (MCP) servers allow AI coding agents to interact directly with cloud control planes, manage lifecycles, and enforce granular permissions.",
-    href: "/resources/mcp-server-cloud-infrastructure-guide/",
-    snippetLabel: "MCP CLOUD PROTOCOL",
-    snippet: "Agent Workflow: Cursor/Claude -> MCP Host -> Nixora\n● Security: Least-privilege API boundary\n● Live RPC: Socket stream connected"
+    href: "/resources/mcp-server-cloud-infrastructure-guide/"
   },
   {
     category: "Deployment",
@@ -86,9 +76,7 @@ const gridResources = [
     title: "How to Deploy a Cursor or Claude Code-Generated App to Production",
     description:
       "A practical guide to taking an app built by an AI coding agent (Cursor, Claude Code, or Codex) from your local machine to a live, running production deployment.",
-    href: "/resources/deploy-cursor-claude-code-app-to-production",
-    snippetLabel: "CURSOR / CLAUDE PIPELINE",
-    snippet: "~/my-cursor-app $ nixora deploy\n→ Packaging 142 generated source files\n→ Automated TLS issued: https://app.nixora.co.in"
+    href: "/resources/deploy-cursor-claude-code-app-to-production"
   },
   {
     category: "Developer Infrastructure",
@@ -97,9 +85,7 @@ const gridResources = [
     title: "Why Your AI Coding Agent's Output Won't Run in Production",
     description:
       "Cursor, Claude Code, and Codex generate working applications: but 'working' and 'production-ready' aren't the same thing. Here's the specific gap and how to close it.",
-    href: "/resources/why-ai-agent-output-wont-run-in-production",
-    snippetLabel: "PRODUCTION GAP ANALYSIS",
-    snippet: "[FATAL] Error: listen EADDRINUSE 0.0.0.0:3000\n→ Diagnosis: Missing container env vars\n→ Remediation: Nixora zero-config fix applied"
+    href: "/resources/why-ai-agent-output-wont-run-in-production"
   },
   {
     category: "Deployment",
@@ -108,9 +94,7 @@ const gridResources = [
     title: "Zero-Config CLI Deployment for AI-Generated Applications",
     description:
       "Learn how Nixora automates application containerization, TLS certificate issuance, and persistent hosting straight from your terminal.",
-    href: "/resources/cli-deployment-guide",
-    snippetLabel: "ZERO-CONFIG CLI",
-    snippet: "$ curl -sSL https://nixora.co.in/install.sh | bash\n$ nixora login\n$ nixora deploy\n✓ Deployed in 12.3s"
+    href: "/resources/cli-deployment-guide"
   },
   {
     category: "Developer Infrastructure",
@@ -119,9 +103,7 @@ const gridResources = [
     title: "Why Traditional Cloud Infrastructure Fails AI-Generated Code",
     description:
       "An architectural analysis of why high-velocity AI code generation breaks manual cloud operations and how control planes automate the lifecycle.",
-    href: "/resources/why-traditional-infra-fails-ai-code",
-    snippetLabel: "INFRASTRUCTURE PARADIGM",
-    snippet: "Velocity: 100x Code Gen vs 1x Manual Ops\n● Traditional: 20-45 mins manual Docker\n● Nixora: Single CLI control plane"
+    href: "/resources/why-traditional-infra-fails-ai-code"
   }
 ];
 
@@ -139,14 +121,14 @@ const topicFilters = [
   <!-- Search & Filter Toolbar -->
   <div class="resources-toolbar">
     <div class="search-box">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <circle cx="11" cy="11" r="7"/>
         <path d="m16 16 4 4" stroke-linecap="round"/>
       </svg>
       <input
         type="search"
         id="resources-search-input"
-        placeholder="Filter by title, topic, or keyword..."
+        placeholder="Filter guides"
         aria-label="Search resources"
         class="search-input"
       />
@@ -201,7 +183,20 @@ const topicFilters = [
         <div class="featured-highlights" aria-label="Key architecture points">
           {featuredResource.highlights.map((point) => (
             <div class="highlight-item">
-              <span class="highlight-check">✓</span>
+              <svg
+                class="highlight-check"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
               <span>{point}</span>
             </div>
           ))}
@@ -248,15 +243,6 @@ const topicFilters = [
           <span class="card-meta-text">{item.readTime}</span>
         </div>
 
-        <!-- Terminal / Architecture Preview Moment -->
-        <div class="snippet-box" aria-hidden="true">
-          <div class="snippet-header">
-            <span class="snippet-dot"></span>
-            <span class="snippet-label">{item.snippetLabel}</span>
-          </div>
-          <pre class="snippet-code"><code>{item.snippet}</code></pre>
-        </div>
-
         <div class="card-body">
           <h3 class="card-title">
             <a href={item.href} class="card-title-link">
@@ -282,7 +268,10 @@ const topicFilters = [
 
   <!-- Empty Search State -->
   <div id="no-results-box" class="no-results-box" style="display: none;">
-    <div class="no-results-icon">∅</div>
+    <svg class="no-results-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m16 16 4 4"/>
+    </svg>
     <h3 class="no-results-title">No matching guides found</h3>
     <p class="no-results-desc">Try searching for a different keyword or reset the topic filter.</p>
     <button type="button" id="clear-search-btn" class="btn-clear-search">Clear search & filters</button>
@@ -294,7 +283,7 @@ const topicFilters = [
   .resources-section {
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
+    gap: 2rem;
     width: 100%;
   }
 
@@ -302,10 +291,10 @@ const topicFilters = [
   .resources-toolbar {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.5rem;
+    gap: 1rem;
+    padding: 1.25rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
+    border-radius: 12px;
     background: #0e1015;
     box-sizing: border-box;
   }
@@ -320,8 +309,8 @@ const topicFilters = [
     left: 1rem;
     top: 50%;
     transform: translateY(-50%);
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     color: #71717a;
     pointer-events: none;
   }
@@ -333,10 +322,10 @@ const topicFilters = [
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
     background: #08090c;
-    color: #ffffff;
+    color: #ededed;
     font-size: 0.875rem;
     outline: none;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     box-sizing: border-box;
     font-family: inherit;
   }
@@ -347,7 +336,7 @@ const topicFilters = [
   }
 
   .search-input::placeholder {
-    color: #52525b;
+    color: #71717a;
   }
 
   .filter-pills-row {
@@ -361,35 +350,34 @@ const topicFilters = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.4rem 0.85rem;
+    padding: 0.375rem 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.03);
     color: #a1a1aa;
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     font-family: inherit;
   }
 
   .filter-pill:hover {
     border-color: rgba(255, 255, 255, 0.18);
-    color: #ffffff;
+    color: #ededed;
     background: rgba(255, 255, 255, 0.06);
   }
 
   .filter-pill-active {
     border-color: rgba(167, 139, 250, 0.4);
     background: rgba(167, 139, 250, 0.12);
-    color: #c4b5fd;
-    font-weight: 600;
+    color: #ededed;
   }
 
   .pill-count {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
-    padding: 1px 5px;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    padding: 0 6px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.06);
     color: #71717a;
@@ -397,7 +385,7 @@ const topicFilters = [
 
   .filter-pill-active .pill-count {
     background: rgba(167, 139, 250, 0.2);
-    color: #c4b5fd;
+    color: #ededed;
   }
 
   /* Results Meta Bar */
@@ -406,8 +394,9 @@ const topicFilters = [
     align-items: center;
     justify-content: space-between;
     font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
-    padding: 0 0.5rem;
+    padding: 0 0.25rem;
   }
 
   .reset-filter-btn {
@@ -429,25 +418,24 @@ const topicFilters = [
   .featured-card {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
     align-items: center;
-    padding: 2.75rem 2.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     background: #101217;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     box-sizing: border-box;
-    transition: border-color 0.2s ease;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .featured-card:hover {
-    border-color: rgba(167, 139, 250, 0.3);
+    border-color: rgba(255, 255, 255, 0.16);
   }
 
   .featured-left {
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 1rem;
   }
 
   .featured-meta-row {
@@ -456,62 +444,61 @@ const topicFilters = [
     flex-wrap: wrap;
     gap: 0.5rem;
     font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
   }
 
   .featured-badge {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: #4ade80;
-    background: rgba(74, 222, 128, 0.1);
-    border: 1px solid rgba(74, 222, 128, 0.2);
-    padding: 2px 7px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #4cc38a;
+    background: rgba(76, 195, 138, 0.1);
+    border: 1px solid rgba(76, 195, 138, 0.2);
+    padding: 2px 8px;
     border-radius: 4px;
-    letter-spacing: 0.03em;
   }
 
   .meta-separator {
-    color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.16);
   }
 
   .featured-title {
     margin: 0;
-    font-size: clamp(1.45rem, 2.8vw, 2rem);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   .featured-title-link {
-    color: #ffffff;
+    color: #ededed;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .featured-title-link:hover {
-    color: #c4b5fd;
+    color: #a78bfa;
   }
 
   .featured-desc {
     margin: 0;
-    color: #8e9099;
-    font-size: 0.95rem;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
     line-height: 1.7;
   }
 
   .featured-highlights {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.5rem;
     padding: 1rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .highlight-item {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.5rem;
     font-size: 0.8125rem;
     color: #a1a1aa;
@@ -519,9 +506,7 @@ const topicFilters = [
   }
 
   .highlight-check {
-    color: #4ade80;
-    font-size: 0.75rem;
-    font-weight: bold;
+    color: #4cc38a;
     flex-shrink: 0;
   }
 
@@ -538,26 +523,28 @@ const topicFilters = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.65rem 1.25rem;
-    border: 1px solid rgba(167, 139, 250, 0.35);
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px;
-    background: #171822;
-    color: #f4f4f6;
+    background: #ededed;
+    color: #0b0d14;
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-read-featured:hover {
-    border-color: rgba(167, 139, 250, 0.6);
-    background: #1f2130;
-    transform: translateY(-1px);
+    background: #ffffff;
+  }
+
+  .btn-read-featured:active {
+    transform: scale(0.98);
   }
 
   .arrow-icon {
     font-size: 0.875rem;
-    transition: transform 0.2s ease;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-read-featured:hover .arrow-icon {
@@ -565,7 +552,7 @@ const topicFilters = [
   }
 
   .author-note {
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     color: #71717a;
   }
 
@@ -581,8 +568,8 @@ const topicFilters = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.65rem 0.95rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     background: #0d0e13;
   }
 
@@ -602,11 +589,9 @@ const topicFilters = [
   .dot.green { background: rgba(34, 197, 94, 0.5); }
 
   .terminal-label {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: #71717a;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 500;
   }
 
   .terminal-body {
@@ -640,12 +625,11 @@ const topicFilters = [
     border-radius: 12px;
     background: #101217;
     box-sizing: border-box;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     gap: 1rem;
   }
 
   .resource-card:hover {
-    transform: translateY(-2px);
     border-color: rgba(255, 255, 255, 0.16);
   }
 
@@ -656,61 +640,19 @@ const topicFilters = [
   }
 
   .category-pill {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: #c4b5fd;
-    background: rgba(167, 139, 250, 0.08);
-    border: 1px solid rgba(167, 139, 250, 0.18);
-    padding: 2px 7px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #a1a1aa;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2px 8px;
     border-radius: 4px;
-    letter-spacing: 0.01em;
   }
 
   .card-meta-text {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
-  }
-
-  /* Snippet Visual Moment */
-  .snippet-box {
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 8px;
-    background: #08090c;
-    padding: 0.75rem 0.85rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .snippet-header {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .snippet-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #a78bfa;
-  }
-
-  .snippet-label {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
-    color: #94a3b8;
-    font-weight: 500;
-  }
-
-  .snippet-code {
-    margin: 0;
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
-    line-height: 1.45;
-    color: #a1a1aa;
-    white-space: pre-wrap;
-    word-break: break-all;
   }
 
   .card-body {
@@ -722,26 +664,26 @@ const topicFilters = [
 
   .card-title {
     margin: 0;
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.125rem;
+    font-weight: 500;
     line-height: 1.35;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   .card-title-link {
-    color: #ffffff;
+    color: #ededed;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .card-title-link:hover {
-    color: #c4b5fd;
+    color: #a78bfa;
   }
 
   .card-desc {
     margin: 0;
-    color: #8e9099;
-    font-size: 0.84rem;
+    color: #a1a1aa;
+    font-size: 0.875rem;
     line-height: 1.65;
   }
 
@@ -749,25 +691,26 @@ const topicFilters = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 0.85rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     margin-top: auto;
   }
 
   .card-date {
     font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
   }
 
   .card-read-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.375rem;
     color: #a78bfa;
     font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .card-read-link:hover {
@@ -775,7 +718,7 @@ const topicFilters = [
   }
 
   .card-arrow {
-    transition: transform 0.2s ease;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .card-read-link:hover .card-arrow {

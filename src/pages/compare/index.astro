@@ -393,13 +393,12 @@ const breadcrumbSchema = {
     border-radius: 14px;
     background: #101217;
     box-sizing: border-box;
-    gap: 1.1rem;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    gap: 1rem;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .platform-card:hover {
     border-color: rgba(167, 139, 250, 0.3);
-    transform: translateY(-2px);
   }
 
   .platform-top {
@@ -411,11 +410,9 @@ const breadcrumbSchema = {
   }
 
   .platform-tag {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: #a78bfa;
-    letter-spacing: 0.04em;
   }
 
   .platform-pills {
@@ -485,9 +482,8 @@ const breadcrumbSchema = {
   }
 
   .highlight-badge {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: #a78bfa;
     flex-shrink: 0;
   }
@@ -513,12 +509,11 @@ const breadcrumbSchema = {
     font-size: 0.84rem;
     font-weight: 600;
     text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-compare-action:hover {
     background: #c4b5fd;
-    transform: translateY(-1px);
   }
 
   .arrow-symbol {
@@ -546,11 +541,9 @@ const breadcrumbSchema = {
   }
 
   .matrix-kicker {
-    font-family: "Fira Code", monospace;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
     color: #a78bfa;
-    letter-spacing: 0.08em;
   }
 
   .matrix-title {
@@ -592,11 +585,9 @@ const breadcrumbSchema = {
   }
 
   .matrix-table th {
-    padding: 1.15rem 1.25rem;
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    padding: 1rem 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: #71717a;
   }
 
@@ -697,11 +688,10 @@ const breadcrumbSchema = {
     background: #101217;
     box-sizing: border-box;
     gap: 1rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .paradigm-card:hover {
-    transform: translateY(-2px);
     border-color: rgba(255, 255, 255, 0.16);
   }
 
@@ -717,9 +707,9 @@ const breadcrumbSchema = {
   }
 
   .paradigm-num {
-    font-family: "Fira Code", monospace;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: #71717a;
   }
 
@@ -728,8 +718,7 @@ const breadcrumbSchema = {
   }
 
   .paradigm-platforms {
-    font-family: "Fira Code", monospace;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: #71717a;
   }
 
@@ -836,9 +825,9 @@ const breadcrumbSchema = {
   }
 
   .criteria-num {
-    font-family: "Fira Code", monospace;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: #a78bfa;
   }
 
