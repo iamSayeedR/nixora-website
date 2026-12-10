@@ -58,7 +58,7 @@ const faqQuestions = [
     "name": "How does Nixora deploy AI-generated software and AI agents?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nixora's initial product uses a CLI-based workflow to deploy applications from GitHub. Its deployment experience is designed to handle application setup, container building, hosting, and HTTPS configuration. Nixora also focuses on diagnosing deployment failures and helping developers understand what needs to be fixed."
+      "text": "Nixora's private preview (Pilot V1) deploys applications and agents from GitHub or source bundles through the Web Dashboard and MCP Server, with the Nixora CLI currently in active development. The deployment experience handles container building, isolated compute, HTTPS configuration, and failure diagnosis."
     }
   },
   {
@@ -66,7 +66,7 @@ const faqQuestions = [
     "name": "Does Nixora support frontend and backend applications?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nixora's product direction includes deployment support for frontend applications, backend services, APIs, and applications built with different programming languages and frameworks. Its current product starts with GitHub-based application deployment. Support for additional frameworks and deployment configurations must be verified against the current implementation."
+      "text": "Nixora supports frontend and backend applications as well as AI agent workloads. Pilot V1 supports Python and Node.js applications alongside Vite, Astro, static Next.js, and Cloudflare Workers from GitHub or source bundles."
     }
   },
   {
@@ -74,7 +74,7 @@ const faqQuestions = [
     "name": "Is Nixora available today?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nixora has developed an initial CLI-based product focused on application deployment and deployment failure diagnosis. CLI access is currently closed while the team strengthens its infrastructure, hardens the architecture, and develops the broader platform. Interested users can follow the official website for access and product updates."
+      "text": "Yes. Nixora's Web Dashboard and MCP Server are live in private preview (Pilot V1) for deployment and failure diagnosis, while the Nixora CLI is currently in active development. Interested users can request early access on the website."
     }
   },
   {
@@ -122,7 +122,7 @@ const faqQuestions = [
     "name": "What is the Nixora MCP server?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nixora plans to provide an MCP server that allows compatible AI coding agents to interact with Nixora directly. This is intended to let agents request deployment workflows programmatically instead of requiring developers to manually transfer work between coding tools and deployment platforms. Planned controls include per-agent permissions and audit trails."
+      "text": "Nixora's MCP server is live in private preview (Pilot V1), allowing compatible AI coding agents to interact with Nixora directly. Agents can request deployments (create_deployment), check status (list_deployments), and read diagnostics (get_diagnostic_report) programmatically, with expanded per-agent permissions and audit trails rolling out across upcoming releases."
     }
   },
   {
@@ -130,7 +130,7 @@ const faqQuestions = [
     "name": "Can AI coding agents deploy software and AI agents through Nixora?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nixora's upcoming MCP integration is intended to let compatible AI coding agents request application deployments directly. For example, an agent could generate an application, request a deployment through Nixora, and receive deployment feedback. The broader goal is to make Nixora an infrastructure deployment target for agentic development workflows."
+      "text": "Yes. Nixora's MCP integration is live in private preview so compatible AI coding agents can request application deployments and receive diagnostic feedback directly. The broader goal is to expand this into scoped per-agent permissions and full multi-agent lifecycle workflows."
     }
   },
   {
@@ -186,7 +186,7 @@ const faqQuestions = [
     "name": "Does Nixora offer a web dashboard?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A web dashboard is part of Nixora's planned product development. The initial product is CLI-based and designed for technical users. The planned web interface aims to make application and infrastructure management more accessible through a visual experience."
+      "text": "Yes. Nixora's Web Dashboard is live in private preview (Pilot V1), supporting deployments from GitHub or source bundles, pre-flight checks, secret scans, production approvals, smoke tests, and streamed logs. Visual observability and multi-service pipelines are actively expanding on the roadmap."
     }
   },
   {

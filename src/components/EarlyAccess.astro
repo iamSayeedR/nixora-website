@@ -84,6 +84,11 @@
             </button>
           </div>
 
+          <p class="early-access-consent">
+            By submitting, you agree to receive early-access updates and acknowledge our{' '}
+            <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Service</a>.
+          </p>
+
         </form>
       </div>
     </div>
@@ -321,6 +326,24 @@
     width: 14px;
     height: 14px;
     flex-shrink: 0;
+  }
+
+  .early-access-consent {
+    margin: 0.25rem 0 0;
+    color: #71717a;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .early-access-consent a {
+    color: #a78bfa;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .early-access-consent a:hover {
+    color: #c4b5fd;
   }
 
   /* Success State */

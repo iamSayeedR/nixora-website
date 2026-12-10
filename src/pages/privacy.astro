@@ -13,125 +13,201 @@ const breadcrumbSchema = {
 const keyPrinciples = [
   {
     num: "01",
-    title: "Zero Model Training",
-    desc: "Your source code, proprietary algorithms, and AI agent prompts are NEVER used to train, fine-tune, or evaluate foundation AI models or third-party datasets."
+    title: "No model training on your code",
+    desc: "Your source code, container images, configuration and agent prompts are not used to train or fine-tune AI models, by Nixora or by our providers on our behalf."
   },
   {
     num: "02",
-    title: "Isolated Container Compute",
-    desc: "All application containers, runtime environments, and environment variables are encrypted at rest with AES-256 and isolated within dedicated multi-tenant boundaries."
+    title: "Isolated compute",
+    desc: "Your applications run in isolated containers, and secrets are encrypted at rest and in transit."
   },
   {
     num: "03",
-    title: "Anonymized Telemetry",
-    desc: "CLI telemetry is strictly anonymized and restricted to operational execution metrics (build duration, command exit codes) to diagnose runtime crashes."
+    title: "Minimal telemetry",
+    desc: "CLI and dashboard telemetry is limited to operational data such as build duration and exit codes."
+  },
+  {
+    num: "04",
+    title: "You control your data",
+    desc: "You can request access, correction, export or deletion at any time."
   }
 ];
 
 const sections = [
   {
-    id: "collection",
+    id: "who-we-are",
     num: "01",
+    title: "Who We Are",
+    content: `
+      <p>Nixora is operated by Nixora Technologies Private Limited and operates from Kolkata, India and Abu Dhabi, UAE. In this policy, "Nixora", "we" and "us" mean that operator. Questions about this policy go to <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a>.</p>
+    `
+  },
+  {
+    id: "collection",
+    num: "02",
     title: "Information We Collect",
     content: `
-      <p>Nixora collects operational and contact data strictly necessary to deliver, maintain, and optimize our CLI tool and managed cloud control plane:</p>
+      <p>We collect only what we need to provide, secure and improve the Services.</p>
       <ul>
-        <li><strong>Account & Contact Data:</strong> Name, work email address, and authentication identifiers provided when requesting private developer preview access or joining waitlists.</li>
-        <li><strong>Deployment Metadata:</strong> Programming language versions, dependency manifests (such as <code>package.json</code>, <code>requirements.txt</code>, and <code>go.mod</code>), port configurations, and runtime build logs required to synthesize isolated OCI containers and issue HTTPS certificates.</li>
-        <li><strong>CLI Diagnostics & Telemetry:</strong> Anonymized command invocation statistics (such as execution duration, target OS, and non-zero exit codes from <code>nixora deploy</code> and <code>nixora diagnose</code>) used to identify build failures and optimize deployment velocity.</li>
-        <li><strong>What We Never Collect:</strong> Nixora never reads or accesses files outside your specified project root, never inspects your personal git credentials, and never records your web browsing history.</li>
+        <li><strong>Account and contact data:</strong> your name, work email, authentication identifiers, and anything you tell us on the early access form about what you are building.</li>
+        <li><strong>Early access and Founding Builder Credits:</strong> referral codes, cohort eligibility, first-deployment completion status, and credit ledger records if you participate in the Founding Builder Credits and referral programme.</li>
+        <li><strong>Deployment metadata:</strong> language and runtime versions, dependency manifests (such as <code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>), port and routing configuration, environment variable names, and build and runtime logs needed to containerize, deploy and diagnose your applications.</li>
+        <li><strong>Customer Content:</strong> the source code and files you deploy, and the environment variables and secrets you provide.</li>
+        <li><strong>AI Companion data:</strong> the text you type, and voice input and its transcript if you use voice features, together with the Companion's responses, the actions it proposes, and your confirmations.</li>
+        <li><strong>Agent and MCP activity:</strong> records of which agent or user requested an action, the permissions used, and the outcome (the audit trail), so you can see what changed and who or what changed it.</li>
+        <li><strong>Telemetry:</strong> anonymized command and usage statistics from the CLI and dashboard, such as execution duration, operating system and non-zero exit codes.</li>
+        <li><strong>Website data:</strong> basic usage information such as pages visited and browser type, collected by the website and any analytics tools it uses.</li>
       </ul>
+      <p><strong>What we do not collect:</strong> we do not read files outside the project you ask us to deploy, inspect your personal Git credentials, or record your browsing history.</p>
     `
   },
   {
     id: "code-privacy",
-    num: "02",
-    title: "AI Workloads & Code Privacy",
+    num: "03",
+    title: "AI Workloads and Code Privacy",
     content: `
-      <p>We recognize that applications deployed through Nixora often embody proprietary architectures and novel AI agent workflows. We adhere to strict code privacy commitments:</p>
       <ul>
-        <li><strong>No Model Training:</strong> Nixora does NOT use your source code, container images, configuration parameters, or agent communication logs to train or fine-tune artificial intelligence models.</li>
-        <li><strong>Confidentiality:</strong> Your code is accessed by automated build workers solely for the mechanical process of containerization, static dependency resolution, and runtime deployment.</li>
-        <li><strong>Encrypted Transport:</strong> All code payloads transmitted between the Nixora CLI and our cloud build infrastructure are encrypted in transit using industry-standard TLS 1.3.</li>
+        <li><strong>No model training.</strong> We do not use your source code, container images, configuration, logs, prompts or agent communications to train or fine-tune AI models. We require our AI providers not to train on your data under our agreements with them.</li>
+        <li><strong>Limited access.</strong> Your code is handled by automated build and deployment systems for containerization, dependency resolution and deployment. Our team accesses it only when needed to support you, investigate abuse, or keep the Services secure.</li>
+        <li><strong>AI providers.</strong> Features such as diagnosis and the AI Companion may send relevant context (for example error logs, configuration, and your questions or voice transcripts) to third-party AI model providers that process it on our behalf. We send only what is needed for the task. Providers are listed in <a href="#sub-processors" class="legal-email-link">section 6</a>.</li>
+        <li><strong>Voice.</strong> If you use voice features, audio is used to produce a transcript and is deleted once transcription is complete. You can use text instead.</li>
+        <li><strong>Encrypted transport.</strong> Data moving between you and Nixora is encrypted in transit using TLS.</li>
       </ul>
     `
   },
   {
     id: "data-usage",
-    num: "03",
+    num: "04",
     title: "How We Use Your Information",
     content: `
-      <p>Collected data is utilized strictly for direct operational and infrastructure purposes:</p>
+      <p>We use your information to:</p>
       <ul>
-        <li>Synthesizing optimized container runtimes and provisioning dedicated edge ingress with automated SSL/TLS certificates.</li>
-        <li>Executing automated deployment diagnostics via <code>nixora diagnose</code> to pinpoint root causes when application containers crash.</li>
-        <li>Enforcing security boundaries, preventing malicious payloads (such as cryptocurrency miners or unauthorized vulnerability scanners), and maintaining cluster health.</li>
-        <li>Transmitting transactional service notifications, including security advisories, early access invitations, and critical infrastructure updates.</li>
+        <li>Build, deploy, route and secure your applications, and issue HTTPS certificates.</li>
+        <li>Diagnose failures and power the AI Companion's explanations, guidance and confirmed actions.</li>
+        <li>Maintain audit trails of actions taken through Nixora.</li>
+        <li>Detect and prevent abuse, such as malware, crypto-mining and unauthorized scanning.</li>
+        <li>Send service messages, security notices, early access invitations and product updates you have asked for or that are essential to the Services.</li>
+        <li>Administer the Founding Builder Credits and referral programme, verify eligibility, and prevent referral abuse.</li>
+        <li>Understand aggregate usage, fix bugs and improve reliability.</li>
       </ul>
+      <p>We do not sell or rent your personal information or your code, and we do not use it for advertising.</p>
     `
   },
   {
     id: "secrets-security",
-    num: "04",
-    title: "Secrets Management & Infrastructure Security",
+    num: "05",
+    title: "Secrets and Infrastructure Security",
     content: `
-      <p>Deploying AI software and autonomous agents requires managing sensitive third-party API credentials (such as model provider keys and database connection strings). We enforce defense-in-depth security controls:</p>
+      <p>AI software often needs sensitive credentials such as model provider keys and database connection strings. We protect them with layered controls:</p>
       <ul>
-        <li><strong>Encryption at Rest:</strong> Environment variables, API tokens, and secret parameters are encrypted at rest using industry-standard AES-256 encryption.</li>
-        <li><strong>Kernel Isolation:</strong> Application workloads execute within hardened, isolated container namespaces with restricted Linux capabilities, preventing inter-tenant memory access.</li>
-        <li><strong>Access Control:</strong> Administrative access to cloud infrastructure is gated by strict multi-factor authentication and audited role-based access control (RBAC).</li>
+        <li>Encryption at rest for environment variables, tokens and secrets, using industry-standard encryption.</li>
+        <li><strong>Isolation:</strong> applications run in isolated container environments with restricted privileges to prevent access between tenants.</li>
+        <li><strong>Scoped permissions:</strong> AI agents and users act only within the permissions granted, and sensitive actions require explicit confirmation.</li>
+        <li><strong>Access control:</strong> administrative access to our infrastructure uses multi-factor authentication and role-based access control.</li>
+        <li>Audit logging of requested and executed actions.</li>
       </ul>
+      <p>No system is perfectly secure. If a breach affects your data, we will notify you without undue delay and as required by law.</p>
     `
   },
   {
-    id: "third-parties",
-    num: "05",
-    title: "Third-Party Sub-Processors",
+    id: "sub-processors",
+    num: "06",
+    title: "Service Providers (Sub-processors)",
     content: `
-      <p>Nixora partners with trusted enterprise cloud infrastructure providers to host compute clusters, execute DNS routing, and provision public SSL certificates. All sub-processors are vetted for SOC 2 or ISO 27001 compliance.</p>
-      <p><strong>We do not sell, rent, monetize, or trade your personal information or customer source code to advertisers, data brokers, or third parties under any circumstances.</strong></p>
+      <p>We use third parties to run the Services: cloud and compute infrastructure, DNS and certificate providers, email delivery, AI model providers, and analytics where used. We choose providers with strong security practices (such as recognized security certifications) and bind them by contract to protect your data and to use it only to provide services to us. A current list is available on request at <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a>.</p>
+      <p>We may also share information if required by law, or to protect the rights, safety and security of Nixora, our users or others.</p>
+    `
+  },
+  {
+    id: "international-processing",
+    num: "07",
+    title: "International Processing",
+    content: `
+      <p>Nixora operates from India and the UAE, and our providers may process data in India, the United States and other regions where they operate, including the regions you choose to deploy in. Where required, we use appropriate safeguards for these transfers.</p>
     `
   },
   {
     id: "data-retention",
-    num: "06",
-    title: "Data Retention & Automated Purging",
+    num: "08",
+    title: "Data Retention and Deletion",
     content: `
-      <p>We adhere to principle-based data minimization and automated retention schedules:</p>
       <ul>
-        <li><strong>Build Logs & Telemetry:</strong> Ephemeral build logs and terminal output streams are automatically purged after 30 days.</li>
-        <li><strong>Runtime Logs:</strong> Active container runtime logs are retained in rolling memory buffers while your application is active and purged upon container teardown.</li>
-        <li><strong>Account Deletion:</strong> Upon receiving an account termination request, all associated deployment records, container images, and metadata are permanently expunged within 30 days.</li>
+        <li><strong>Build logs and telemetry:</strong> deleted automatically after 30 days.</li>
+        <li><strong>Runtime logs:</strong> kept in rolling buffers while your application runs, and deleted when it is torn down.</li>
+        <li><strong>AI Companion conversations:</strong> kept for 30 days so you can review past guidance, then deleted.</li>
+        <li><strong>Audit trail:</strong> kept for 90 days so you can review activity, then deleted.</li>
+        <li><strong>Account deletion:</strong> when you ask us to delete your account, we delete your deployment records, container images and associated metadata within 30 days. Limited records may be kept longer where the law requires.</li>
+        <li><strong>Early access list and Credits records:</strong> we keep your sign-up details and Founding Builder Credits ledger records until you ask to be removed or the programme ends (referral anti-abuse records are purged when no longer needed).</li>
       </ul>
     `
   },
   {
     id: "user-rights",
-    num: "07",
-    title: "Your Rights & Data Subject Requests",
+    num: "09",
+    title: "Your Rights",
     content: `
-      <p>Regardless of your geographic jurisdiction, Nixora affords all developers full control over their personal and deployment data in accordance with global privacy frameworks (including GDPR, CCPA, and India's Digital Personal Data Protection Act):</p>
+      <p>Wherever you live, you may ask us to:</p>
       <ul>
-        <li><strong>Right to Access & Portability:</strong> You may request a machine-readable export of all contact records and account metadata held by Nixora.</li>
-        <li><strong>Right to Rectification:</strong> You may correct inaccurate or outdated profile information.</li>
-        <li><strong>Right to Erasure:</strong> You may request the permanent deletion of your account and all associated deployment artifacts.</li>
+        <li>Access the personal data we hold about you, and receive it in a machine-readable format.</li>
+        <li>Correct inaccurate or outdated information.</li>
+        <li>Delete your account and associated data.</li>
+        <li>Withdraw consent or unsubscribe from non-essential emails at any time.</li>
+        <li>Object to or restrict certain uses of your personal data where the law allows.</li>
       </ul>
-      <p>To exercise any of these rights, email us directly at <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a> with the subject line <em>Data Subject Request</em>.</p>
+      <p>These rights reflect the principles of the GDPR, CCPA and India's Digital Personal Data Protection Act, 2023, to the extent each applies. To use them, email <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a> with the subject line "Data Subject Request". We will aim to respond within 30 days. If you are not satisfied, you may contact your local data protection authority.</p>
+    `
+  },
+  {
+    id: "children",
+    num: "10",
+    title: "Children",
+    content: `
+      <p>Nixora is built for developers and teams and is not intended for anyone under 18. We do not knowingly collect personal data from children. If you believe a child has given us data, contact us and we will delete it.</p>
+    `
+  },
+  {
+    id: "cookies",
+    num: "11",
+    title: "Cookies",
+    content: `
+      <p>The website uses only the cookies and similar technologies needed to run the site and understand basic usage. You can block cookies in your browser settings.</p>
+    `
+  },
+  {
+    id: "regional-info",
+    num: "12",
+    title: "Additional Information by Region",
+    content: `
+      <p>Nixora is offered worldwide. The points below apply in addition to the rest of this policy.</p>
+      <ul>
+        <li><strong>European Economic Area, United Kingdom and Switzerland:</strong> for account and contact data we act as the data controller. For your Customer Content we act as your processor and handle it only on your instructions, and we will sign a data processing agreement on request. We rely on these legal bases: contract (to provide the Services), legitimate interests (security, abuse prevention and improvement), consent (marketing and, where required, voice features) and legal obligation. Where data leaves these regions we use safeguards such as standard contractual clauses. You may complain to your local data protection authority. We will appoint a representative in the EU or UK where the law requires one.</li>
+        <li><strong>California and other US states:</strong> we do not sell your personal information or share it for cross-context behavioral advertising. The categories we collect are listed in <a href="#collection" class="legal-email-link">section 2</a>. You may ask to know, correct or delete your data, and we will not treat you differently for doing so.</li>
+        <li><strong>United Arab Emirates:</strong> we handle personal data in line with the UAE Federal Decree-Law No. 45 of 2021 on Personal Data Protection, to the extent it applies.</li>
+        <li><strong>India:</strong> we handle personal data in line with the Digital Personal Data Protection Act, 2023. Our grievance officer is named in <a href="#contact" class="legal-email-link">section 14</a>.</li>
+      </ul>
+      <p>To use any right described in <a href="#user-rights" class="legal-email-link">section 9</a>, email <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a> from any country.</p>
+    `
+  },
+  {
+    id: "changes",
+    num: "13",
+    title: "Changes to This Policy",
+    content: `
+      <p>We will update this policy as the product and the law change. For material changes we will revise the "Last updated" date and notify registered users by email before the changes take effect.</p>
     `
   },
   {
     id: "contact",
-    num: "08",
-    title: "Privacy Inquiries & Legal Contact",
+    num: "14",
+    title: "Contact and Grievances",
     content: `
-      <p>We may update this Privacy Policy periodically to reflect technological advancements, regulatory changes, or expanded platform capabilities. Any material updates will be noted by revising the "Last updated" date at the top of this document.</p>
-      <p>For privacy inquiries, security disclosures, or compliance requests, please contact our team directly:</p>
       <div class="legal-contact-box">
-        <strong>Nixora Privacy & Security</strong><br />
-        Attn: Sayeed Rizwan (Founder)<br />
+        <strong>Nixora Privacy and Security</strong><br />
+        Attn: Sayeed Rizwan (Founder, Grievance Officer)<br />
         Email: <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a><br />
         Website: <a href="https://nixora.co.in" class="legal-email-link">https://nixora.co.in</a>
       </div>
+      <p>See also the <a href="/terms/" class="legal-email-link">Nixora Terms of Service</a>.</p>
     `
   }
 ];
@@ -156,13 +232,13 @@ const sections = [
       <h1 class="privacy-headline">Privacy Policy</h1>
 
       <p class="privacy-subhead">
-        How Nixora collects, isolates, and protects customer code, deployment metadata, and telemetry across our CLI and cloud infrastructure.
+        How Nixora collects, isolates and protects your code, deployment data, AI interactions and account information across the web dashboard, CLI, MCP server and AI Operations Companion.
       </p>
 
       <div class="privacy-meta-row">
-        <span class="meta-tag">Last updated: August 2026</span>
+        <span class="meta-tag">Last updated: December 2026</span>
         <span class="meta-sep">/</span>
-        <span class="meta-tag">Version 1.2</span>
+        <span class="meta-tag">Version 1.3</span>
         <span class="meta-sep">/</span>
         <span class="meta-tag">Scope: Global Platform</span>
       </div>
@@ -171,8 +247,8 @@ const sections = [
     <!-- Key Principles Bento -->
     <section class="principles-section" aria-label="Key privacy principles">
       <div class="section-lead">
-        <span class="section-kicker">AT A GLANCE</span>
-        <h2 class="section-title">Core Privacy & Security Commitments</h2>
+        <span class="section-kicker">At a glance</span>
+        <h2 class="section-title">Core Privacy &amp; Security Commitments</h2>
       </div>
 
       <div class="principles-grid">
@@ -188,7 +264,7 @@ const sections = [
 
     <!-- Table of Contents Navigation -->
     <nav class="toc-nav" aria-label="Privacy policy table of contents">
-      <span class="toc-label">SECTIONS:</span>
+      <span class="toc-label">Sections:</span>
       <div class="toc-links">
         {sections.map((s) => (
           <a href={`#${s.id}`} class="toc-link">
@@ -215,7 +291,7 @@ const sections = [
     <!-- Terms Cross-Link Card -->
     <section class="related-legal-card">
       <div class="related-legal-content">
-        <span class="related-legal-kicker">TERMS OF SERVICE</span>
+        <span class="related-legal-kicker">Terms of Service</span>
         <h3 class="related-legal-title">Review the Nixora Terms of Service</h3>
         <p class="related-legal-desc">
           Understand customer ownership rights, early access availability, acceptable use policies, and platform operational guidelines.
@@ -332,7 +408,7 @@ const sections = [
 
   .principles-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
 

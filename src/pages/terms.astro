@@ -13,18 +13,23 @@ const breadcrumbSchema = {
 const keyPrinciples = [
   {
     num: "01",
-    title: "100% Code Ownership",
-    desc: "You retain full ownership of all source code, software, AI prompts, and application assets deployed through Nixora. We claim zero proprietary rights in your intellectual property."
+    title: "You own your code",
+    desc: "You keep full ownership of all source code, prompts, configuration and application assets deployed through Nixora. We claim no rights in your intellectual property."
   },
   {
     num: "02",
-    title: "Developer Preview Status",
-    desc: "Our CLI and cloud platform are currently in private developer preview. While we maintain rigorous reliability standards, formal enterprise SLAs do not apply during early access."
+    title: "Early access",
+    desc: "Nixora is in private preview. Access is by invitation and may be limited, paused or changed. Formal enterprise SLAs do not apply."
   },
   {
     num: "03",
-    title: "Acceptable Use & Safety",
-    desc: "Nixora compute resources may not be used for malicious payloads, DDoS activities, unauthorized crypto-mining, or security vulnerability exploits against third parties."
+    title: "You stay in control of AI actions",
+    desc: "Nixora's AI features can make mistakes. Sensitive actions require your explicit confirmation, and actions taken by AI agents connected to your account are your responsibility."
+  },
+  {
+    num: "04",
+    title: "Acceptable use",
+    desc: "Nixora may not be used for malware, DDoS, unauthorized crypto-mining or attacks on third parties."
   }
 ];
 
@@ -34,8 +39,9 @@ const sections = [
     num: "01",
     title: "Acceptance of Terms",
     content: `
-      <p>By downloading, installing, or executing the Nixora Command Line Interface (<code>nixora-cli</code>), creating an account, requesting early access, or accessing our managed deployment control plane, you agree to be bound by these Terms of Service ("Terms").</p>
-      <p>If you are accepting these Terms on behalf of an organization, company, or other legal entity, you represent and warrant that you have the authority to bind such entity to these Terms. If you do not agree to all terms and conditions set forth herein, you must immediately discontinue use of the Nixora CLI and cloud services.</p>
+      <p>By creating an account, joining the early access list, installing or running the Nixora CLI, using the Nixora web dashboard, connecting an AI agent through the Nixora MCP server, or otherwise using Nixora's services (together, the "Services"), you agree to these Terms of Service ("Terms").</p>
+      <p>If you accept these Terms for an organization, you confirm that you have the authority to bind it. If you do not agree, do not use the Services.</p>
+      <p>Nixora is operated by Nixora Technologies Private Limited, operating from Kolkata, India and Abu Dhabi, UAE ("Nixora", "we", "us").</p>
     `
   },
   {
@@ -43,99 +49,151 @@ const sections = [
     num: "02",
     title: "Description of Services",
     content: `
-      <p>Nixora provides an AI-native operational control plane and developer tooling designed to automate the lifecycle of software applications and autonomous AI agents. Core services include:</p>
+      <p>Nixora is a control plane for AI-generated software and AI agents. It helps developers and teams deploy, diagnose and operate applications and agents across their lifecycle. The Services include, or are planned to include:</p>
       <ul>
-        <li><strong>Automated Runtime Containerization:</strong> Intelligent inspection of project manifests (such as <code>package.json</code>, <code>requirements.txt</code>, and <code>go.mod</code>) and automated synthesis of isolated OCI container runtimes.</li>
-        <li><strong>Managed Ingress & Edge Routing:</strong> Automatic port binding, reverse proxy routing, and public TLS/SSL certificate issuance.</li>
-        <li><strong>Operational Diagnostics:</strong> Automated log analysis and deployment error root-cause diagnosis via <code>nixora diagnose</code>.</li>
-        <li><strong>Persistent Agent Compute:</strong> Long-running container environments supporting bidirectional WebSockets and autonomous agent loops.</li>
+        <li><strong>Deployment:</strong> automatic detection of project runtimes and dependencies (for example from <code>package.json</code> or <code>requirements.txt</code>), containerization, isolated compute, and routing with HTTPS certificates.</li>
+        <li><strong>Diagnosis:</strong> analysis of build and startup failures, with root-cause explanations and fix guidance.</li>
+        <li><strong>Web dashboard and CLI:</strong> interfaces for deploying, viewing and managing your applications.</li>
+        <li><strong>MCP server:</strong> a way for compatible AI coding agents to request deployments and read diagnostics with scoped permissions.</li>
+        <li><strong>AI Operations Companion:</strong> text and voice interaction to explain issues, guide fixes and, with your confirmation, perform authorized actions.</li>
+        <li><strong>Agent testing, monitoring and lifecycle management:</strong> evaluation, monitoring, scaling and governance of applications and agents.</li>
       </ul>
-      <p>Nixora reserves the right to modify, upgrade, or deprecate features within the service to improve operational stability and performance.</p>
+      <p>Not every feature is available to every user. Some features are in development, and descriptions of planned features are not a promise or a commitment to deliver them. We may add, change, limit or discontinue features, and we will aim to give notice of material changes that affect you.</p>
     `
   },
   {
     id: "early-access",
     num: "03",
-    title: "Developer Preview & Early Access",
+    title: "Private Preview and Early Access",
     content: `
-      <p>Nixora is currently offered in a private developer preview. By participating in the early access program, you acknowledge and agree that:</p>
+      <p>By taking part in early access you agree that:</p>
       <ul>
-        <li>Features and CLI interfaces may undergo breaking changes, deprecation, or refactoring as we harden the core architecture.</li>
-        <li>Infrastructure availability is provided on an experimental "as is" and "as available" basis without formal Service Level Agreements (SLAs).</li>
-        <li>Nixora may enforce rate limits, concurrent build caps, or compute quotas to ensure fair allocation across early preview participants.</li>
-        <li>Feedback, error reports, and feature suggestions submitted by you may be used by Nixora to refine the product without obligation or compensation.</li>
+        <li>Joining the early access list does not guarantee access. We may invite users in stages, and may pause, restrict or close access (including to the CLI) while we improve our infrastructure.</li>
+        <li>Features, interfaces and APIs may change, break or be removed as the product develops.</li>
+        <li>The Services are provided "as is" and "as available", without service level agreements. They may be unavailable or contain errors.</li>
+        <li>We may apply rate limits, concurrency caps and compute quotas to share resources fairly.</li>
+        <li>Feedback you send may be used to improve the product, without obligation or payment to you.</li>
+        <li>You should not rely on the Services for business-critical or life-critical workloads during the preview, and should keep your own copy of your code and data.</li>
+      </ul>
+    `
+  },
+  {
+    id: "accounts",
+    num: "04",
+    title: "Accounts and Credentials",
+    content: `
+      <ul>
+        <li>You must give accurate information and keep your account credentials, CLI tokens, API keys and MCP agent tokens secure.</li>
+        <li>You are responsible for all activity under your account, including actions requested by AI agents, scripts or tools that you connect to Nixora.</li>
+        <li>Tell us promptly at <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a> if you believe your account or any token has been compromised.</li>
+        <li>You must be at least 18 years old, or the age of majority where you live, to use the Services.</li>
+      </ul>
+    `
+  },
+  {
+    id: "ai-features",
+    num: "05",
+    title: "AI Features and Agent Actions",
+    content: `
+      <ul>
+        <li><strong>Outputs may be wrong.</strong> The Companion, diagnosis and any other AI feature can produce incomplete or incorrect explanations and recommendations. Review them before relying on them.</li>
+        <li><strong>Confirmation for sensitive actions.</strong> Where the Services support taking actions on your behalf, they are intended to run within the permissions you grant, and to ask for your explicit confirmation before sensitive or destructive actions such as production changes. You are responsible for what you approve.</li>
+        <li><strong>Agents you connect.</strong> If you connect an AI coding agent through MCP, you decide what it may do. Nixora is not responsible for actions taken by third-party agents or tools within the permissions you granted, or for how those tools behave outside Nixora.</li>
+        <li><strong>Verification.</strong> Nixora may verify results (for example, health checks after a deployment), but a successful check does not guarantee that your application works correctly or securely.</li>
       </ul>
     `
   },
   {
     id: "acceptable-use",
-    num: "04",
-    title: "Acceptable Use Policy",
+    num: "06",
+    title: "Acceptable Use",
     content: `
-      <p>You agree to use Nixora's infrastructure strictly for lawful software and AI agent development and deployment purposes. You must not use, attempt to use, or facilitate the use of Nixora to:</p>
+      <p>You must use Nixora only for lawful software and AI agent development and deployment. You must not use, or help others use, Nixora to:</p>
       <ul>
-        <li>Deploy, host, or distribute malware, spyware, trojans, ransomware, or malicious worms.</li>
-        <li>Conduct cryptocurrency mining, distributed hashing operations, or unauthorized automated traffic generation.</li>
-        <li>Perform denial-of-service (DDoS) attacks, unauthorized network port scanning, or vulnerability penetration testing against third-party systems without documented authorization.</li>
-        <li>Bypass, disable, or tamper with compute quotas, network firewalls, or tenant isolation boundaries.</li>
-        <li>Violate any applicable national or international laws, export control regulations, or third-party intellectual property rights.</li>
+        <li>Deploy, host or distribute malware, spyware, ransomware or other malicious code.</li>
+        <li>Carry out cryptocurrency mining or unauthorized automated traffic generation.</li>
+        <li>Conduct denial-of-service attacks, unauthorized port scanning, or security testing of third-party systems without documented authorization.</li>
+        <li>Run AI agents that attack, harass, defraud or deceive people, or that access systems without authorization.</li>
+        <li>Bypass or tamper with quotas, firewalls, permissions or tenant isolation.</li>
+        <li>Break any applicable law, export control rule or third-party right.</li>
       </ul>
-      <p>Nixora reserves the right to suspend or terminate any deployment or account found violating this Acceptable Use Policy immediately and without prior notice.</p>
+      <p>We may suspend or terminate a deployment or account that violates this section, with or without prior notice where needed to protect the Services or other users.</p>
     `
   },
   {
     id: "intellectual-property",
-    num: "05",
-    title: "Intellectual Property & Ownership",
+    num: "07",
+    title: "Intellectual Property",
     content: `
-      <p><strong>Customer Workloads:</strong> You retain complete, exclusive ownership of all source code, binary assets, AI prompts, configuration files, and application data deployed to or processed by Nixora. Nixora acquires no ownership rights, patent interests, or proprietary claims in your applications.</p>
-      <p><strong>Nixora Platform:</strong> Nixora and its licensors retain all right, title, and interest in and to the Nixora CLI binary, control plane orchestration engines, edge ingress infrastructure, user interfaces, documentation, trademarks, and logos.</p>
-      <p><strong>Telemetry & Aggregated Metrics:</strong> Nixora may collect anonymized, aggregated operational metrics (such as build duration, error codes, and container exit status) strictly for diagnosing system faults and improving platform performance.</p>
+      <p><strong>Your workloads.</strong> You keep all rights in your source code, binaries, prompts, configuration and application data ("Customer Content"). You give Nixora a limited licence to host, process and run Customer Content only to provide the Services to you. Nixora does not use Customer Content to train AI models (see the <a href="/privacy/" class="legal-email-link">Privacy Policy</a>).</p>
+      <p><strong>Outputs.</strong> As between you and Nixora, you own the outputs generated for you by the Services (such as diagnostic reports and suggested configuration), to the extent permitted by law.</p>
+      <p><strong>Nixora platform.</strong> Nixora and its licensors keep all rights in the CLI, control plane, dashboard, MCP server, Companion, documentation, trademarks and logos.</p>
+      <p><strong>Metrics.</strong> We may collect anonymized, aggregated operational metrics (such as build duration, error codes and container status) to diagnose faults and improve the platform.</p>
     `
   },
   {
-    id: "quotas-billing",
-    num: "06",
-    title: "Resource Quotas & Billing",
+    id: "third-party-services",
+    num: "08",
+    title: "Third-Party Services",
     content: `
-      <p>During the private developer preview, basic compute and deployment allocations are provided free of charge subject to fair-use thresholds. Nixora reserves the right to:</p>
-      <ul>
-        <li>Establish quotas on concurrent running containers, bandwidth transfer, and ephemeral storage.</li>
-        <li>Hibernate or spin down inactive containers after designated periods of idle network traffic.</li>
-        <li>Introduce commercial paid tiers and enterprise usage plans upon commercial launch, with advance notice provided to all registered users.</li>
-      </ul>
+      <p>The Services run on, and connect with, third-party infrastructure, AI model providers and tools (including AI coding agents you choose to connect). Their availability and terms are outside our control, and we are not responsible for them. Where we use providers to process your data, the <a href="/privacy/" class="legal-email-link">Privacy Policy</a> explains how.</p>
+      <p><strong>Personal data of others.</strong> If you use Nixora to process personal data about other people, you are responsible for having a lawful basis to do so, and Nixora acts as your processor. On request we will sign a data processing agreement, including standard contractual clauses where needed for international transfers.</p>
+    `
+  },
+  {
+    id: "fees-billing",
+    num: "09",
+    title: "Fees and Billing",
+    content: `
+      <p>During the private preview, basic compute and deployment allocations are free, subject to fair-use limits. We may set quotas, hibernate idle containers, and introduce paid plans after launch. We will give registered users advance notice before any charges apply to them, and you will not be charged without agreeing to a paid plan.</p>
+      <p>Prices exclude applicable taxes such as VAT, GST and sales tax, which are added where required. Paid plans will be billed through a third-party payment processor, and Nixora does not store full card details. You may not use the Services if you are subject to applicable trade sanctions or export restrictions, or are located in a country where we are legally prevented from serving you.</p>
+    `
+  },
+  {
+    id: "suspension-termination",
+    num: "10",
+    title: "Suspension and Termination",
+    content: `
+      <p>You may stop using Nixora and request deletion of your account at any time by emailing <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a>. We may suspend or end access if you breach these Terms, if required by law, or if we discontinue the preview or the Services. We will aim to give reasonable notice, and a reasonable chance to export your code and data, unless the situation is urgent or the breach is serious. Deleted data is handled as described in the <a href="/privacy/" class="legal-email-link">Privacy Policy</a>.</p>
     `
   },
   {
     id: "disclaimers",
-    num: "07",
-    title: "Warranty Disclaimers & Limitation of Liability",
+    num: "11",
+    title: "Disclaimers and Limitation of Liability",
     content: `
-      <p>TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE LAW, THE NIXORA CLI AND MANAGED SERVICES ARE PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
-      <p>IN NO EVENT SHALL NIXORA, ITS FOUNDERS, DIRECTORS, EMPLOYEES, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, DATA, USE, GOODWILL, OR BUSINESS INTERRUPTION, ARISING OUT OF OR IN CONNECTION WITH YOUR ACCESS TO OR INABILITY TO USE THE SERVICES.</p>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT AI-GENERATED OUTPUTS, DIAGNOSES OR ACTIONS WILL BE ACCURATE, COMPLETE OR ERROR-FREE.</p>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NIXORA AND ITS FOUNDERS, DIRECTORS, EMPLOYEES AND AFFILIATES WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR LOSS OF PROFITS, DATA, USE, GOODWILL OR BUSINESS INTERRUPTION, ARISING FROM YOUR USE OF OR INABILITY TO USE THE SERVICES. OUR TOTAL LIABILITY FOR ANY CLAIM RELATING TO THE SERVICES WILL NOT EXCEED THE AMOUNT YOU PAID NIXORA IN THE 12 MONTHS BEFORE THE CLAIM OR USD 100 IF YOU HAVE PAID NOTHING.</p>
     `
   },
   {
     id: "governing-law",
-    num: "08",
-    title: "Governing Law & Dispute Resolution",
+    num: "12",
+    title: "Governing Law and Disputes",
     content: `
-      <p>These Terms shall be governed by and construed in accordance with the laws of India, without regard to its conflict of law principles. Any dispute, claim, or controversy arising out of or relating to these Terms or the breach thereof shall be subject to the exclusive jurisdiction of the competent courts located in Hyderabad, Telangana, India.</p>
+      <p>The Services are offered to users worldwide. These Terms are governed by the laws of India, without regard to conflict-of-law rules. Before starting a formal claim, each party will write to the other and try in good faith to resolve the dispute within 30 days. Any dispute not resolved in that time will be settled by arbitration under the Arbitration and Conciliation Act, 1996, before a sole arbitrator, in English, with its seat in Kolkata, India and hearings held online where possible. Nothing in these Terms removes mandatory consumer or data-protection rights you have under the laws of the country where you live, or stops either party from seeking urgent court relief or protecting its intellectual property.</p>
+    `
+  },
+  {
+    id: "changes",
+    num: "13",
+    title: "Changes to These Terms",
+    content: `
+      <p>We may update these Terms as the product and the law change. For material changes we will update the "Last updated" date and notify registered users by email before the changes take effect. Continued use after that date means you accept the updated Terms.</p>
     `
   },
   {
     id: "contact",
-    num: "09",
-    title: "Modifications & Legal Contact",
+    num: "14",
+    title: "Contact",
     content: `
-      <p>We may update these Terms periodically to reflect changes in our infrastructure, regulatory requirements, or platform capabilities. Material revisions will be reflected by updating the "Last updated" date at the top of this document.</p>
-      <p>If you have any questions, legal notices, or compliance inquiries regarding these Terms of Service, please reach out directly to:</p>
       <div class="legal-contact-box">
-        <strong>Nixora Legal & Architecture</strong><br />
+        <strong>Nixora Legal</strong><br />
         Attn: Sayeed Rizwan (Founder)<br />
         Email: <a href="mailto:ceo@nixora.co.in" class="legal-email-link">ceo@nixora.co.in</a><br />
         Website: <a href="https://nixora.co.in" class="legal-email-link">https://nixora.co.in</a>
       </div>
+      <p>See also the <a href="/privacy/" class="legal-email-link">Nixora Privacy Policy</a> for how we collect, use and protect your data.</p>
     `
   }
 ];
@@ -160,23 +218,23 @@ const sections = [
       <h1 class="terms-headline">Terms of Service</h1>
 
       <p class="terms-subhead">
-        Terms governing the use of the Nixora CLI, cloud control plane, and developer preview infrastructure for AI-generated applications and autonomous agents.
+        Terms governing the use of Nixora's control plane for AI-generated software and AI agents, including the web dashboard, CLI, MCP server and AI Operations Companion.
       </p>
 
       <div class="terms-meta-row">
-        <span class="meta-tag">Last updated: August 2026</span>
+        <span class="meta-tag">Last updated: December 2026</span>
         <span class="meta-sep">/</span>
-        <span class="meta-tag">Version 1.2</span>
+        <span class="meta-tag">Version 1.3</span>
         <span class="meta-sep">/</span>
-        <span class="meta-tag">Jurisdiction: India</span>
+        <span class="meta-tag">Jurisdiction: Worldwide</span>
       </div>
     </header>
 
     <!-- Key Principles Bento -->
     <section class="principles-section" aria-label="Key terms summary">
       <div class="section-lead">
-        <span class="section-kicker">AT A GLANCE</span>
-        <h2 class="section-title">Core Commitments & Developer Rights</h2>
+        <span class="section-kicker">At a glance</span>
+        <h2 class="section-title">Core Commitments &amp; Developer Rights</h2>
       </div>
 
       <div class="principles-grid">
@@ -192,7 +250,7 @@ const sections = [
 
     <!-- Table of Contents Navigation -->
     <nav class="toc-nav" aria-label="Terms table of contents">
-      <span class="toc-label">SECTIONS:</span>
+      <span class="toc-label">Sections:</span>
       <div class="toc-links">
         {sections.map((s) => (
           <a href={`#${s.id}`} class="toc-link">
@@ -219,7 +277,7 @@ const sections = [
     <!-- Privacy Cross-Link Card -->
     <section class="related-legal-card">
       <div class="related-legal-content">
-        <span class="related-legal-kicker">DATA PROTECTION & PRIVACY</span>
+        <span class="related-legal-kicker">Data Protection &amp; Privacy</span>
         <h3 class="related-legal-title">Review the Nixora Privacy Policy</h3>
         <p class="related-legal-desc">
           Learn how Nixora collects, isolates, and protects deployment metadata and account information across our CLI and cloud infrastructure.
@@ -336,7 +394,7 @@ const sections = [
 
   .principles-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
 
