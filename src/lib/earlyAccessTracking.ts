@@ -87,6 +87,7 @@ const PLATFORM_MAP: Record<string, { platform: SupportedPlatform; defaultMedium:
   discord: { platform: "Discord", defaultMedium: "community" },
   facebook: { platform: "Facebook", defaultMedium: "social" },
   fb: { platform: "Facebook", defaultMedium: "social" },
+  newsletter: { platform: "Newsletter", defaultMedium: "email" },
   direct: { platform: "Direct", defaultMedium: "direct" },
   "(direct)": { platform: "Direct", defaultMedium: "direct" },
   none: { platform: "Direct", defaultMedium: "direct" },

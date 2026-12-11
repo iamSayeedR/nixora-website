@@ -289,6 +289,7 @@ const nixoraSchema = {
         if (k === "telegram") return { platform: "Telegram", medium: "messaging" };
         if (k === "discord") return { platform: "Discord", medium: "community" };
         if (k === "facebook" || k === "fb") return { platform: "Facebook", medium: "social" };
+        if (k === "newsletter") return { platform: "Newsletter", medium: "email" };
         if (k === "direct" || k === "(direct)" || k === "none") return { platform: "Direct", medium: "direct" };
         return { platform: cleaned, medium: "referral" };
       }
