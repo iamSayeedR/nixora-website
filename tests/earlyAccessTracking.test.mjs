@@ -393,10 +393,12 @@ test("Platform normalization, referrer detection, PII rejection, and A/B testing
   assert.equal(normalizePlatform("twitter").platform, "X (Twitter)");
   assert.equal(normalizePlatform("hn").platform, "Hacker News");
   assert.equal(normalizePlatform("ih").platform, "Indie Hackers");
-  assert.equal(normalizePlatform("newsletter_xyz").platform, "Other / Unknown");
+  assert.equal(normalizePlatform("whatsapp").platform, "WhatsApp");
+  assert.equal(normalizePlatform("newsletter_xyz").platform, "newsletter_xyz");
 
   assert.equal(detectReferrerSource("https://t.co/abc")?.platform, "X (Twitter)");
   assert.equal(detectReferrerSource("https://news.ycombinator.com/item?id=1")?.platform, "Hacker News");
+  assert.equal(detectReferrerSource("https://substack.com/@nixora")?.platform, "substack.com");
 
   const harness = createAppsScriptHarness();
   const piiAttempt = harness.sendToSheet(

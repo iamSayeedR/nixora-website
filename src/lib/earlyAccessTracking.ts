@@ -13,8 +13,14 @@ export type SupportedPlatform =
   | "Reddit"
   | "Hacker News"
   | "Indie Hackers"
+  | "WhatsApp"
+  | "Instagram"
+  | "YouTube"
+  | "Product Hunt"
+  | "GitHub"
+  | "Google"
   | "Direct"
-  | "Other / Unknown";
+  | (string & {});
 
 export interface FirstTouchAttribution {
   platform: SupportedPlatform;
@@ -67,6 +73,20 @@ const PLATFORM_MAP: Record<string, { platform: SupportedPlatform; defaultMedium:
   indie_hackers: { platform: "Indie Hackers", defaultMedium: "community" },
   "indie-hackers": { platform: "Indie Hackers", defaultMedium: "community" },
   ih: { platform: "Indie Hackers", defaultMedium: "community" },
+  whatsapp: { platform: "WhatsApp", defaultMedium: "messaging" },
+  wa: { platform: "WhatsApp", defaultMedium: "messaging" },
+  instagram: { platform: "Instagram", defaultMedium: "social" },
+  ig: { platform: "Instagram", defaultMedium: "social" },
+  youtube: { platform: "YouTube", defaultMedium: "video" },
+  yt: { platform: "YouTube", defaultMedium: "video" },
+  producthunt: { platform: "Product Hunt", defaultMedium: "community" },
+  ph: { platform: "Product Hunt", defaultMedium: "community" },
+  github: { platform: "GitHub", defaultMedium: "referral" },
+  google: { platform: "Google", defaultMedium: "organic" },
+  telegram: { platform: "Telegram", defaultMedium: "messaging" },
+  discord: { platform: "Discord", defaultMedium: "community" },
+  facebook: { platform: "Facebook", defaultMedium: "social" },
+  fb: { platform: "Facebook", defaultMedium: "social" },
   direct: { platform: "Direct", defaultMedium: "direct" },
   "(direct)": { platform: "Direct", defaultMedium: "direct" },
   none: { platform: "Direct", defaultMedium: "direct" },
@@ -78,6 +98,15 @@ const REFERRER_HOST_MAP: Array<{ match: RegExp; platform: SupportedPlatform; med
   { match: /(^|\.)(reddit\.com|redd\.it)$/i, platform: "Reddit", medium: "community", raw: "reddit" },
   { match: /(^|\.)news\.ycombinator\.com$/i, platform: "Hacker News", medium: "community", raw: "hackernews" },
   { match: /(^|\.)indiehackers\.com$/i, platform: "Indie Hackers", medium: "community", raw: "indiehackers" },
+  { match: /(^|\.)(wa\.me|whatsapp\.com|api\.whatsapp\.com|web\.whatsapp\.com)$/i, platform: "WhatsApp", medium: "messaging", raw: "whatsapp" },
+  { match: /(^|\.)(instagram\.com|l\.instagram\.com)$/i, platform: "Instagram", medium: "social", raw: "instagram" },
+  { match: /(^|\.)(youtube\.com|youtu\.be)$/i, platform: "YouTube", medium: "video", raw: "youtube" },
+  { match: /(^|\.)producthunt\.com$/i, platform: "Product Hunt", medium: "community", raw: "producthunt" },
+  { match: /(^|\.)github\.com$/i, platform: "GitHub", medium: "referral", raw: "github" },
+  { match: /(^|\.)google\.[a-z.]+$/i, platform: "Google", medium: "organic", raw: "google" },
+  { match: /(^|\.)(t\.me|telegram\.org)$/i, platform: "Telegram", medium: "messaging", raw: "telegram" },
+  { match: /(^|\.)(discord\.com|discord\.gg)$/i, platform: "Discord", medium: "community", raw: "discord" },
+  { match: /(^|\.)(facebook\.com|l\.facebook\.com|fb\.com)$/i, platform: "Facebook", medium: "social", raw: "facebook" },
 ];
 
 function sanitizeToken(value: string | null | undefined, fallback = "(none)", maxLen = 100): string {
@@ -90,14 +119,15 @@ export function normalizePlatform(rawSource: string | null | undefined): {
   platform: SupportedPlatform;
   defaultMedium: string;
 } {
-  const key = (rawSource || "").trim().toLowerCase();
+  const cleaned = sanitizeToken(rawSource, "", 40);
+  const key = cleaned.toLowerCase();
   if (!key) {
     return { platform: "Direct", defaultMedium: "direct" };
   }
   if (PLATFORM_MAP[key]) {
     return PLATFORM_MAP[key];
   }
-  return { platform: "Other / Unknown", defaultMedium: "referral" };
+  return { platform: cleaned, defaultMedium: "referral" };
 }
 
 export function detectReferrerSource(
@@ -107,8 +137,8 @@ export function detectReferrerSource(
   if (!referrer) return null;
   try {
     const parsed = new URL(referrer);
-    const host = parsed.hostname.toLowerCase();
-    if (!host || host === currentHostname.toLowerCase() || host === "localhost" || host === "127.0.0.1") {
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    if (!host || host === currentHostname.toLowerCase().replace(/^www\./, "") || host === "localhost" || host === "127.0.0.1") {
       return null;
     }
     for (const entry of REFERRER_HOST_MAP) {
@@ -116,7 +146,7 @@ export function detectReferrerSource(
         return { platform: entry.platform, medium: entry.medium, rawSource: entry.raw };
       }
     }
-    return { platform: "Other / Unknown", medium: "referral", rawSource: host.slice(0, 80) };
+    return { platform: host.slice(0, 40), medium: "referral", rawSource: host.slice(0, 80) };
   } catch {
     return null;
   }

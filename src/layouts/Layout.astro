@@ -268,7 +268,8 @@ const nixoraSchema = {
       }
 
       function mapPlatform(src) {
-        var k = (src || "").trim().toLowerCase();
+        var cleaned = (src || "").trim().slice(0, 40);
+        var k = cleaned.toLowerCase();
         if (!k) return { platform: "Direct", medium: "direct" };
         if (k === "linkedin" || k === "lnkd") return { platform: "LinkedIn", medium: "social" };
         if (k === "x" || k === "twitter" || k === "tco") return { platform: "X (Twitter)", medium: "social" };
@@ -279,15 +280,25 @@ const nixoraSchema = {
         if (k === "indiehackers" || k === "indie_hackers" || k === "indie-hackers" || k === "ih") {
           return { platform: "Indie Hackers", medium: "community" };
         }
+        if (k === "whatsapp" || k === "wa") return { platform: "WhatsApp", medium: "messaging" };
+        if (k === "instagram" || k === "ig") return { platform: "Instagram", medium: "social" };
+        if (k === "youtube" || k === "yt") return { platform: "YouTube", medium: "video" };
+        if (k === "producthunt" || k === "ph") return { platform: "Product Hunt", medium: "community" };
+        if (k === "github") return { platform: "GitHub", medium: "referral" };
+        if (k === "google") return { platform: "Google", medium: "organic" };
+        if (k === "telegram") return { platform: "Telegram", medium: "messaging" };
+        if (k === "discord") return { platform: "Discord", medium: "community" };
+        if (k === "facebook" || k === "fb") return { platform: "Facebook", medium: "social" };
         if (k === "direct" || k === "(direct)" || k === "none") return { platform: "Direct", medium: "direct" };
-        return { platform: "Other / Unknown", medium: "referral" };
+        return { platform: cleaned, medium: "referral" };
       }
 
       function detectRef() {
         try {
           if (!document.referrer) return null;
-          var host = new URL(document.referrer).hostname.toLowerCase();
-          if (!host || host === window.location.hostname.toLowerCase() || host === "localhost" || host === "127.0.0.1") {
+          var host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
+          var curHost = window.location.hostname.toLowerCase().replace(/^www\./, "");
+          if (!host || host === curHost || host === "localhost" || host === "127.0.0.1") {
             return null;
           }
           if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return { platform: "LinkedIn", medium: "social", raw: "linkedin" };
@@ -295,7 +306,16 @@ const nixoraSchema = {
           if (/(^|\.)(reddit\.com|redd\.it)$/.test(host)) return { platform: "Reddit", medium: "community", raw: "reddit" };
           if (/(^|\.)news\.ycombinator\.com$/.test(host)) return { platform: "Hacker News", medium: "community", raw: "hackernews" };
           if (/(^|\.)indiehackers\.com$/.test(host)) return { platform: "Indie Hackers", medium: "community", raw: "indiehackers" };
-          return { platform: "Other / Unknown", medium: "referral", raw: host.slice(0, 80) };
+          if (/(^|\.)(wa\.me|whatsapp\.com|api\.whatsapp\.com|web\.whatsapp\.com)$/.test(host)) return { platform: "WhatsApp", medium: "messaging", raw: "whatsapp" };
+          if (/(^|\.)(instagram\.com|l\.instagram\.com)$/.test(host)) return { platform: "Instagram", medium: "social", raw: "instagram" };
+          if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return { platform: "YouTube", medium: "video", raw: "youtube" };
+          if (/(^|\.)producthunt\.com$/.test(host)) return { platform: "Product Hunt", medium: "community", raw: "producthunt" };
+          if (/(^|\.)github\.com$/.test(host)) return { platform: "GitHub", medium: "referral", raw: "github" };
+          if (/(^|\.)google\.[a-z.]+$/.test(host)) return { platform: "Google", medium: "organic", raw: "google" };
+          if (/(^|\.)(t\.me|telegram\.org)$/.test(host)) return { platform: "Telegram", medium: "messaging", raw: "telegram" };
+          if (/(^|\.)(discord\.com|discord\.gg)$/.test(host)) return { platform: "Discord", medium: "community", raw: "discord" };
+          if (/(^|\.)(facebook\.com|l\.facebook\.com|fb\.com)$/.test(host)) return { platform: "Facebook", medium: "social", raw: "facebook" };
+          return { platform: host.slice(0, 40), medium: "referral", raw: host.slice(0, 80) };
         } catch (e) {
           return null;
         }

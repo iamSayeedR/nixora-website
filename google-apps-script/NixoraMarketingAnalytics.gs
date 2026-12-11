@@ -121,9 +121,6 @@ function validatePayload_(raw) {
   }
 
   var platform = sanitize_(raw.platform, "Direct", 40);
-  if (!ALLOWED_PLATFORMS[platform]) {
-    platform = "Other / Unknown";
-  }
 
   return {
     valid: true,
