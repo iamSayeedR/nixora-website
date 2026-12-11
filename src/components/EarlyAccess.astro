@@ -99,9 +99,13 @@
   const form = document.getElementById('waitlist-form') as HTMLFormElement;
   const success = document.getElementById('form-success');
   const submitBtn = document.getElementById('submit-btn');
+  let isSubmitting = false;
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    isSubmitting = true;
+
     const data = new FormData(form);
 
     const istTime = new Date().toLocaleString('en-IN', {
@@ -130,7 +134,10 @@
       if (success) {
         success.style.display = 'flex';
       }
+
+      window.dispatchEvent(new CustomEvent('nixora:ea_form_success'));
     } catch (err) {
+      isSubmitting = false;
       alert('Network error. Please check your connection or email ceo@nixora.co.in.');
       if (submitBtn) submitBtn.removeAttribute('disabled');
     }

@@ -447,40 +447,57 @@ const breadcrumbSchema = {
 </InnerLayout>
 
 <script>
-  (() => {
-    const STORAGE_KEY = "nixora_ea_utm";
-    const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  import { earlyAccessConfig } from "../config/earlyAccess";
+  import {
+    resolveFirstTouchAttribution,
+    trackUniqueEarlyAccessRegistration,
+    trackUniqueEarlyAccessVisit,
+  } from "../lib/earlyAccessTracking";
 
-    function getUtms() {
-      const params = new URLSearchParams(window.location.search);
-      const fromUrl: Record<string, string> = {};
-      UTM_KEYS.forEach((k) => {
-        const val = params.get(k);
-        if (val) fromUrl[k] = val;
+  (() => {
+    const firstTouch = resolveFirstTouchAttribution({
+      search: window.location.search,
+      referrer: document.referrer,
+      hostname: window.location.hostname,
+      storage: typeof window !== "undefined" ? window.localStorage : null,
+      cookieHeader: document.cookie,
+      setCookie: (c) => {
+        document.cookie = c;
+      },
+    });
+
+    const analyticsEndpoint =
+      earlyAccessConfig.analyticsEndpoint ||
+      (document.querySelector("[data-analytics-endpoint]")?.getAttribute("data-analytics-endpoint") ?? "");
+
+    const w = window as unknown as Record<string, unknown>;
+    if (!w.__nixoraEaVisitTracked) {
+      w.__nixoraEaVisitTracked = true;
+      void trackUniqueEarlyAccessVisit({
+        endpoint: analyticsEndpoint,
+        search: window.location.search,
+        referrer: document.referrer,
+        hostname: window.location.hostname,
+        storage: typeof window !== "undefined" ? window.localStorage : null,
+        cookieHeader: document.cookie,
+        setCookie: (c) => {
+          document.cookie = c;
+        },
+        defaultExperimentId: earlyAccessConfig.defaultExperiment.experimentId,
+        defaultVariant: earlyAccessConfig.defaultExperiment.variant,
       });
-      if (Object.keys(fromUrl).length > 0) {
-        try {
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fromUrl));
-        } catch {}
-        return fromUrl;
-      }
-      try {
-        const stored = sessionStorage.getItem(STORAGE_KEY);
-        return stored ? JSON.parse(stored) : {};
-      } catch {
-        return {};
-      }
     }
 
     function trackEvent(eventName: string, extra: Record<string, unknown> = {}) {
       const payload = {
         event: eventName,
         path: window.location.pathname,
-        referrer: document.referrer || "direct",
-        ...getUtms(),
+        first_touch_platform: firstTouch.platform,
+        first_touch_medium: firstTouch.medium,
+        first_touch_campaign: firstTouch.campaign,
+        first_touch_content: firstTouch.contentId,
         ...extra,
       };
-      const w = window as unknown as Record<string, unknown>;
       if (Array.isArray(w.dataLayer)) {
         (w.dataLayer as unknown[]).push(payload);
       }
@@ -544,7 +561,6 @@ const breadcrumbSchema = {
 
     const formSection = document.getElementById("early-access");
     const form = document.getElementById("waitlist-form");
-    const successEl = document.getElementById("form-success");
 
     if (formSection && "IntersectionObserver" in window) {
       let viewed = false;
@@ -567,18 +583,24 @@ const breadcrumbSchema = {
       });
     }
 
-    if (successEl && "MutationObserver" in window) {
-      let succeeded = false;
-      const mObs = new MutationObserver(() => {
-        const display = window.getComputedStyle(successEl).display;
-        if (!succeeded && display !== "none") {
-          succeeded = true;
-          trackEvent("early_access_registration_success");
-          mObs.disconnect();
-        }
+    window.addEventListener("nixora:ea_form_success", () => {
+      if (w.__nixoraEaRegTracked) return;
+      w.__nixoraEaRegTracked = true;
+      trackEvent("early_access_registration_success");
+      void trackUniqueEarlyAccessRegistration({
+        endpoint: analyticsEndpoint,
+        search: window.location.search,
+        referrer: document.referrer,
+        hostname: window.location.hostname,
+        storage: typeof window !== "undefined" ? window.localStorage : null,
+        cookieHeader: document.cookie,
+        setCookie: (c) => {
+          document.cookie = c;
+        },
+        defaultExperimentId: earlyAccessConfig.defaultExperiment.experimentId,
+        defaultVariant: earlyAccessConfig.defaultExperiment.variant,
       });
-      mObs.observe(successEl, { attributes: true, attributeFilter: ["style", "class"] });
-    }
+    });
   })();
 </script>
 

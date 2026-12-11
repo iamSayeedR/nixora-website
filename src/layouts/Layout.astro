@@ -239,7 +239,114 @@ const nixoraSchema = {
   <ScrollEffects />
   <script is:inline>
     (function () {
+      var FT_KEY = "nixora_ft_attribution";
+      var FT_COOKIE = "nixora_ft_attr";
+      var TTL_MS = 90 * 24 * 60 * 60 * 1000;
+      var now = Date.now();
+
+      function readCookie() {
+        try {
+          var parts = document.cookie ? document.cookie.split(";") : [];
+          for (var i = 0; i < parts.length; i++) {
+            var item = parts[i].trim();
+            if (item.indexOf(FT_COOKIE + "=") === 0) {
+              return JSON.parse(decodeURIComponent(item.slice(FT_COOKIE.length + 1)));
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function hasValidFirstTouch() {
+        var existing = null;
+        try {
+          var raw = localStorage.getItem(FT_KEY);
+          if (raw) existing = JSON.parse(raw);
+        } catch (e) {}
+        if (!existing) existing = readCookie();
+        return Boolean(existing && typeof existing.expiresAt === "number" && now < existing.expiresAt);
+      }
+
+      function mapPlatform(src) {
+        var k = (src || "").trim().toLowerCase();
+        if (!k) return { platform: "Direct", medium: "direct" };
+        if (k === "linkedin" || k === "lnkd") return { platform: "LinkedIn", medium: "social" };
+        if (k === "x" || k === "twitter" || k === "tco") return { platform: "X (Twitter)", medium: "social" };
+        if (k === "reddit") return { platform: "Reddit", medium: "community" };
+        if (k === "hackernews" || k === "hacker_news" || k === "hacker-news" || k === "hn" || k === "ycombinator") {
+          return { platform: "Hacker News", medium: "community" };
+        }
+        if (k === "indiehackers" || k === "indie_hackers" || k === "indie-hackers" || k === "ih") {
+          return { platform: "Indie Hackers", medium: "community" };
+        }
+        if (k === "direct" || k === "(direct)" || k === "none") return { platform: "Direct", medium: "direct" };
+        return { platform: "Other / Unknown", medium: "referral" };
+      }
+
+      function detectRef() {
+        try {
+          if (!document.referrer) return null;
+          var host = new URL(document.referrer).hostname.toLowerCase();
+          if (!host || host === window.location.hostname.toLowerCase() || host === "localhost" || host === "127.0.0.1") {
+            return null;
+          }
+          if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return { platform: "LinkedIn", medium: "social", raw: "linkedin" };
+          if (/(^|\.)(x\.com|twitter\.com|t\.co)$/.test(host)) return { platform: "X (Twitter)", medium: "social", raw: "x" };
+          if (/(^|\.)(reddit\.com|redd\.it)$/.test(host)) return { platform: "Reddit", medium: "community", raw: "reddit" };
+          if (/(^|\.)news\.ycombinator\.com$/.test(host)) return { platform: "Hacker News", medium: "community", raw: "hackernews" };
+          if (/(^|\.)indiehackers\.com$/.test(host)) return { platform: "Indie Hackers", medium: "community", raw: "indiehackers" };
+          return { platform: "Other / Unknown", medium: "referral", raw: host.slice(0, 80) };
+        } catch (e) {
+          return null;
+        }
+      }
+
       var params = new URLSearchParams(window.location.search);
+      if (!hasValidFirstTouch()) {
+        var src = params.get("utm_source");
+        var med = params.get("utm_medium");
+        var cmp = params.get("utm_campaign");
+        var cnt = params.get("utm_content");
+        var trm = params.get("utm_term");
+        var platform = "Direct";
+        var medium = "direct";
+        var rawSource = "direct";
+
+        if (src && src.trim()) {
+          var mapped = mapPlatform(src);
+          platform = mapped.platform;
+          medium = (med && med.trim()) || mapped.medium;
+          rawSource = src.trim().toLowerCase().slice(0, 80);
+        } else {
+          var ref = detectRef();
+          if (ref) {
+            platform = ref.platform;
+            medium = (med && med.trim()) || ref.medium;
+            rawSource = ref.raw;
+          } else if (med || cmp || cnt) {
+            platform = "Other / Unknown";
+            medium = (med && med.trim()) || "referral";
+            rawSource = "utm_unknown";
+          }
+        }
+
+        var record = {
+          platform: platform,
+          medium: medium,
+          campaign: (cmp && cmp.trim()) || "(none)",
+          contentId: (cnt && cnt.trim()) || "(none)",
+          term: (trm && trm.trim()) || "(none)",
+          rawSource: rawSource,
+          recordedAt: now,
+          expiresAt: now + TTL_MS
+        };
+        var serialized = JSON.stringify(record);
+        try { localStorage.setItem(FT_KEY, serialized); } catch (e) {}
+        try {
+          document.cookie = FT_COOKIE + "=" + encodeURIComponent(serialized) + "; Max-Age=" + Math.floor(TTL_MS / 1000) + "; Path=/; SameSite=Lax";
+        } catch (e) {}
+      }
+
       var utms = new URLSearchParams();
       ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
         var v = params.get(k);
