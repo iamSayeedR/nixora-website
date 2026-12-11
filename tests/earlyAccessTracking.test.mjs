@@ -42,6 +42,9 @@ function createAppsScriptHarness() {
       getLastRow() {
         return rows.length;
       },
+      getLastColumn() {
+        return rows[0] ? rows[0].length : 0;
+      },
       appendRow(arr) {
         rows.push(
           arr.map((cell) =>
@@ -215,14 +218,16 @@ test("Scenario A & B: First visit from LinkedIn, leaves, returns Direct next day
   // Verify Google Sheets tabs
   const regRows = harness.getTabRows("Early-Access Registrations");
   assert.equal(regRows.length, 2); // header + 1 data row
-  assert.deepEqual(regRows[1], ["2026-12-11", "LinkedIn", "social", "launch", "post_1", 1]);
+  assert.deepEqual(regRows[1].slice(0, 6), ["2026-12-11", "LinkedIn", "social", "launch", "post_1", 1]);
+  assert.match(regRows[1][6], /IST$/);
 
   const campaignRows = harness.getTabRows("Campaign Performance");
   assert.deepEqual(campaignRows[1], ["launch", "LinkedIn", 2, 1, "50.00%"]);
 
   const summaryRows = harness.getTabRows("Daily Summary");
   assert.equal(summaryRows.length, 3); // header + day1 + day2
-  assert.deepEqual(summaryRows[2], ["2026-12-11", 1, 1, "100.00%", "LinkedIn"]);
+  assert.deepEqual(summaryRows[2].slice(0, 5), ["2026-12-11", 1, 1, "100.00%", "LinkedIn"]);
+  assert.match(summaryRows[2][5], /IST$/);
 
   // Verify zero PII in any sent payload
   for (const p of sentPayloads) {
@@ -294,7 +299,8 @@ test("Scenario D: Direct first visit -> classified as Direct", async () => {
   assert.equal(reg.payload.platform, "Direct");
 
   const regRows = harness.getTabRows("Early-Access Registrations");
-  assert.deepEqual(regRows[1], ["2026-12-11", "Direct", "direct", "(none)", "(none)", 1]);
+  assert.deepEqual(regRows[1].slice(0, 6), ["2026-12-11", "Direct", "direct", "(none)", "(none)", 1]);
+  assert.match(regRows[1][6], /IST$/);
 });
 
 test("Scenario E: Failed form submission does not record any registration in Sheets", async () => {
@@ -346,7 +352,8 @@ test("Scenario F: Duplicate visits on same day and duplicate registrations are d
   assert.equal(replay.deduplicated, true);
 
   const trafficRows = harness.getTabRows("Daily Traffic");
-  assert.deepEqual(trafficRows[1], ["2026-12-11", "Hacker News", "community", "showhn", "(none)", 1]);
+  assert.deepEqual(trafficRows[1].slice(0, 6), ["2026-12-11", "Hacker News", "community", "showhn", "(none)", 1]);
+  assert.match(trafficRows[1][6], /IST$/);
 
   const r1 = await trackUniqueEarlyAccessRegistration({
     endpoint: "https://script.google.com/macros/s/test/exec",

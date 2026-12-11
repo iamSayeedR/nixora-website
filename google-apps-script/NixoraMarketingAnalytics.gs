@@ -18,11 +18,11 @@
 var SHEET_TABS = {
   DAILY_TRAFFIC: {
     name: "Daily Traffic",
-    headers: ["Date", "Platform", "Medium", "Campaign", "Content ID", "Visitors"],
+    headers: ["Date", "Platform", "Medium", "Campaign", "Content ID", "Visitors", "Last Updated (IST)"],
   },
   REGISTRATIONS: {
     name: "Early-Access Registrations",
-    headers: ["Date", "First-Touch Platform", "Medium", "Campaign", "Content ID", "Successful Registrations"],
+    headers: ["Date", "First-Touch Platform", "Medium", "Campaign", "Content ID", "Successful Registrations", "Last Updated (IST)"],
   },
   CAMPAIGN_PERFORMANCE: {
     name: "Campaign Performance",
@@ -30,7 +30,7 @@ var SHEET_TABS = {
   },
   DAILY_SUMMARY: {
     name: "Daily Summary",
-    headers: ["Date", "Total Visitors", "Total Registrations", "Overall Conversion Rate", "Top Traffic Source"],
+    headers: ["Date", "Total Visitors", "Total Registrations", "Overall Conversion Rate", "Top Traffic Source", "Last Updated (IST)"],
   },
   AB_TESTING: {
     name: "A/B Testing",
@@ -122,12 +122,19 @@ function validatePayload_(raw) {
 
   var platform = sanitize_(raw.platform, "Direct", 40);
 
+  var timeIst = sanitize_(
+    raw.timeIst,
+    Utilities.formatDate(new Date(), "Asia/Kolkata", "hh:mm a") + " IST",
+    32
+  );
+
   return {
     valid: true,
     data: {
       eventType: eventType,
       eventId: eventId,
       date: date,
+      timeIst: timeIst,
       platform: platform,
       medium: sanitize_(raw.medium, "direct", 60),
       campaign: sanitize_(raw.campaign, "(none)", 100),
@@ -154,6 +161,7 @@ function processEvent_(ss, event) {
       [event.date, event.platform, event.medium, event.campaign, event.contentId],
       5,
       1,
+      event.timeIst,
       tz
     );
   } else {
@@ -162,6 +170,7 @@ function processEvent_(ss, event) {
       [event.date, event.platform, event.medium, event.campaign, event.contentId],
       5,
       1,
+      event.timeIst,
       tz
     );
   }
@@ -181,6 +190,7 @@ function processEvent_(ss, event) {
     isVisitor ? 1 : 0,
     isVisitor ? 0 : 1,
     topSource,
+    event.timeIst,
     tz
   );
 
@@ -202,6 +212,12 @@ function ensureSheet_(ss, name, headers) {
     sheet.appendRow(headers);
     sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn && sheet.getLastColumn() < headers.length) {
+    var existingCols = sheet.getLastColumn();
+    for (var c = existingCols; c < headers.length; c++) {
+      sheet.getRange(1, c + 1).setValue(headers[c]);
+      sheet.getRange(1, c + 1).setFontWeight("bold");
+    }
   }
   return sheet;
 }
@@ -213,7 +229,7 @@ function normalizeCellKey_(val, tz) {
   return String(val);
 }
 
-function incrementCounterRow_(sheet, matchKeys, countColIdx, delta, tz) {
+function incrementCounterRow_(sheet, matchKeys, countColIdx, delta, timeIst, tz) {
   var lastRow = sheet.getLastRow();
   if (lastRow > 1) {
     var values = sheet.getRange(2, 1, lastRow - 1, countColIdx + 1).getValues();
@@ -227,12 +243,12 @@ function incrementCounterRow_(sheet, matchKeys, countColIdx, delta, tz) {
       }
       if (matched) {
         var nextVal = (Number(values[i][countColIdx]) || 0) + delta;
-        sheet.getRange(i + 2, countColIdx + 1).setValue(nextVal);
+        sheet.getRange(i + 2, countColIdx + 1, 1, 2).setValues([[nextVal, timeIst]]);
         return;
       }
     }
   }
-  sheet.appendRow(matchKeys.concat([delta]));
+  sheet.appendRow(matchKeys.concat([delta, timeIst]));
 }
 
 function updateRateRow_(sheet, matchKeys, visitorDelta, regDelta, tz) {
@@ -261,7 +277,7 @@ function updateRateRow_(sheet, matchKeys, visitorDelta, regDelta, tz) {
   sheet.appendRow(matchKeys.concat([visitorDelta, regDelta, initialRate]));
 }
 
-function updateDailySummaryRow_(sheet, date, visitorDelta, regDelta, topSource, tz) {
+function updateDailySummaryRow_(sheet, date, visitorDelta, regDelta, topSource, timeIst, tz) {
   var lastRow = sheet.getLastRow();
   if (lastRow > 1) {
     var values = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
@@ -271,13 +287,13 @@ function updateDailySummaryRow_(sheet, date, visitorDelta, regDelta, topSource, 
         var regs = (Number(values[i][2]) || 0) + regDelta;
         var rate = formatRate_(regs, visitors);
         var source = topSource || String(values[i][4] || "Direct");
-        sheet.getRange(i + 2, 2, 1, 4).setValues([[visitors, regs, rate, source]]);
+        sheet.getRange(i + 2, 2, 1, 5).setValues([[visitors, regs, rate, source, timeIst]]);
         return;
       }
     }
   }
   var initialRate = formatRate_(regDelta, visitorDelta);
-  sheet.appendRow([date, visitorDelta, regDelta, initialRate, topSource || "Direct"]);
+  sheet.appendRow([date, visitorDelta, regDelta, initialRate, topSource || "Direct", timeIst]);
 }
 
 function computeTopSourceForDate_(trafficSheet, date, tz) {

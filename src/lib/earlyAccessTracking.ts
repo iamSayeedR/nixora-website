@@ -42,6 +42,7 @@ export interface TrackingEventPayload {
   eventType: "visitor" | "registration";
   eventId: string;
   date: string;
+  timeIst: string;
   platform: SupportedPlatform;
   medium: string;
   campaign: string;
@@ -312,7 +313,31 @@ export function resolveFirstTouchAttribution(options: {
 }
 
 export function formatDateKey(now = Date.now()): string {
-  return new Date(now).toISOString().slice(0, 10);
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date(now));
+  } catch {
+    return new Date(now).toISOString().slice(0, 10);
+  }
+}
+
+export function formatTimeIst(now = Date.now()): string {
+  try {
+    return (
+      new Date(now).toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      }) + " IST"
+    );
+  } catch {
+    return new Date(now).toISOString().slice(11, 16) + " UTC";
+  }
 }
 
 export function generateEventId(prefix: "visit" | "reg"): string {
@@ -374,11 +399,13 @@ export function buildTrackingPayload(options: {
   eventId?: string;
   now?: number;
 }): TrackingEventPayload {
-  const date = formatDateKey(options.now ?? Date.now());
+  const now = options.now ?? Date.now();
+  const date = formatDateKey(now);
   return {
     eventType: options.eventType,
     eventId: options.eventId || generateEventId(options.eventType === "visitor" ? "visit" : "reg"),
     date,
+    timeIst: formatTimeIst(now),
     platform: options.attribution.platform,
     medium: options.attribution.medium,
     campaign: options.attribution.campaign,
