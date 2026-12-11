@@ -43,7 +43,13 @@ function createAppsScriptHarness() {
         return rows.length;
       },
       appendRow(arr) {
-        rows.push([...arr]);
+        rows.push(
+          arr.map((cell) =>
+            typeof cell === "string" && /^\d{4}-\d{2}-\d{2}$/.test(cell)
+              ? new Date(cell + "T00:00:00Z")
+              : cell
+          )
+        );
       },
       setFrozenRows() {},
       getRange(row, col, numRows = 1, numCols = 1) {
@@ -80,6 +86,9 @@ function createAppsScriptHarness() {
   }
 
   const ss = {
+    getSpreadsheetTimeZone() {
+      return "UTC";
+    },
     getSheetByName(name) {
       return sheets.get(name) || null;
     },
@@ -97,6 +106,9 @@ function createAppsScriptHarness() {
 
   const context = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ss },
+    Utilities: {
+      formatDate: (d) => new Date(d).toISOString().slice(0, 10),
+    },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     CacheService: {
       getScriptCache: () => ({
@@ -125,7 +137,10 @@ function createAppsScriptHarness() {
     },
     getTabRows(tabName) {
       const s = sheets.get(tabName);
-      return s ? s._rows : [];
+      if (!s) return [];
+      return s._rows.map((row) =>
+        Array.from(row, (cell) => (cell instanceof Date ? cell.toISOString().slice(0, 10) : cell))
+      );
     },
   };
 }

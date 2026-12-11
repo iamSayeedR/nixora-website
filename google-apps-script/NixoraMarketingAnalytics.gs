@@ -143,6 +143,7 @@ function validatePayload_(raw) {
 
 function processEvent_(ss, event) {
   var isVisitor = event.eventType === "visitor";
+  var tz = ss.getSpreadsheetTimeZone ? ss.getSpreadsheetTimeZone() : "UTC";
 
   var trafficSheet = ensureSheet_(ss, SHEET_TABS.DAILY_TRAFFIC.name, SHEET_TABS.DAILY_TRAFFIC.headers);
   var regSheet = ensureSheet_(ss, SHEET_TABS.REGISTRATIONS.name, SHEET_TABS.REGISTRATIONS.headers);
@@ -155,14 +156,16 @@ function processEvent_(ss, event) {
       trafficSheet,
       [event.date, event.platform, event.medium, event.campaign, event.contentId],
       5,
-      1
+      1,
+      tz
     );
   } else {
     incrementCounterRow_(
       regSheet,
       [event.date, event.platform, event.medium, event.campaign, event.contentId],
       5,
-      1
+      1,
+      tz
     );
   }
 
@@ -170,23 +173,26 @@ function processEvent_(ss, event) {
     campaignSheet,
     [event.campaign, event.platform],
     isVisitor ? 1 : 0,
-    isVisitor ? 0 : 1
+    isVisitor ? 0 : 1,
+    tz
   );
 
-  var topSource = computeTopSourceForDate_(trafficSheet, event.date);
+  var topSource = computeTopSourceForDate_(trafficSheet, event.date, tz);
   updateDailySummaryRow_(
     summarySheet,
     event.date,
     isVisitor ? 1 : 0,
     isVisitor ? 0 : 1,
-    topSource
+    topSource,
+    tz
   );
 
   updateRateRow_(
     abSheet,
     [event.experimentId, event.variant],
     isVisitor ? 1 : 0,
-    isVisitor ? 0 : 1
+    isVisitor ? 0 : 1,
+    tz
   );
 }
 
@@ -203,14 +209,21 @@ function ensureSheet_(ss, name, headers) {
   return sheet;
 }
 
-function incrementCounterRow_(sheet, matchKeys, countColIdx, delta) {
+function normalizeCellKey_(val, tz) {
+  if (Object.prototype.toString.call(val) === "[object Date]" && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, tz || "UTC", "yyyy-MM-dd");
+  }
+  return String(val);
+}
+
+function incrementCounterRow_(sheet, matchKeys, countColIdx, delta, tz) {
   var lastRow = sheet.getLastRow();
   if (lastRow > 1) {
     var values = sheet.getRange(2, 1, lastRow - 1, countColIdx + 1).getValues();
     for (var i = 0; i < values.length; i++) {
       var matched = true;
       for (var k = 0; k < matchKeys.length; k++) {
-        if (String(values[i][k]) !== String(matchKeys[k])) {
+        if (normalizeCellKey_(values[i][k], tz) !== String(matchKeys[k])) {
           matched = false;
           break;
         }
@@ -225,7 +238,7 @@ function incrementCounterRow_(sheet, matchKeys, countColIdx, delta) {
   sheet.appendRow(matchKeys.concat([delta]));
 }
 
-function updateRateRow_(sheet, matchKeys, visitorDelta, regDelta) {
+function updateRateRow_(sheet, matchKeys, visitorDelta, regDelta, tz) {
   var lastRow = sheet.getLastRow();
   var keyLen = matchKeys.length;
   if (lastRow > 1) {
@@ -233,7 +246,7 @@ function updateRateRow_(sheet, matchKeys, visitorDelta, regDelta) {
     for (var i = 0; i < values.length; i++) {
       var matched = true;
       for (var k = 0; k < keyLen; k++) {
-        if (String(values[i][k]) !== String(matchKeys[k])) {
+        if (normalizeCellKey_(values[i][k], tz) !== String(matchKeys[k])) {
           matched = false;
           break;
         }
@@ -251,12 +264,12 @@ function updateRateRow_(sheet, matchKeys, visitorDelta, regDelta) {
   sheet.appendRow(matchKeys.concat([visitorDelta, regDelta, initialRate]));
 }
 
-function updateDailySummaryRow_(sheet, date, visitorDelta, regDelta, topSource) {
+function updateDailySummaryRow_(sheet, date, visitorDelta, regDelta, topSource, tz) {
   var lastRow = sheet.getLastRow();
   if (lastRow > 1) {
     var values = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
     for (var i = 0; i < values.length; i++) {
-      if (String(values[i][0]) === date) {
+      if (normalizeCellKey_(values[i][0], tz) === date) {
         var visitors = (Number(values[i][1]) || 0) + visitorDelta;
         var regs = (Number(values[i][2]) || 0) + regDelta;
         var rate = formatRate_(regs, visitors);
@@ -270,13 +283,13 @@ function updateDailySummaryRow_(sheet, date, visitorDelta, regDelta, topSource) 
   sheet.appendRow([date, visitorDelta, regDelta, initialRate, topSource || "Direct"]);
 }
 
-function computeTopSourceForDate_(trafficSheet, date) {
+function computeTopSourceForDate_(trafficSheet, date, tz) {
   var lastRow = trafficSheet.getLastRow();
   if (lastRow <= 1) return "Direct";
   var values = trafficSheet.getRange(2, 1, lastRow - 1, 6).getValues();
   var totals = {};
   for (var i = 0; i < values.length; i++) {
-    if (String(values[i][0]) === date) {
+    if (normalizeCellKey_(values[i][0], tz) === date) {
       var platform = String(values[i][1] || "Direct");
       totals[platform] = (totals[platform] || 0) + (Number(values[i][5]) || 0);
     }
