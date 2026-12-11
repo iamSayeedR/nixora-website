@@ -1,0 +1,57 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+import { TRACKING_CHANNELS, TRACKING_PAGES, type TrackingPageMeta } from "../config/trackingChannels";
+
+export function getStaticPaths() {
+  const paths: Array<{
+    params: { channelPath: string };
+    props: { page: TrackingPageMeta; targetUrl: string; canonicalURL: string };
+  }> = [];
+
+  for (const page of TRACKING_PAGES) {
+    for (const ch of TRACKING_CHANNELS) {
+      const channelPath = page.basePath ? `${page.basePath}/${ch.channel}` : ch.channel;
+      const baseRoute = page.basePath ? `/${page.basePath}` : "/";
+      const targetUrl = `${baseRoute}?${ch.query}`;
+      const canonicalURL = page.basePath
+        ? `https://nixora.co.in/${page.basePath}/`
+        : "https://nixora.co.in/";
+
+      paths.push({
+        params: { channelPath },
+        props: { page, targetUrl, canonicalURL },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  page: TrackingPageMeta;
+  targetUrl: string;
+  canonicalURL: string;
+}
+
+const { page, targetUrl, canonicalURL } = Astro.props;
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  ogTitle={page.ogTitle}
+  ogDescription={page.ogDescription}
+  twitterTitle={page.twitterTitle ?? page.ogTitle}
+  twitterDescription={page.twitterDescription ?? page.ogDescription}
+  canonicalURL={canonicalURL}
+>
+  <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
+  <script is:inline define:vars={{ targetUrl }}>
+    window.location.replace(targetUrl);
+  </script>
+  <section style="min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; text-align: center;">
+    <p style="color: #a1a1aa; font-size: 0.95rem;">
+      Opening {page.label}... <a href={targetUrl} style="color: #a78bfa; text-decoration: underline;">Continue</a>
+    </p>
+  </section>
+</InnerLayout>
