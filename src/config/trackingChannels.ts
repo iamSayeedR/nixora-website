@@ -1,0 +1,16 @@
+export const TRACKING_CHANNELS = [
+  { channel: "wa", query: "utm_source=whatsapp" },
+  { channel: "li", query: "utm_source=linkedin" },
+  { channel: "x", query: "utm_source=x" },
+  { channel: "r", query: "utm_source=reddit" },
+  { channel: "hn", query: "utm_source=hackernews" },
+  { channel: "ih", query: "utm_source=indiehackers" },
+  { channel: "ig", query: "utm_source=instagram" },
+  { channel: "fb", query: "utm_source=facebook" },
+  { channel: "ph", query: "utm_source=producthunt" },
+  { channel: "gh", query: "utm_source=github" },
+  { channel: "yt", query: "utm_source=youtube" },
+  { channel: "tg", query: "utm_source=telegram" },
+  { channel: "dc", query: "utm_source=discord" },
+  { channel: "nl", query: "utm_source=newsletter&utm_medium=email" },
+] as const;

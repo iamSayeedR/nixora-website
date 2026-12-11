@@ -1,0 +1,39 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+import { TRACKING_CHANNELS } from "../config/trackingChannels";
+
+export function getStaticPaths() {
+  return TRACKING_CHANNELS.map((item) => ({
+    params: { channel: item.channel },
+    props: {
+      targetUrl: `/?${item.query}`,
+    },
+  }));
+}
+
+interface Props {
+  targetUrl: string;
+}
+
+const { targetUrl } = Astro.props;
+---
+
+<InnerLayout
+  title="Nixora | AI Software & Agent Operations"
+  description="Your AI builds software and agents. Nixora is building the intelligence to deploy, diagnose, test and operate them, from production deployment to autonomous operations."
+  ogTitle="Your AI Builds Software & Agents. Nixora Runs Them."
+  ogDescription="Nixora is building an intelligent operational platform for AI-generated applications and agents. From deployment and troubleshooting to AI Companion, voice-enabled Copilot and autonomous operations."
+  twitterTitle="Your AI Builds Software & Agents. Nixora Runs Them."
+  twitterDescription="Nixora is building an intelligent operational platform for AI-generated applications and agents. From deployment and troubleshooting to AI Companion, voice-enabled Copilot and autonomous operations."
+  canonicalURL="https://nixora.co.in/"
+>
+  <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
+  <script is:inline define:vars={{ targetUrl }}>
+    window.location.replace(targetUrl);
+  </script>
+  <section style="min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; text-align: center;">
+    <p style="color: #a1a1aa; font-size: 0.95rem;">
+      Opening Nixora... <a href={targetUrl} style="color: #a78bfa; text-decoration: underline;">Continue</a>
+    </p>
+  </section>
+</InnerLayout>
