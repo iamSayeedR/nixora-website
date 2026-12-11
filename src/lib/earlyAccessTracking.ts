@@ -152,6 +152,25 @@ export function detectReferrerSource(
   }
 }
 
+export function detectUserAgentSource(
+  userAgent: string | null | undefined
+): { platform: SupportedPlatform; medium: string; rawSource: string } | null {
+  if (!userAgent) return null;
+  if (/LinkedInApp/i.test(userAgent)) {
+    return { platform: "LinkedIn", medium: "social", rawSource: "linkedin_app" };
+  }
+  if (/Instagram/i.test(userAgent)) {
+    return { platform: "Instagram", medium: "social", rawSource: "instagram_app" };
+  }
+  if (/FBAN|FBAV|FB_IAB/i.test(userAgent)) {
+    return { platform: "Facebook", medium: "social", rawSource: "facebook_app" };
+  }
+  if (/Twitter/i.test(userAgent)) {
+    return { platform: "X (Twitter)", medium: "social", rawSource: "twitter_app" };
+  }
+  return null;
+}
+
 export function isAttributionExpired(record: FirstTouchAttribution | null | undefined, now = Date.now()): boolean {
   if (!record || typeof record.expiresAt !== "number" || typeof record.recordedAt !== "number") {
     return true;
@@ -227,6 +246,7 @@ export function persistAttribution(
 export function resolveFirstTouchAttribution(options: {
   search: string;
   referrer?: string;
+  userAgent?: string;
   hostname?: string;
   storage: StorageLike | null;
   cookieHeader?: string;
@@ -261,10 +281,17 @@ export function resolveFirstTouchAttribution(options: {
       platform = refSource.platform;
       medium = sanitizeToken(utmMedium, refSource.medium, 60);
       rawSource = refSource.rawSource;
-    } else if (utmMedium || utmCampaign || utmContent) {
-      platform = "Other / Unknown";
-      medium = sanitizeToken(utmMedium, "referral", 60);
-      rawSource = "utm_unknown";
+    } else {
+      const uaSource = detectUserAgentSource(options.userAgent);
+      if (uaSource) {
+        platform = uaSource.platform;
+        medium = sanitizeToken(utmMedium, uaSource.medium, 60);
+        rawSource = uaSource.rawSource;
+      } else if (utmMedium || utmCampaign || utmContent) {
+        platform = "Other / Unknown";
+        medium = sanitizeToken(utmMedium, "referral", 60);
+        rawSource = "utm_unknown";
+      }
     }
   }
 
@@ -389,6 +416,7 @@ export async function trackUniqueEarlyAccessVisit(options: {
   endpoint: string;
   search: string;
   referrer?: string;
+  userAgent?: string;
   hostname?: string;
   storage: StorageLike | null;
   cookieHeader?: string;
@@ -444,6 +472,7 @@ export async function trackUniqueEarlyAccessRegistration(options: {
   endpoint: string;
   search: string;
   referrer?: string;
+  userAgent?: string;
   hostname?: string;
   storage: StorageLike | null;
   cookieHeader?: string;

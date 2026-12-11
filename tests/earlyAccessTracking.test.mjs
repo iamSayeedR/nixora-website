@@ -400,6 +400,16 @@ test("Platform normalization, referrer detection, PII rejection, and A/B testing
   assert.equal(detectReferrerSource("https://news.ycombinator.com/item?id=1")?.platform, "Hacker News");
   assert.equal(detectReferrerSource("https://substack.com/@nixora")?.platform, "substack.com");
 
+  const uaStorage = createMemoryStorage();
+  const uaAttr = resolveFirstTouchAttribution({
+    search: "",
+    referrer: "",
+    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Mobile/15E148 [LinkedInApp]",
+    storage: uaStorage,
+  });
+  assert.equal(uaAttr.platform, "LinkedIn");
+  assert.equal(uaAttr.medium, "social");
+
   const harness = createAppsScriptHarness();
   const piiAttempt = harness.sendToSheet(
     JSON.stringify({

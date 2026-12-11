@@ -458,6 +458,7 @@ const breadcrumbSchema = {
     const firstTouch = resolveFirstTouchAttribution({
       search: window.location.search,
       referrer: document.referrer,
+      userAgent: navigator.userAgent,
       hostname: window.location.hostname,
       storage: typeof window !== "undefined" ? window.localStorage : null,
       cookieHeader: document.cookie,
@@ -477,6 +478,7 @@ const breadcrumbSchema = {
         endpoint: analyticsEndpoint,
         search: window.location.search,
         referrer: document.referrer,
+        userAgent: navigator.userAgent,
         hostname: window.location.hostname,
         storage: typeof window !== "undefined" ? window.localStorage : null,
         cookieHeader: document.cookie,
@@ -591,6 +593,7 @@ const breadcrumbSchema = {
         endpoint: analyticsEndpoint,
         search: window.location.search,
         referrer: document.referrer,
+        userAgent: navigator.userAgent,
         hostname: window.location.hostname,
         storage: typeof window !== "undefined" ? window.localStorage : null,
         cookieHeader: document.cookie,

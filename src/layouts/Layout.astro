@@ -321,6 +321,15 @@ const nixoraSchema = {
         }
       }
 
+      function detectUa() {
+        var ua = navigator.userAgent || "";
+        if (/LinkedInApp/i.test(ua)) return { platform: "LinkedIn", medium: "social", raw: "linkedin_app" };
+        if (/Instagram/i.test(ua)) return { platform: "Instagram", medium: "social", raw: "instagram_app" };
+        if (/FBAN|FBAV|FB_IAB/i.test(ua)) return { platform: "Facebook", medium: "social", raw: "facebook_app" };
+        if (/Twitter/i.test(ua)) return { platform: "X (Twitter)", medium: "social", raw: "twitter_app" };
+        return null;
+      }
+
       var params = new URLSearchParams(window.location.search);
       if (!hasValidFirstTouch()) {
         var src = params.get("utm_source");
@@ -343,10 +352,17 @@ const nixoraSchema = {
             platform = ref.platform;
             medium = (med && med.trim()) || ref.medium;
             rawSource = ref.raw;
-          } else if (med || cmp || cnt) {
-            platform = "Other / Unknown";
-            medium = (med && med.trim()) || "referral";
-            rawSource = "utm_unknown";
+          } else {
+            var uaSrc = detectUa();
+            if (uaSrc) {
+              platform = uaSrc.platform;
+              medium = (med && med.trim()) || uaSrc.medium;
+              rawSource = uaSrc.raw;
+            } else if (med || cmp || cnt) {
+              platform = "Other / Unknown";
+              medium = (med && med.trim()) || "referral";
+              rawSource = "utm_unknown";
+            }
           }
         }
 
