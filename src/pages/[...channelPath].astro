@@ -45,6 +45,7 @@ const { page, targetUrl, canonicalURL } = Astro.props;
   twitterDescription={page.twitterDescription ?? page.ogDescription}
   canonicalURL={canonicalURL}
 >
+  <meta name="robots" content="noindex" />
   <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
   <script is:inline define:vars={{ targetUrl }}>
     window.location.replace(targetUrl);
