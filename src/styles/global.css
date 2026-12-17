@@ -92,12 +92,12 @@
 }
 
 .site-header.scrolled {
-  background-color: rgba(11, 12, 16, 0.95);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background-color: #0b0c10;
+  border-bottom-color: transparent;
 }
 
 main {
-  padding-top: 60px;
+  padding-top: 100px;
 }
 
 /* ─────────────── Typography ─────────────── */

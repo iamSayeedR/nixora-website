@@ -1,10 +1,13 @@
 ---
+import { earlyAccessConfig } from '../config/earlyAccess';
+
 const currentPath = Astro.url.pathname;
 const navLinks = [
   { href: '/product/', label: 'Product' },
   { href: '/resources/', label: 'Resources' },
   { href: '/about/', label: 'About' },
 ];
+const showLaunchBanner = !/^\/(?:[a-z]{2}|(?:early-access|product|about|traction|careers|compare|resources|privacy|terms)\/[a-z]{2})\/?$/.test(currentPath);
 ---
 
 <header id="site-header" class="site-header">
@@ -105,6 +108,35 @@ const navLinks = [
   </div>
 </div>
 
+{showLaunchBanner && (
+  <div class="launch-banner" role="region" aria-label="Launch status">
+    <div class="launch-banner-viewport">
+      <div class="launch-banner-track">
+        {[0, 1, 2, 3].map((idx) => (
+          <div class="launch-banner-item" aria-hidden={idx > 0 ? "true" : undefined}>
+            <span class="launch-banner-pill">
+              <span class="launch-banner-dot" aria-hidden="true"></span>
+              <span>{earlyAccessConfig.launchBanner.label}</span>
+            </span>
+            <span class="launch-banner-text">{earlyAccessConfig.launchBanner.message}</span>
+            <a
+              href={earlyAccessConfig.launchBanner.ctaHref}
+              class="launch-banner-link"
+              tabindex={idx > 0 ? -1 : undefined}
+            >
+              <span>{earlyAccessConfig.launchBanner.ctaLabel}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="launch-banner-arrow" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <span class="launch-banner-divider" aria-hidden="true">·</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
 <style>
 .site-header {
   width: 100%;
@@ -186,7 +218,7 @@ const navLinks = [
   .mobile-drawer {
     display: none;
     position: fixed;
-    top: 60px;
+    top: 100px;
     left: 0;
     width: 100%;
     box-sizing: border-box;
@@ -194,7 +226,7 @@ const navLinks = [
     border-bottom: 1px solid #1f1f1f;
     z-index: 49;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-    max-height: calc(100dvh - 60px);
+    max-height: calc(100dvh - 100px);
     overflow-y: auto;
   }
 
@@ -207,6 +239,134 @@ const navLinks = [
     flex-direction: column;
     gap: 1.25rem;
     padding: 1.5rem;
+  }
+
+  .launch-banner {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    z-index: 48;
+    background: #0b0c10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .launch-banner-viewport {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .launch-banner-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: launch-marquee 20s linear infinite;
+    will-change: transform;
+  }
+
+  .launch-banner:hover .launch-banner-track,
+  .launch-banner:focus-within .launch-banner-track {
+    animation-play-state: paused;
+  }
+
+  .launch-banner-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    min-height: 40px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .launch-banner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.14);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    color: #ede9fe;
+    font-weight: 500;
+    white-space: nowrap;
+    animation: launch-pill-pulse 3.2s ease-in-out infinite;
+  }
+
+  .launch-banner-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+    flex-shrink: 0;
+    animation: launch-dot-blink 2.6s ease-in-out infinite;
+  }
+
+  .launch-banner-text {
+    color: #d4d4d8;
+    font-weight: 400;
+  }
+
+  .launch-banner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #c4b5fd;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  .launch-banner-link:hover {
+    color: #ede9fe;
+  }
+
+  .launch-banner-arrow {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .launch-banner-divider {
+    color: #52525b;
+    padding-left: 8px;
+  }
+
+  @keyframes launch-marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes launch-pill-pulse {
+    0%, 100% {
+      background: rgba(167, 139, 250, 0.12);
+      border-color: rgba(167, 139, 250, 0.3);
+      box-shadow: 0 0 0 0 rgba(167, 139, 250, 0);
+    }
+    50% {
+      background: rgba(167, 139, 250, 0.22);
+      border-color: rgba(196, 181, 253, 0.55);
+      box-shadow: 0 0 8px 0 rgba(167, 139, 250, 0.18);
+    }
+  }
+
+  @keyframes launch-dot-blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
   }
 
   .mobile-nav-link {
