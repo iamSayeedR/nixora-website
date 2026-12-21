@@ -1,7 +1,9 @@
-
 ---
 import InnerLayout from "../../layouts/InnerLayout.astro";
-import { Content } from "../../../docs/nixora-integrations.md";
+import { Content, getHeadings } from "../../../docs/nixora-integrations.md";
+
+const headings = getHeadings();
+const sectionLinks = headings.filter((h) => h.depth === 2);
 ---
 
 <InnerLayout
@@ -13,13 +15,26 @@ import { Content } from "../../../docs/nixora-integrations.md";
 >
   <section class="docs-page">
     <div class="docs-container">
-      <div class="docs-header">
-        <span class="docs-eyebrow">NIXORA DOCUMENTATION</span>
-        <h1>Documentation</h1>
-        <p>
-          Guides and references for integrating with Nixora.
+      <header class="docs-header">
+        <div class="docs-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>Nixora documentation</span>
+        </div>
+        <h1>Nixora Integrations: CLI and MCP</h1>
+        <p class="docs-lead">
+          Guides and references for deploying with the Nixora CLI and connecting AI clients through the hosted MCP server.
         </p>
-      </div>
+
+        {sectionLinks.length > 0 && (
+          <nav class="docs-toc" aria-label="On this page">
+            {sectionLinks.map((item) => (
+              <a href={`#${item.slug}`} class="docs-toc-link">
+                {item.text}
+              </a>
+            ))}
+          </nav>
+        )}
+      </header>
 
       <article class="docs-content">
         <Content />
@@ -32,257 +47,328 @@ import { Content } from "../../../docs/nixora-integrations.md";
   .docs-page {
     width: 100%;
     min-height: 80vh;
-    padding: 5rem 2rem 7rem;
-    color: #e4e4e7;
+    padding: 48px 24px 96px;
+    color: #d4d4d8;
+    box-sizing: border-box;
   }
 
   .docs-container {
     width: 100%;
-    max-width: 1000px;
+    max-width: 960px;
     margin: 0 auto;
   }
 
   .docs-header {
-    padding-bottom: 3rem;
-    margin-bottom: 3rem;
-    border-bottom: 1px solid #27272a;
+    padding-bottom: 32px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .docs-eyebrow {
-    color: #a78bfa;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+  .docs-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #a1a1aa;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+    flex-shrink: 0;
   }
 
   .docs-header h1 {
-    margin: 1rem 0;
-    color: #fff;
-    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    margin: 16px 0 12px;
+    color: #f4f4f5;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     font-weight: 600;
-    letter-spacing: -0.045em;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
   }
 
-  .docs-header p {
+  .docs-lead {
+    margin: 0;
+    max-width: 68ch;
     color: #a1a1aa;
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .docs-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .docs-toc-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: #111217;
+    color: #d4d4d8;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .docs-toc-link:hover {
+    border-color: rgba(167, 139, 250, 0.45);
+    background: #16171f;
+    color: #f4f4f5;
   }
 
   .docs-content {
     color: #d4d4d8;
-    font-size: 0.95rem;
-    line-height: 1.85;
+    font-size: 0.9375rem;
+    line-height: 1.75;
     overflow-wrap: anywhere;
   }
 
-  .docs-content :global(h1),
+  /* Avoid duplicate H1 since the page header renders the canonical H1 */
+  .docs-content :global(h1:first-child) {
+    display: none;
+  }
+
   .docs-content :global(h2),
   .docs-content :global(h3),
   .docs-content :global(h4) {
-    color: #fff;
+    color: #f4f4f5;
+    font-weight: 600;
     line-height: 1.3;
-    letter-spacing: -0.025em;
-    scroll-margin-top: 100px;
-  }
-
-  .docs-content :global(h1) {
-    font-size: 2rem;
-    margin: 3rem 0 1.25rem;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 120px;
   }
 
   .docs-content :global(h2) {
-    font-size: 1.65rem;
-    margin: 3rem 0 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid #27272a;
+    font-size: 1.5rem;
+    margin: 48px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .docs-content :global(h3) {
-    font-size: 1.2rem;
-    margin: 2rem 0 0.75rem;
+    font-size: 1.125rem;
+    margin: 32px 0 12px;
   }
 
   .docs-content :global(p) {
-    margin: 1rem 0;
+    margin: 16px 0;
   }
 
   .docs-content :global(a) {
-    color: #a78bfa;
+    color: #c4b5fd;
     text-decoration: underline;
     text-underline-offset: 3px;
+    transition: color 0.15s ease;
   }
 
   .docs-content :global(a:hover) {
-    color: #c4b5fd;
+    color: #ede9fe;
   }
 
   .docs-content :global(ul),
   .docs-content :global(ol) {
-    padding-left: 1.5rem;
-    margin: 1rem 0;
+    padding-left: 24px;
+    margin: 16px 0;
   }
 
   .docs-content :global(li) {
-    margin: 0.4rem 0;
-    padding-left: 0.25rem;
+    margin: 8px 0;
+    padding-left: 4px;
   }
 
   .docs-content :global(strong) {
-    color: #fff;
+    color: #f4f4f5;
     font-weight: 600;
   }
 
   .docs-content :global(code) {
-    padding: 0.2rem 0.4rem;
-    border: 1px solid #27272a;
-    border-radius: 4px;
-    background: #18181b;
+    padding: 2px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    background: #14151b;
     color: #c4b5fd;
-    font-size: 0.88em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.85em;
   }
 
   .docs-content :global(pre) {
-    margin: 1.5rem 0;
-    padding: 1.25rem;
+    margin: 20px 0;
+    padding: 16px 20px;
     overflow-x: auto;
-    border: 1px solid #27272a;
-    border-radius: 10px;
-    background: #101012;
-    line-height: 1.7;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0f1014;
+    line-height: 1.65;
   }
 
   .docs-content :global(pre code) {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #d4d4d8;
-    font-size: 0.85rem;
+    color: #e4e4e7;
+    font-size: 0.875rem;
   }
 
   .docs-content :global(blockquote) {
-    margin: 1.5rem 0;
-    padding: 0.75rem 1.25rem;
-    border-left: 2px solid #7d57ef;
-    background: #7d57ef0a;
+    margin: 20px 0;
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: rgba(167, 139, 250, 0.05);
     color: #a1a1aa;
   }
 
- .docs-content :global(hr) {
-  display: none;
-}
+  .docs-content :global(hr) {
+    display: none;
+  }
 
   .docs-content :global(table) {
-    display: block;
     width: 100%;
-    margin: 1.5rem 0;
-    overflow-x: auto;
+    margin: 20px 0;
     border-collapse: collapse;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111217;
   }
 
   .docs-content :global(th),
   .docs-content :global(td) {
-    padding: 0.8rem 1rem;
-    border: 1px solid #27272a;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
     text-align: left;
-    min-width: 120px;
+    vertical-align: top;
+  }
+
+  .docs-content :global(th:last-child),
+  .docs-content :global(td:last-child) {
+    border-right: 0;
+  }
+
+  .docs-content :global(tr:last-child td) {
+    border-bottom: 0;
   }
 
   .docs-content :global(th) {
-    background: #18181b;
-    color: #fff;
+    background: #16171f;
+    color: #f4f4f5;
+    font-weight: 500;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .docs-content :global(th:first-child),
+  .docs-content :global(td:first-child) {
+    min-width: 148px;
+    white-space: nowrap;
   }
 
   @media (max-width: 640px) {
     .docs-page {
-      padding: 3.5rem 1.25rem 5rem;
+      padding: 32px 16px 64px;
     }
 
     .docs-header {
-      margin-bottom: 2rem;
-      padding-bottom: 2rem;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
     }
 
     .docs-content {
-      font-size: 0.9rem;
-    }
-
-    .docs-content :global(h1) {
-      font-size: 1.8rem;
+      font-size: 0.9375rem;
     }
 
     .docs-content :global(h2) {
-      font-size: 1.4rem;
+      font-size: 1.375rem;
+      margin-top: 36px;
     }
 
     .docs-content :global(pre) {
-      padding: 1rem;
+      padding: 16px;
+    }
+
+    .docs-content :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
+
+    .docs-content :global(th:first-child),
+    .docs-content :global(td:first-child) {
+      min-width: 0;
+      white-space: normal;
+    }
+
+    .docs-content :global(table:first-of-type) {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .docs-content :global(table:first-of-type thead) {
+      display: none;
+    }
+
+    .docs-content :global(table:first-of-type tbody) {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .docs-content :global(table:first-of-type tr) {
+      display: block;
+      width: 100%;
+      padding: 4px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: #111217;
+    }
+
+    .docs-content :global(table:first-of-type td) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 12px 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .docs-content :global(table:first-of-type td + td) {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .docs-content :global(table:first-of-type td:nth-child(1)::before) {
+      content: "Integration";
+    }
+
+    .docs-content :global(table:first-of-type td:nth-child(2)::before) {
+      content: "Best for";
+    }
+
+    .docs-content :global(table:first-of-type td:nth-child(3)::before) {
+      content: "Access pattern";
+    }
+
+    .docs-content :global(table:first-of-type td::before) {
+      display: block;
+      margin-bottom: 4px;
+      color: #a78bfa;
+      font-size: 0.75rem;
+      font-weight: 500;
     }
   }
-
-
-/* Mobile: Convert the first comparison table into cards */
-@media (max-width: 640px) {
-  .docs-content :global(table:first-of-type) {
-    display: block;
-    width: 100%;
-    border: 0;
-    overflow: visible;
-  }
-
-  .docs-content :global(table:first-of-type thead) {
-    display: none;
-  }
-
-  .docs-content :global(table:first-of-type tbody) {
-    display: grid;
-    gap: 1rem;
-    width: 100%;
-  }
-
-  .docs-content :global(table:first-of-type tr) {
-    display: block;
-    width: 100%;
-    padding: 0.5rem 1rem;
-    border: 1px solid #27272a;
-    border-radius: 10px;
-    background: #101012;
-  }
-
-  .docs-content :global(table:first-of-type td) {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    padding: 0.85rem 0;
-    border: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .docs-content :global(table:first-of-type td + td) {
-    border-top: 1px solid #27272a;
-  }
-
-  .docs-content :global(table:first-of-type td:nth-child(1)::before) {
-    content: "INTEGRATION";
-  }
-
-  .docs-content :global(table:first-of-type td:nth-child(2)::before) {
-    content: "BEST FOR";
-  }
-
-  .docs-content :global(table:first-of-type td:nth-child(3)::before) {
-    content: "ACCESS PATTERN";
-  }
-
-  .docs-content :global(table:first-of-type td::before) {
-    display: block;
-    margin-bottom: 0.45rem;
-    color: #a78bfa;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-  }
-  
-}
-
 </style>

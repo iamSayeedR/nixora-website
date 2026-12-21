@@ -182,6 +182,7 @@ Failure context contains only a bounded selection of gateway-redacted logs and c
 
 ## Support and source
 
-- Website: [nixora.co.in](https://nixora.co.in)
-- CLI releases and source: [nixora-hq/nixora-cli](https://github.com/nixora-hq/nixora-cli)
-- MCP source: [nixora-hq/nixora-mcp](https://github.com/nixora-hq/nixora-mcp)
+- [Nixora Website](https://nixora.co.in)
+- [Nixora CLI releases and source](https://github.com/nixora-hq/nixora-cli)
+- [Hosted MCP endpoint](https://mcp.nixora.co.in/mcp)
+- [Contact Nixora Support](mailto:ceo@nixora.co.in)
