@@ -12,7 +12,7 @@ const benefits = [
   {
     num: "02",
     title: "Hands-on Product Experience",
-    description: "Explore deployment workflows and supported operational capabilities with real projects.",
+    description: "Deploy real projects built with Claude Code, Cursor, Lovable, or any AI coding tool, and explore the operational capabilities around them.",
   },
   {
     num: "03",
@@ -32,51 +32,53 @@ const benefits = [
   {
     num: "06",
     title: "Join the Nixora Community",
-    description: "Become part of a growing community of developers and AI-native builders.",
+    description: "Become part of a growing community of developers and AI-native builders shipping apps and agents built with Claude, Cursor, Lovable, and more.",
   },
 ];
 
-const roadmapGroups = [
+const stackWorkflows = [
   {
-    id: "today",
-    label: "Available Today (Pilot V1)",
-    live: true,
-    summary: "Web Dashboard & MCP Server capabilities live for early pilot builders.",
-    items: [
-      "Org-scoped workloads & GitHub / bundle deploy",
-      "Supported Python & Node.js apps, Vite, Astro, static Next.js & Cloudflare Workers",
-      "Pre-flight checks, release diffs & secret scan",
-      "Production approvals, smoke tests & Lighthouse",
-      "Error-code knowledge base & streamed logs",
-      "MCP tools for deploy, status & diagnostics",
-    ],
+    tools: "Claude Code, Codex, Gemini CLI:",
+    detail: "deploy with the Nixora CLI, or let the agent deploy through MCP.",
   },
   {
-    id: "dev",
-    label: "In Development",
-    live: false,
-    summary: "Actively being built for upcoming early-access releases.",
-    items: [
-      "Nixora CLI workflow",
-      "Credits ledger & referral tracking",
-      "LLM-powered remediation & AI Companion",
-      "SigNoz observability on Web Dashboard",
-      "Multi-service deployment pipelines",
-    ],
+    tools: "Cursor, Windsurf:",
+    detail: "push to GitHub and deploy from the dashboard, or ask the agent in your editor.",
   },
   {
-    id: "later",
-    label: "Coming Later",
-    live: false,
-    summary: "Longer-term direction toward autonomous operations.",
-    items: [
-      "Voice-driven AI operations",
-      "Autonomous troubleshooting & remediation",
-      "Application lifecycle management",
-      "Advanced monitoring & optimization",
-      "AI agent infrastructure & governance",
-    ],
+    tools: "Lovable, Bolt, Replit, v0, Google AI Studio:",
+    detail: "sync or export to GitHub, point Nixora at the repo, get a live URL.",
   },
+];
+
+const readinessStats = [
+  { value: "3 free", label: "successful deployments" },
+  { value: "10 total", label: "including rollbacks" },
+  { value: "150+", label: "early users already on board" },
+];
+
+const availableTodayItems = [
+  { lead: "Nixora CLI workflow, Web Dashboard & MCP Server", detail: "all live today" },
+  { lead: "Deploy from GitHub or source bundles", detail: "Python, Node.js, Vite, Astro & more" },
+  { lead: "HTTPS on every deployment", detail: "no certificates to set up" },
+  { lead: "Failure diagnosis", detail: "the root cause and the fix" },
+  { lead: "Code diagnosis", detail: "flags bugs before you ship" },
+  { lead: "Direct help from the founders", detail: "while you onboard" },
+];
+
+const inDevelopmentItems = [
+  "Credits ledger & referral tracking",
+  "LLM-powered remediation & AI Companion",
+  "SigNoz observability on Web Dashboard",
+  "Multi-service deployment pipelines",
+];
+
+const comingLaterItems = [
+  "Voice-driven AI operations",
+  "Autonomous troubleshooting & remediation",
+  "Application lifecycle management",
+  "Advanced monitoring & optimization",
+  "AI agent infrastructure & governance",
 ];
 
 const creditsPaths = [
@@ -114,7 +116,7 @@ const timelineSteps = [
   {
     step: "03",
     title: "Product Exploration",
-    description: "Experience available Web Dashboard and MCP deployment and diagnostic workflows.",
+    description: "Experience available CLI, Web Dashboard and MCP deployment and diagnostic workflows.",
   },
   {
     step: "04",
@@ -131,7 +133,7 @@ const timelineSteps = [
 const faqs = [
   {
     q: "What is Nixora?",
-    a: "Nixora is building the operational layer for AI-generated software and AI agents. Pilot V1 offers the Web Dashboard and MCP Server in private preview today (with the Nixora CLI in active development), evolving toward an intelligent platform for managing applications and agents throughout their lifecycle.",
+    a: "Nixora is building the control plane for AI-generated software and AI agents. Pilot V1 offers the CLI, Web Dashboard and MCP Server in private preview today, evolving toward an intelligent platform for managing applications and agents throughout their lifecycle.",
   },
   {
     q: "Who can join the Early Access Program?",
@@ -139,15 +141,15 @@ const faqs = [
   },
   {
     q: "Is early access free?",
-    a: earlyAccessConfig.pricingNote,
+    a: "Yes. No credit card required. Your first 3 successful deployments are free, up to 10 total including rollbacks, with full CLI, Web Dashboard, and MCP access during the private developer preview (subject to founder confirmation for later tiers).",
   },
   {
     q: "What features will I get access to?",
-    a: "Pilot V1 includes the Web Dashboard (supported Python and Node.js apps, plus Vite, Astro, static Next.js, and Cloudflare SSR Workers from GitHub or source bundles, pre-flight checks, secret scans, production approvals, smoke tests, Lighthouse, and logs) plus MCP Server tools (list_deployments, get_diagnostic_report, create_deployment). LLM-based remediation and SigNoz integration are in development.",
+    a: "Pilot V1 includes the CLI, the Web Dashboard (supported Python and Node.js apps, plus Vite, Astro, static Next.js, and Cloudflare SSR Workers from GitHub or source bundles, pre flight checks, secret scans, production approvals, Lighthouse, and logs), and MCP Server tools (list_deployments, get_diagnostic_report, create_deployment). LLM-based remediation and SigNoz integration are in development.",
   },
   {
-    q: "How do Nixora Credits and the referral programme work?",
-    a: "Under the proposed Founding Builder Programme, eligible early users receive 20 Nixora Credits after verifying their account, receiving early access, and completing their first successful deployment, plus 10 additional Credits per qualifying referral (up to 5 referrals; 7-day good-standing and anti-abuse checks apply). Credits have no one-month expiry during the initial programme, are non-transferable promotional rewards (not cash, crypto, or AI tokens), and have no fixed currency value. The Credits wallet and referral tracking are being rolled out alongside early access.",
+    q: "How do Nixora Credits and the referral program work?",
+    a: "Under the proposed Founding Builder Program, eligible early users receive 20 Nixora Credits after verifying their account, receiving early access, and completing their first successful deployment, plus 10 additional Credits per qualifying referral (up to 5 referrals; 7-day good-standing and anti-abuse checks apply). Credits have no one-month expiry during the initial program, are non-transferable promotional rewards (not cash, crypto, or AI tokens), and have no fixed currency value. The Credits wallet and referral tracking are being rolled out alongside early access.",
   },
   {
     q: "When will early access begin?",
@@ -163,7 +165,7 @@ const faqs = [
   },
   {
     q: "Will all planned features be available immediately?",
-    a: "No. Deployment and failure diagnosis are available today in private preview, while AI Companion improvements, MCP integrations, voice operations, and autonomous lifecycle workflows are in development or on the long-term roadmap.",
+    a: "No. CLI, Web Dashboard, MCP deployment, and failure diagnosis are available today in private preview, while AI Companion, voice operations, and autonomous lifecycle workflows are in development or on the long-term roadmap.",
   },
   {
     q: "Is Nixora ready for production use?",
@@ -205,7 +207,7 @@ const breadcrumbSchema = {
           </h1>
 
           <p class="ea-hero-lead">
-            Get early access to Nixora, the operational layer for AI-generated software and AI agents. Experience a simpler way to deploy, manage, troubleshoot, and operate software.
+            Get early access to Nixora, the control plane for AI-generated software, apps, and agents. Experience a simpler way to deploy, manage, troubleshoot, and operate software and agents.
           </p>
 
           <p class="ea-hero-sub">
@@ -214,19 +216,23 @@ const breadcrumbSchema = {
 
           <div class="ea-hero-actions">
             <a href="#early-access-register" class="shiny-cta" data-ea-cta="hero">
-              <span>Join the Early Access Program</span>
+              <span>Get Free Early Access</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
                 <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
               </svg>
             </a>
           </div>
 
+          <p class="ea-hero-offer-line">
+            3 free deployments · No credit card required · No Dockerfile
+          </p>
+
           <div class="ea-status-strip">
-            <span><i class="dot-live" aria-hidden="true"></i> Available today: Web Dashboard &amp; MCP</span>
+            <span><i class="dot-live" aria-hidden="true"></i> Available today: CLI, Web Dashboard &amp; MCP, free during early access</span>
+            <span class="strip-sep" aria-hidden="true">·</span>
+            <span>Launching on {earlyAccessConfig.tentativeLaunchDate}</span>
             <span class="strip-sep" aria-hidden="true">·</span>
             <span>Limited cohort slots</span>
-            <span class="strip-sep" aria-hidden="true">·</span>
-            <span>{earlyAccessConfig.tentativeLaunchDate}</span>
           </div>
         </div>
 
@@ -238,6 +244,38 @@ const breadcrumbSchema = {
             </p>
           </div>
           <EarlyAccess />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Works With Your Stack -->
+    <section class="ea-section">
+      <div class="ea-container">
+        <div class="ea-panel stack-panel">
+          <div class="stack-header">
+            <div class="ea-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>Works with your stack</span>
+            </div>
+            <h2 class="ea-h2">Deploy a Claude Code, Cursor or Lovable app free</h2>
+            <p class="ea-body">
+              Nixora doesn't care which tool wrote your AI-built app or agent.
+            </p>
+          </div>
+
+          <ul class="stack-list">
+            {
+              stackWorkflows.map((item) => (
+                <li>
+                  <strong>{item.tools}</strong> <span>{item.detail}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <p class="stack-supported">
+            <strong>Supported today:</strong> Python and Node.js apps, Vite, Astro, static Next.js and Cloudflare SSR Workers.
+          </p>
         </div>
       </div>
     </section>
@@ -267,7 +305,7 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <!-- Section 4: What Will You Get Access To? (Unified 3-Column Readiness Board) -->
+    <!-- Section 4: What Will You Get Access To? (Product Readiness) -->
     <section class="ea-section">
       <div class="ea-container">
         <div class="section-header">
@@ -277,43 +315,81 @@ const breadcrumbSchema = {
           </div>
           <h2 class="ea-h2">Explore What Nixora Is Building</h2>
           <p class="ea-subtitle">
-            Clear separation between what is live today, what is actively in development, and our long-term roadmap.
+            The roadmap sits to the side. What you get today is the focus.
           </p>
         </div>
 
-        <div class="readiness-board">
+        <div class="readiness-stats-bar">
           {
-            roadmapGroups.map((group) => (
-              <div class={`readiness-col ${group.live ? "is-live-col" : ""}`}>
-                <div class="readiness-head">
-                  <span class={`status-dot ${group.live ? "is-live" : ""}`} aria-hidden="true"></span>
-                  <span class="readiness-label">{group.label}</span>
-                </div>
-                <p class="rd-summary">{group.summary}</p>
-                <ul class="readiness-list">
-                  {group.items.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
+            readinessStats.map((stat) => (
+              <div class="readiness-stat-cell">
+                <strong class="readiness-stat-val">{stat.value}</strong>
+                <span class="readiness-stat-lbl">{stat.label}</span>
               </div>
             ))
           }
         </div>
+        <p class="readiness-stats-note">No credit card required to join.</p>
+
+        <div class="readiness-split">
+          <div class="readiness-live-card">
+            <div class="readiness-head">
+              <span class="status-dot is-live" aria-hidden="true"></span>
+              <span class="readiness-label">Available Today (Pilot V1)</span>
+            </div>
+            <p class="rd-summary">
+              Available Today (Pilot V1) / CLI, Web Dashboard &amp; MCP Server are live and free for early pilot builders.
+            </p>
+            <ul class="readiness-check-list">
+              {
+                availableTodayItems.map((item) => (
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>
+                      <strong>{item.lead}:</strong> {item.detail}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="readiness-live-footer">
+              Free during the private developer preview. We'll tell you about pricing before it ever applies to you.
+            </p>
+          </div>
+
+          <div class="readiness-side-col">
+            <div class="readiness-side-card">
+              <div class="readiness-side-title">In development</div>
+              <ul class="readiness-list">
+                {inDevelopmentItems.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+
+            <div class="readiness-side-card">
+              <div class="readiness-side-title">Coming later</div>
+              <ul class="readiness-list">
+                {comingLaterItems.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 4B: Founding Builder Credits & Referral Programme -->
-    <section id="credits-programme" class="ea-section">
+    <!-- Section 4B: Founding Builder Credits & Referral Program -->
+    <section id="credits-program" class="ea-section">
       <div class="ea-container">
         <div class="ea-panel credits-split">
           <div class="credits-copy">
             <div class="ea-kicker">
               <span class="kicker-dot" aria-hidden="true"></span>
-              <span>Founding Builder Programme · Proposed rollout</span>
+              <span>Founding Builder Program · Proposed rollout</span>
             </div>
             <h2 class="ea-h2">Earn Nixora Credits for Early Participation &amp; Referrals</h2>
             <p class="ea-body">
-              Join early, complete your first deployment, and invite fellow builders. Founding participants earn credits with no one-month expiry and may receive additional launch-phase benefits.
+              Join early, deploy your first AI-generated app, and invite fellow builders. Founding participants earn credits with no one-month expiry and may receive additional launch-phase benefits.
             </p>
 
             <ul class="credits-rules">
@@ -430,14 +506,23 @@ const breadcrumbSchema = {
     <section class="ea-section ea-final">
       <div class="ea-container">
         <div class="ea-final-card">
-          <h2 class="ea-h2">Help Shape the Future of AI Software Operations</h2>
+          <div class="ea-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>Already building something real?</span>
+          </div>
+          <h2 class="ea-h2">Skip the form. Let's talk.</h2>
           <p class="ea-subtitle">
-            Join the Nixora Early Access Program and become part of the next generation of intelligent software infrastructure.
+            We're opening a few spots for founders building real AI products. Share what you're building and the challenges behind it. We'll explore how Nixora can help simplify your workflow and how you can help shape what we build next.
           </p>
-          <a href="#early-access-register" class="shiny-cta" data-ea-cta="final">
-            <span>Get Early Access</span>
+          <a
+            href="https://calendly.com/ceo-nixora/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shiny-cta"
+          >
+            <span>Talk to Founders</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
-              <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
             </svg>
           </a>
         </div>
@@ -687,6 +772,54 @@ const breadcrumbSchema = {
     justify-content: flex-start;
   }
 
+  .ea-hero-offer-line {
+    margin: 0.75rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+
+  .stack-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .stack-header .ea-h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .stack-list {
+    list-style: disc;
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: #cbd5e1;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .stack-list strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  .stack-supported {
+    margin: 0.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #94a3b8;
+  }
+
+  .stack-supported strong {
+    color: #c4b5fd;
+    font-weight: 500;
+  }
+
   .cta-icon {
     width: 1rem;
     height: 1rem;
@@ -914,32 +1047,122 @@ const breadcrumbSchema = {
     margin: 0;
   }
 
-  /* Clean 3-Column Readiness Board */
-  .readiness-board {
+  /* Product Readiness Stats + Asymmetric Split */
+  .readiness-stats-bar {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     background: #0d0f14;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.25);
     border-radius: 14px;
     overflow: hidden;
   }
 
-  .readiness-col {
-    padding: 1.5rem;
+  .readiness-stat-cell {
+    padding: 1.25rem 1.5rem;
     border-right: 1px solid rgba(255, 255, 255, 0.06);
-    transition: background-color 0.2s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
-  .readiness-col:hover {
-    background: rgba(255, 255, 255, 0.015);
-  }
-
-  .readiness-col.is-live-col {
-    background: rgba(74, 222, 128, 0.02);
-  }
-
-  .readiness-col:last-child {
+  .readiness-stat-cell:last-child {
     border-right: none;
+  }
+
+  .readiness-stat-val {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .readiness-stat-lbl {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .readiness-stats-note {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: #94a3b8;
+    margin: 0.75rem 0 1.5rem;
+  }
+
+  .readiness-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .readiness-live-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .readiness-check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .readiness-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .readiness-check-list strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  .check-icon {
+    width: 16px;
+    height: 16px;
+    color: #4ade80;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .readiness-live-footer {
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .readiness-side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .readiness-side-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .readiness-side-title {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-bottom: 0.75rem;
   }
 
   .readiness-head {
@@ -1279,16 +1502,17 @@ const breadcrumbSchema = {
   }
 
   @media (max-width: 720px) {
-    .readiness-board {
+    .readiness-stats-bar,
+    .readiness-split {
       grid-template-columns: 1fr;
     }
 
-    .readiness-col {
+    .readiness-stat-cell {
       border-right: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .readiness-col:last-child {
+    .readiness-stat-cell:last-child {
       border-bottom: none;
     }
 
@@ -1323,13 +1547,11 @@ const breadcrumbSchema = {
     }
 
     .benefits-board,
-    .readiness-board,
     .timeline-steps {
       grid-template-columns: 1fr;
     }
 
-    .benefit-cell,
-    .readiness-col {
+    .benefit-cell {
       border-right: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }

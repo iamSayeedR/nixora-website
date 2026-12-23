@@ -1,5 +1,5 @@
 export const earlyAccessConfig = {
-  tentativeLaunchDate: "Launch date to be announced.",
+  tentativeLaunchDate: "December 28, 2026",
   programStatus: "Private developer preview",
   pricingNote: "Free during private developer preview (subject to founder confirmation for later tiers).",
   launchBanner: {
