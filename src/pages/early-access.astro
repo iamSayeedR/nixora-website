@@ -337,9 +337,6 @@ const breadcrumbSchema = {
               <span class="status-dot is-live" aria-hidden="true"></span>
               <span class="readiness-label">Available Today (Pilot V1)</span>
             </div>
-            <p class="rd-summary">
-              Available Today (Pilot V1) / CLI, Web Dashboard &amp; MCP Server are live and free for early pilot builders.
-            </p>
             <ul class="readiness-check-list">
               {
                 availableTodayItems.map((item) => (
@@ -782,17 +779,31 @@ const breadcrumbSchema = {
   .stack-panel {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 1.25rem;
   }
 
-  .stack-header .ea-h2 {
-    margin-bottom: 0.5rem;
+  .stack-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .stack-header .ea-kicker,
+  .stack-header .ea-h2,
+  .stack-header .ea-body {
+    margin: 0;
   }
 
   .stack-list {
     list-style: disc;
-    margin: 0;
+    margin: 0 auto;
     padding-left: 1.25rem;
+    max-width: 660px;
+    text-align: left;
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
@@ -807,12 +818,14 @@ const breadcrumbSchema = {
   }
 
   .stack-supported {
+    width: 100%;
     margin: 0.25rem 0 0;
     padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     font-size: 0.875rem;
     line-height: 1.6;
     color: #94a3b8;
+    text-align: center;
   }
 
   .stack-supported strong {
@@ -1101,7 +1114,7 @@ const breadcrumbSchema = {
     background: #0d0f14;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
-    padding: 1.75rem;
+    padding: 24px;
     display: flex;
     flex-direction: column;
   }
@@ -1155,30 +1168,23 @@ const breadcrumbSchema = {
     background: #0d0f14;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
-    padding: 1.35rem 1.5rem;
+    padding: 20px 24px;
   }
 
   .readiness-side-title {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
-    color: #94a3b8;
-    margin-bottom: 0.75rem;
+    color: #e2e8f0;
+    margin-bottom: 12px;
   }
 
   .readiness-head {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding-bottom: 0.75rem;
-    margin-bottom: 0.75rem;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .rd-summary {
-    font-size: 0.84rem;
-    line-height: 1.55;
-    color: #94a3b8;
-    margin: 0 0 1rem;
   }
 
   /* Founding Builder Credits & Referral Split */
@@ -1440,14 +1446,19 @@ const breadcrumbSchema = {
   .faq-q {
     list-style: none;
     cursor: pointer;
-    padding: 1.1rem 1.35rem;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    font-size: 0.96rem;
+    gap: 16px;
+    font-size: 0.9375rem;
     font-weight: 500;
     color: #f8fafc;
+  }
+
+  .faq-q:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: -2px;
   }
 
   .faq-q::-webkit-details-marker {
@@ -1487,7 +1498,14 @@ const breadcrumbSchema = {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 1.25rem;
+  }
+
+  .ea-final-card .ea-kicker,
+  .ea-final-card .ea-h2,
+  .ea-final-card .ea-subtitle,
+  .ea-final-card .shiny-cta {
+    margin: 0;
   }
 
   .ea-final-card .ea-subtitle {

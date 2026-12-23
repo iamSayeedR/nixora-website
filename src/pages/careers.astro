@@ -1,16 +1,243 @@
 ---
 import InnerLayout from "../layouts/InnerLayout.astro";
 
+interface ResponsibilityGroup {
+  heading?: string;
+  items: string[];
+}
+
 interface OpenRole {
+  id: string;
+  number: string;
   title: string;
   team: string;
   location: string;
-  type: string;
-  href: string;
+  duration: string;
+  compensation: string;
+  summary: string;
+  aboutRole?: string;
+  conversion?: string;
+  reporting?: string;
+  certificate?: string;
+  responsibilitiesTitle: string;
+  responsibilityGroups: ResponsibilityGroup[];
+  lookingFor: string[];
+  lookingForNote?: string;
+  niceToHaveTitle?: string;
+  niceToHave?: string[];
+  gainTitle?: string;
+  whatYouWillGain?: string[];
+  whoShouldApply?: string[];
+  applySubject: string;
 }
 
-// Add roles here when positions open; they will render automatically below.
-const openRoles: OpenRole[] = [];
+const openRoles: OpenRole[] = [
+  {
+    id: "creative-visual-design-intern",
+    number: "01",
+    title: "Creative & Visual Design Intern",
+    team: "Marketing & Design",
+    location: "Remote (Work From Home)",
+    duration: "6 Months",
+    compensation: "Unpaid",
+    conversion: "Opportunity to convert into a full-time role based on performance and results",
+    summary:
+      "You own everything Nixora looks like. Graphics, carousels, reels and blog visuals, produced largely with AI tools you already know how to drive.",
+    responsibilitiesTitle: "What you will do",
+    responsibilityGroups: [
+      {
+        items: [
+          "Design graphics and carousels for LinkedIn, X and Instagram",
+          "Create visuals, diagrams and illustrations for the blog and website",
+          "Produce reels using AI video tools, from concept to final cut",
+          "Generate AI videos and visuals independently, using tools of your own choice",
+          "Maintain brand colors, fonts and a consistent visual identity across every asset",
+          "Build and maintain a reusable template library so output stays fast",
+          "Turn written content (articles, posts, product notes) into visual formats",
+          "Take on any other creative or visual design work the team needs as we grow",
+        ],
+      },
+    ],
+    lookingFor: [
+      "Hands-on fluency with AI image and video generation; you own or can access the tools you work in, as we do not provide them yet",
+      "Working knowledge of a design tool such as Figma, Canva or the Adobe suite",
+      "Video editing ability, including captions, pacing and sound",
+      "An eye for type, spacing and color, and the discipline to stay inside a brand system",
+      "Able to take a written brief and return a visual without heavy direction",
+    ],
+    niceToHaveTitle: "Nice to have",
+    niceToHave: [
+      "Any portfolio at all. Graphics, reels or designs you made for yourself, for a college club or purely out of interest all count as samples",
+      "Motion graphics or animation",
+      "Experience designing for a B2B or developer audience",
+    ],
+    applySubject: "Application for Creative & Visual Design Intern",
+  },
+  {
+    id: "community-engagement-intern",
+    number: "02",
+    title: "Community & Engagement Intern",
+    team: "Marketing & Community",
+    location: "Remote (Work From Home)",
+    duration: "6 Months",
+    compensation: "Unpaid",
+    conversion: "Opportunity to convert into a full-time role based on performance and results",
+    summary:
+      "You are Nixora's voice in the places where people actually talk. You post across every platform and you reply to everyone who answers.",
+    responsibilitiesTitle: "What you will do",
+    responsibilityGroups: [
+      {
+        items: [
+          "Post daily on LinkedIn, X and Instagram, and on any other platform we run",
+          "Reply to comments, DMs and mentions across all platforms, in Nixora's voice",
+          "Build and run Nixora's presence on Reddit, Discord, Quora, Indie Hackers and other relevant community platforms",
+          "Find conversations where Nixora genuinely belongs and join them without sounding like an ad",
+          "Track which engagement converts into signups and real conversations, and report it weekly",
+        ],
+      },
+    ],
+    lookingFor: [
+      "Real activity in online communities; your own accounts count as evidence",
+      "Able to write a reply that sounds like a person while staying true to the brand's tone and voice",
+      "Enough product fluency to answer a technical question or know when to escalate it",
+      "Comfortable being present daily; community work is consistency, not campaigns",
+      "Judgment about tone; Reddit and Discord punish anything that reads like marketing",
+    ],
+    niceToHaveTitle: "Nice to have",
+    niceToHave: [
+      "Any community building or moderation experience, including communities you ran or helped run yourself",
+    ],
+    applySubject: "Application for Community & Engagement Intern",
+  },
+  {
+    id: "content-seo-intern",
+    number: "03",
+    title: "Content & SEO Intern",
+    team: "Marketing & Growth",
+    location: "Remote (Work From Home)",
+    duration: "6 Months",
+    compensation: "Unpaid",
+    conversion: "Opportunity to convert into a full-time role based on performance and results",
+    summary:
+      "You write what brings people to Nixora and what keeps them reading. Blog articles, website copy, and the founding-member story told on LinkedIn and X.",
+    responsibilitiesTitle: "What you will do",
+    responsibilityGroups: [
+      {
+        items: [
+          "Write blog articles and keep website copy current and accurate",
+          "Create founding-member content for LinkedIn and X: you decide the angle and the format, as long as it earns attention",
+          "Run keyword research and apply on-page SEO to everything you publish",
+          "Take a long-form article and decide what else it should become: posts, threads, scripts, carousel copy",
+          "Work closely with the Creative and Visual Design Intern, pairing your writing with their visuals to build posts for social media and other platforms",
+          "Write case studies and customer-facing pieces",
+        ],
+      },
+    ],
+    lookingFor: [
+      "Writing samples; a blog, a newsletter or a well-read X account all count",
+      "Strong text-first instincts, because LinkedIn and X are won on words, not visuals",
+      "Working knowledge of SEO fundamentals: keywords, search intent, structure, internal linking",
+      "Able to look at one article and see five things to make from it",
+      "Able to grasp a technical product and explain it simply",
+    ],
+    niceToHaveTitle: "Nice to have",
+    niceToHave: [
+      "Experience writing for an IT, SaaS or otherwise technical product or field",
+      "SEO familiarity, a certification, or a genuine interest in learning SEO properly",
+      "Familiarity with an SEO tool such as Ahrefs, Semrush or Google Search Console",
+    ],
+    applySubject: "Application for Content & SEO Intern",
+  },
+  {
+    id: "founders-office-intern",
+    number: "04",
+    title: "Founder's Office Intern",
+    team: "Founder's Office",
+    location: "Remote (Work From Home)",
+    duration: "6 Months",
+    compensation: "Unpaid Internship",
+    reporting: "Directly to the Founder",
+    certificate: "Provided upon successful completion",
+    summary:
+      "Work directly with the founder on strategic decision-making, business operations, market research, partnerships, growth initiatives and startup execution.",
+    aboutRole:
+      "This is not a conventional administrative internship. You will get exposure to strategic decision-making, business operations, market research, partnerships, growth initiatives and startup execution. You will work on real business challenges and take ownership of projects that directly contribute to the company's progress.",
+    responsibilitiesTitle: "Key responsibilities",
+    responsibilityGroups: [
+      {
+        heading: "1. Strategic Research and Analysis",
+        items: [
+          "Conduct market, industry and competitor research",
+          "Identify emerging opportunities in AI, software infrastructure and AI agents",
+          "Prepare research reports and strategic recommendations",
+          "Assist in evaluating new business opportunities",
+        ],
+      },
+      {
+        heading: "2. Business Operations",
+        items: [
+          "Support the founder in managing business operations and internal initiatives",
+          "Coordinate with different teams and track project progress",
+          "Help establish and improve internal processes",
+          "Maintain execution timelines and follow up on deliverables",
+        ],
+      },
+      {
+        heading: "3. Founder Support and Strategic Initiatives",
+        items: [
+          "Work closely with the founder on high-priority projects",
+          "Assist in preparing presentations, reports and business documents",
+          "Research strategic decisions and provide actionable insights",
+          "Help translate business discussions into execution plans",
+        ],
+      },
+      {
+        heading: "4. Growth and Business Development",
+        items: [
+          "Research potential customers, partners and strategic opportunities",
+          "Support outreach and partnership initiatives",
+          "Assist with business development and growth strategies",
+          "Explore opportunities for expanding Nixora's reach",
+        ],
+      },
+      {
+        heading: "5. Project Management and Execution",
+        items: [
+          "Take ownership of assigned projects",
+          "Coordinate with internal team members",
+          "Track milestones and ensure timely execution",
+          "Identify bottlenecks and proactively suggest solutions",
+        ],
+      },
+    ],
+    lookingFor: [
+      "Strong analytical and problem-solving abilities",
+      "Excellent written and verbal communication skills",
+      "Strong research and organizational skills",
+      "Proactive mindset with a high sense of ownership",
+      "Ability to work independently in a remote environment",
+      "Interest in startups, entrepreneurship, AI and technology",
+      "Ability to adapt quickly and work in an ambiguous environment",
+      "Willingness to take responsibility and execute ideas",
+    ],
+    lookingForNote: "We value initiative, ownership and execution more than academic qualifications.",
+    gainTitle: "What you will gain",
+    whatYouWillGain: [
+      "Direct exposure to working with the founder",
+      "First-hand experience of building an early-stage AI startup",
+      "Understanding of startup strategy, operations and business development",
+      "Exposure to fundraising, partnerships and strategic decision-making",
+      "Opportunity to work on real business challenges",
+      "Experience collaborating with a remote startup team",
+      "Internship completion certificate, subject to successful completion",
+    ],
+    whoShouldApply: [
+      "Students, recent graduates and aspiring entrepreneurs who want to understand how startups are built from the ground up.",
+      "If you are someone who takes initiative, enjoys solving problems and wants to be involved in meaningful work beyond a conventional internship, we would love to hear from you.",
+    ],
+    applySubject: "Application for Founder's Office Intern",
+  },
+];
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -33,10 +260,10 @@ const breadcrumbSchema = {
 ---
 
 <InnerLayout
-  title="Nixora Careers | Open Roles & Team Updates"
-  description="Explore career opportunities at Nixora. Check current openings or learn where future roles will be posted as we build the operational layer for AI software and agents."
-  ogTitle="Careers at Nixora"
-  ogDescription="See current openings at Nixora. Future roles will be listed here as we grow."
+  title="Nixora Careers | Open Internship Roles & Team Updates"
+  description="Explore open internship roles at Nixora across Creative & Visual Design, Community & Engagement, Content & SEO, and the Founder's Office."
+  ogTitle="Careers at Nixora | Open Internship Roles"
+  ogDescription="Apply for open remote internship roles at Nixora in Creative & Visual Design, Community & Engagement, Content & SEO, and Founder's Office."
   jsonLd={breadcrumbSchema}
 >
   <div class="careers-page">
@@ -49,7 +276,7 @@ const breadcrumbSchema = {
       <h1 class="careers-title">Join Nixora</h1>
 
       <p class="careers-subtitle">
-        We're building the operational layer for AI-generated software and AI agents. Whenever new positions open, they will be posted directly on this page.
+        Nixora is building the operational layer and control plane for AI-generated software and AI agents. Build with us, learn by doing, and take ownership across our open remote internship roles.
       </p>
     </section>
 
@@ -59,33 +286,164 @@ const breadcrumbSchema = {
         <span class="openings-count">{openRoles.length} open</span>
       </div>
 
-      {
-        openRoles.length > 0 ? (
-          <div class="roles-list">
-            {openRoles.map((role) => (
-              <a href={role.href} class="role-row">
-                <div class="role-main">
-                  <span class="role-title">{role.title}</span>
-                  <span class="role-meta">
-                    {role.team} · {role.location} · {role.type}
-                  </span>
+      <div class="roles-list">
+        {
+          openRoles.map((role) => (
+            <details class="role-card" id={role.id}>
+              <summary class="role-summary">
+                <div class="role-summary-grid">
+                  <span class="role-number">{role.number}</span>
+                  <div class="role-main">
+                    <h3 class="role-title">{role.title}</h3>
+                    <p class="role-excerpt">{role.summary}</p>
+                    <div class="role-meta">
+                      <span>{role.team}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{role.location}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{role.duration}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{role.compensation}</span>
+                    </div>
+                  </div>
                 </div>
-                <span class="role-action" aria-hidden="true">View →</span>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div class="empty-roles-panel">
-            <p class="empty-roles-title">No open positions right now</p>
-            <p class="empty-roles-desc">
-              We don't have any active openings at the moment. As Nixora grows, new roles will appear here first.
-            </p>
-            <div class="empty-roles-actions">
-              <a href="/about/" class="careers-link-btn">Learn about Nixora</a>
-            </div>
-          </div>
-        )
-      }
+                <span class="role-toggle" aria-hidden="true">
+                  <span class="toggle-closed">View role</span>
+                  <span class="toggle-open">Close</span>
+                </span>
+              </summary>
+
+              <div class="role-body">
+                <div class="role-facts">
+                  <div class="fact-item">
+                    <span class="fact-label">Duration</span>
+                    <span class="fact-value">{role.duration}</span>
+                  </div>
+                  <div class="fact-item">
+                    <span class="fact-label">Work mode</span>
+                    <span class="fact-value">{role.location}</span>
+                  </div>
+                  <div class="fact-item">
+                    <span class="fact-label">Compensation</span>
+                    <span class="fact-value">{role.compensation}</span>
+                  </div>
+                  {role.conversion && (
+                    <div class="fact-item fact-item-wide">
+                      <span class="fact-label">Conversion</span>
+                      <span class="fact-value">{role.conversion}</span>
+                    </div>
+                  )}
+                  {role.reporting && (
+                    <div class="fact-item">
+                      <span class="fact-label">Reporting</span>
+                      <span class="fact-value">{role.reporting}</span>
+                    </div>
+                  )}
+                  {role.certificate && (
+                    <div class="fact-item">
+                      <span class="fact-label">Certificate</span>
+                      <span class="fact-value">{role.certificate}</span>
+                    </div>
+                  )}
+                </div>
+
+                {role.aboutRole && (
+                  <div class="role-section">
+                    <h4 class="role-section-title">About the role</h4>
+                    <p class="role-text">{role.aboutRole}</p>
+                  </div>
+                )}
+
+                <div class="role-section">
+                  <h4 class="role-section-title">{role.responsibilitiesTitle}</h4>
+                  <div class="role-groups">
+                    {role.responsibilityGroups.map((group) => (
+                      <div class="role-group">
+                        {group.heading && <h5 class="role-group-title">{group.heading}</h5>}
+                        <ul class="role-bullets">
+                          {group.items.map((item) => (
+                            <li>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="role-section">
+                  <h4 class="role-section-title">What we are looking for</h4>
+                  <ul class="role-bullets">
+                    {role.lookingFor.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  {role.lookingForNote && <p class="role-note">{role.lookingForNote}</p>}
+                </div>
+
+                {role.niceToHave && role.niceToHave.length > 0 && (
+                  <div class="role-section">
+                    <h4 class="role-section-title">{role.niceToHaveTitle || "Nice to have"}</h4>
+                    <ul class="role-bullets">
+                      {role.niceToHave.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {role.whatYouWillGain && role.whatYouWillGain.length > 0 && (
+                  <div class="role-section">
+                    <h4 class="role-section-title">{role.gainTitle || "What you will gain"}</h4>
+                    <ul class="role-bullets">
+                      {role.whatYouWillGain.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {role.whoShouldApply && role.whoShouldApply.length > 0 && (
+                  <div class="role-section">
+                    <h4 class="role-section-title">Who should apply</h4>
+                    {role.whoShouldApply.map((para) => (
+                      <p class="role-text">{para}</p>
+                    ))}
+                  </div>
+                )}
+
+                <div class="role-apply-bar">
+                  <div class="role-apply-info">
+                    <span class="apply-label">How to apply</span>
+                    <p class="apply-desc">
+                      Send your resume, relevant samples (if any), and a brief introduction. Use subject: {role.applySubject}.
+                    </p>
+                  </div>
+                  <a
+                    href={`mailto:team@nixora.co.in?subject=${encodeURIComponent(role.applySubject)}`}
+                    class="careers-link-btn"
+                  >
+                    Email team@nixora.co.in
+                  </a>
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="careers-footer-card" aria-labelledby="how-to-apply-heading">
+      <div class="footer-card-copy">
+        <h2 id="how-to-apply-heading" class="footer-card-title">Ready to apply?</h2>
+        <p class="footer-card-desc">
+          Share your resume along with a brief introduction explaining why you want to join Nixora. Include the role title in your email subject.
+        </p>
+      </div>
+      <div class="footer-card-actions">
+        <a href="mailto:team@nixora.co.in?subject=Internship%20Application%20-%20Nixora" class="careers-link-btn">
+          Email team@nixora.co.in
+        </a>
+      </div>
     </section>
   </div>
 </InnerLayout>
@@ -95,10 +453,10 @@ const breadcrumbSchema = {
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
-    padding: 4rem 1.5rem 5rem;
+    padding: 64px 24px 80px;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 40px;
     box-sizing: border-box;
   }
 
@@ -107,18 +465,18 @@ const breadcrumbSchema = {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1rem;
+    gap: 16px;
   }
 
   .careers-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.85rem;
+    gap: 8px;
+    padding: 4px 12px;
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.8125rem;
+    font-size: 13px;
     color: #cbd5e1;
   }
 
@@ -131,17 +489,17 @@ const breadcrumbSchema = {
 
   .careers-title {
     margin: 0;
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(32px, 4vw, 48px);
     font-weight: 500;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     line-height: 1.12;
     color: #f8fafc;
   }
 
   .careers-subtitle {
     margin: 0;
-    max-width: 620px;
-    font-size: 1rem;
+    max-width: 640px;
+    font-size: 16px;
     line-height: 1.65;
     color: #94a3b8;
   }
@@ -149,151 +507,365 @@ const breadcrumbSchema = {
   .careers-openings {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 16px;
   }
 
   .openings-header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 0.75rem;
+    gap: 16px;
+    padding-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .openings-heading {
     margin: 0;
-    font-size: 1.125rem;
+    font-size: 18px;
     font-weight: 500;
     color: #f8fafc;
   }
 
   .openings-count {
-    font-size: 0.8125rem;
+    font-size: 13px;
     font-variant-numeric: tabular-nums;
     color: #94a3b8;
   }
 
-  .empty-roles-panel {
-    background: #0d0f14;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 2rem;
+  .roles-list {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 12px;
   }
 
-  .empty-roles-title {
+  .role-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 150ms ease-out;
+  }
+
+  .role-card[open] {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .role-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    transition: background-color 150ms ease-out;
+  }
+
+  .role-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .role-summary:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .role-summary:focus-visible,
+  .careers-link-btn:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  .role-summary-grid {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+  }
+
+  .role-number {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #64748b;
+    padding-top: 2px;
+  }
+
+  .role-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .role-title {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #f8fafc;
+  }
+
+  .role-excerpt {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #94a3b8;
+    max-width: 66ch;
+  }
+
+  .role-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: #64748b;
+  }
+
+  .role-toggle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #cbd5e1;
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+    transition: border-color 150ms ease-out, color 150ms ease-out;
+  }
+
+  .role-summary:hover .role-toggle {
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+  }
+
+  .role-card:not([open]) .toggle-open {
+    display: none;
+  }
+
+  .role-card[open] .toggle-closed {
+    display: none;
+  }
+
+  .role-body {
+    padding: 0 24px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .role-facts {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+    gap: 12px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .fact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fact-item-wide {
+    grid-column: 1 / -1;
+  }
+
+  .fact-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .fact-value {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: #e2e8f0;
+    line-height: 1.45;
+  }
+
+  .role-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .role-section-title {
+    margin: 0;
+    font-size: 15px;
     font-weight: 500;
     color: #f8fafc;
   }
 
-  .empty-roles-desc {
+  .role-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .role-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .role-group-title {
     margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e2e8f0;
+  }
+
+  .role-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .role-note {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #94a3b8;
+  }
+
+  .role-bullets {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .role-apply-bar {
+    margin-top: 4px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .role-apply-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 320px;
     max-width: 560px;
-    font-size: 0.9375rem;
+  }
+
+  .apply-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .apply-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #94a3b8;
+  }
+
+  .careers-footer-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 560px;
+  }
+
+  .footer-card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .footer-card-desc {
+    margin: 0;
+    font-size: 14px;
     line-height: 1.6;
     color: #94a3b8;
   }
 
-  .empty-roles-actions {
-    margin-top: 0.75rem;
+  .footer-card-actions {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 16px;
     flex-wrap: wrap;
   }
 
   .careers-link-btn {
     display: inline-flex;
     align-items: center;
-    padding: 0.55rem 1.1rem;
+    padding: 8px 16px;
     border-radius: 8px;
     background: #12151d;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     color: #f8fafc;
-    font-size: 0.875rem;
+    font-size: 14px;
     font-weight: 500;
     text-decoration: none;
     transition: border-color 150ms ease-out, background-color 150ms ease-out;
   }
 
   .careers-link-btn:hover {
-    border-color: rgba(167, 139, 250, 0.45);
+    border-color: rgba(255, 255, 255, 0.24);
     background: #161a24;
-  }
-
-  .careers-link-quiet {
-    font-size: 0.875rem;
-    color: #94a3b8;
-    text-decoration: none;
-    transition: color 150ms ease-out;
-  }
-
-  .careers-link-quiet:hover {
-    color: #c4b5fd;
-  }
-
-  .roles-list {
-    background: #0d0f14;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  .role-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    text-decoration: none;
-    transition: background-color 150ms ease-out;
-  }
-
-  .role-row:last-child {
-    border-bottom: none;
-  }
-
-  .role-row:hover {
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .role-main {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .role-title {
-    font-size: 1rem;
-    font-weight: 500;
-    color: #f8fafc;
-  }
-
-  .role-meta {
-    font-size: 0.8125rem;
-    color: #94a3b8;
-  }
-
-  .role-action {
-    font-size: 0.875rem;
-    color: #c4b5fd;
-    white-space: nowrap;
   }
 
   @media (max-width: 640px) {
     .careers-page {
-      padding: 3rem 1.15rem 4rem;
-      gap: 2.25rem;
+      padding: 48px 20px 64px;
+      gap: 32px;
     }
 
-    .empty-roles-panel {
-      padding: 1.5rem;
+    .role-summary {
+      padding: 16px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .role-summary-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .role-body {
+      padding: 0 16px 20px;
+    }
+
+    .careers-footer-card {
+      padding: 20px;
     }
   }
 </style>
