@@ -1,0 +1,678 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+
+const WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbyeWIZFtU5jqwsV0asQ1PEoNLlSiIKKLxvWsnWWn0DFwzPjrYcRxDB1Z_Ie4dadHN8D/exec";
+---
+
+<InnerLayout
+  title="Unsubscribe | Nixora"
+  description="Manage your Nixora email subscription preferences."
+  ogTitle="Unsubscribe | Nixora"
+  ogDescription="Manage your Nixora email subscription preferences."
+>
+  <section class="unsub-page" aria-labelledby="unsub-heading">
+    <div class="unsub-card">
+      <div class="unsub-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Email preferences</span>
+      </div>
+
+      <h1 id="unsub-heading" class="unsub-title">Manage your subscription</h1>
+
+      <p class="unsub-subtitle" id="unsub-intro">
+        Confirm whether you would like to unsubscribe from Nixora updates.
+      </p>
+
+      <!-- Shown when ?email= is present -->
+      <div id="email-display-box" class="email-display-box" hidden>
+        <span class="email-label">Email address</span>
+        <span id="email-display-value" class="email-value"></span>
+      </div>
+
+      <!-- Shown when ?email= is missing -->
+      <form id="manual-email-form" class="manual-form" novalidate hidden>
+        <label for="manual-email-input" class="field-label">Email address</label>
+        <input
+          id="manual-email-input"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="email-input"
+        />
+        <p id="manual-email-error" class="field-error" hidden>
+          Please enter a valid email address.
+        </p>
+      </form>
+
+      <!-- Status banners -->
+      <div id="status-subscribed" class="status-banner status-info" role="status" hidden>
+        <p>You're still subscribed. Glad to have you with us.</p>
+      </div>
+
+      <div id="status-unsubscribed" class="status-banner status-success" role="status" hidden>
+        <p class="status-title">You have been unsubscribed from Nixora emails.</p>
+        <p class="status-note">
+          If this was a mistake, you can always re-subscribe from our <a href="/early-access/" class="status-link">Early Access</a> page.
+        </p>
+      </div>
+
+      <div id="status-error" class="status-banner status-error" role="alert" hidden>
+        <p>We could not process your request right now. Please try again or email <a href="mailto:team@nixora.co.in" class="status-link">team@nixora.co.in</a>.</p>
+      </div>
+
+      <div class="unsub-actions" id="unsub-actions">
+        <button type="button" id="start-unsub-btn" class="btn-primary">
+          Unsubscribe
+        </button>
+        <a href="/" class="btn-ghost">Back to Nixora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-Step Confirmation Modal -->
+  <div
+    id="unsub-modal-backdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-describedby="modal-desc"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-step-tag" id="modal-step-tag">Step 1 of 2</div>
+      <h2 id="modal-title" class="modal-title">Confirm unsubscription</h2>
+      <p id="modal-desc" class="modal-desc">
+        Do you want to remove your email from Nixora updates?
+      </p>
+
+      <div id="modal-target-email" class="modal-email-chip" hidden></div>
+
+      <div id="modal-loading" class="modal-loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Submitting your request...</span>
+      </div>
+
+      <div class="modal-actions" id="modal-actions">
+        <button type="button" id="modal-no-btn" class="btn-secondary">No</button>
+        <button type="button" id="modal-yes-btn" class="btn-danger">Yes</button>
+      </div>
+    </div>
+  </div>
+</InnerLayout>
+
+<script define:vars={{ WEBHOOK_URL }}>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const queryEmail = (params.get("email") || "").trim();
+
+    const emailDisplayBox = document.getElementById("email-display-box");
+    const emailDisplayValue = document.getElementById("email-display-value");
+    const manualForm = document.getElementById("manual-email-form");
+    const manualInput = document.getElementById("manual-email-input");
+    const manualError = document.getElementById("manual-email-error");
+
+    const statusSubscribed = document.getElementById("status-subscribed");
+    const statusUnsubscribed = document.getElementById("status-unsubscribed");
+    const statusError = document.getElementById("status-error");
+    const startBtn = document.getElementById("start-unsub-btn");
+    const unsubActions = document.getElementById("unsub-actions");
+
+    const modalBackdrop = document.getElementById("unsub-modal-backdrop");
+    const modalStepTag = document.getElementById("modal-step-tag");
+    const modalTitle = document.getElementById("modal-title");
+    const modalDesc = document.getElementById("modal-desc");
+    const modalTargetEmail = document.getElementById("modal-target-email");
+    const modalLoading = document.getElementById("modal-loading");
+    const modalActions = document.getElementById("modal-actions");
+    const modalNoBtn = document.getElementById("modal-no-btn");
+    const modalYesBtn = document.getElementById("modal-yes-btn");
+
+    let activeEmail = queryEmail;
+    let currentStep = 1;
+    let isSubmitting = false;
+
+    const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+    const hideAllStatuses = () => {
+      if (statusSubscribed) statusSubscribed.hidden = true;
+      if (statusUnsubscribed) statusUnsubscribed.hidden = true;
+      if (statusError) statusError.hidden = true;
+    };
+
+    const setStep = (step) => {
+      currentStep = step;
+      if (step === 1) {
+        if (modalStepTag) modalStepTag.textContent = "Step 1 of 2";
+        if (modalTitle) modalTitle.textContent = "Confirm unsubscription";
+        if (modalDesc) {
+          modalDesc.textContent = "Do you want to remove your email from Nixora updates?";
+        }
+      } else {
+        if (modalStepTag) modalStepTag.textContent = "Step 2 of 2";
+        if (modalTitle) modalTitle.textContent = "Are you sure?";
+        if (modalDesc) {
+          modalDesc.textContent =
+            "This is the future of Software and agents operations. Are you sure you want to unsubscribe?";
+        }
+      }
+    };
+
+    const openModal = (email) => {
+      activeEmail = email;
+      hideAllStatuses();
+      setStep(1);
+      if (modalTargetEmail) {
+        modalTargetEmail.textContent = email;
+        modalTargetEmail.hidden = false;
+      }
+      if (modalLoading) modalLoading.hidden = true;
+      if (modalActions) modalActions.hidden = false;
+      if (modalNoBtn) modalNoBtn.disabled = false;
+      if (modalYesBtn) modalYesBtn.disabled = false;
+      if (modalBackdrop) {
+        modalBackdrop.hidden = false;
+        modalNoBtn?.focus();
+      }
+    };
+
+    const closeModal = () => {
+      if (modalBackdrop) modalBackdrop.hidden = true;
+    };
+
+    const keepSubscribed = () => {
+      closeModal();
+      hideAllStatuses();
+      if (statusSubscribed) statusSubscribed.hidden = false;
+    };
+
+    const submitUnsubscribe = async () => {
+      if (isSubmitting || !activeEmail) return;
+      isSubmitting = true;
+      if (modalLoading) modalLoading.hidden = false;
+      if (modalNoBtn) modalNoBtn.disabled = true;
+      if (modalYesBtn) modalYesBtn.disabled = true;
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8",
+          },
+          body: JSON.stringify({ email: activeEmail }),
+        });
+
+        closeModal();
+        hideAllStatuses();
+        if (statusUnsubscribed) statusUnsubscribed.hidden = false;
+        if (startBtn) startBtn.hidden = true;
+        if (manualForm) manualForm.hidden = true;
+      } catch (_err) {
+        closeModal();
+        hideAllStatuses();
+        if (statusError) statusError.hidden = false;
+      } finally {
+        isSubmitting = false;
+        if (modalLoading) modalLoading.hidden = true;
+        if (modalNoBtn) modalNoBtn.disabled = false;
+        if (modalYesBtn) modalYesBtn.disabled = false;
+      }
+    };
+
+    // Initialize UI based on URL ?email= parameter
+    if (queryEmail) {
+      if (emailDisplayValue) emailDisplayValue.textContent = queryEmail;
+      if (emailDisplayBox) emailDisplayBox.hidden = false;
+      if (manualForm) manualForm.hidden = true;
+
+      if (isValidEmail(queryEmail)) {
+        openModal(queryEmail);
+      } else if (statusError) {
+        statusError.hidden = false;
+      }
+    } else {
+      if (emailDisplayBox) emailDisplayBox.hidden = true;
+      if (manualForm) manualForm.hidden = false;
+    }
+
+    const resolveEmailAndOpen = () => {
+      if (queryEmail && isValidEmail(queryEmail)) {
+        openModal(queryEmail);
+        return;
+      }
+      const typed = (manualInput?.value || "").trim();
+      if (!isValidEmail(typed)) {
+        if (manualError) manualError.hidden = false;
+        manualInput?.focus();
+        return;
+      }
+      if (manualError) manualError.hidden = true;
+      openModal(typed);
+    };
+
+    startBtn?.addEventListener("click", resolveEmailAndOpen);
+
+    manualForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      resolveEmailAndOpen();
+    });
+
+    manualInput?.addEventListener("input", () => {
+      if (manualError && !manualError.hidden) {
+        manualError.hidden = true;
+      }
+    });
+
+    modalNoBtn?.addEventListener("click", () => {
+      if (isSubmitting) return;
+      keepSubscribed();
+    });
+
+    modalYesBtn?.addEventListener("click", () => {
+      if (isSubmitting) return;
+      if (currentStep === 1) {
+        setStep(2);
+        modalNoBtn?.focus();
+      } else {
+        submitUnsubscribe();
+      }
+    });
+
+    modalBackdrop?.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop && !isSubmitting) {
+        keepSubscribed();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop && !modalBackdrop.hidden && !isSubmitting) {
+        keepSubscribed();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .unsub-page {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 24px 96px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .unsub-card {
+    width: 100%;
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+  }
+
+  .unsub-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .unsub-title {
+    margin: 0;
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .unsub-subtitle {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #94a3b8;
+  }
+
+  .email-display-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .email-display-box[hidden] {
+    display: none;
+  }
+
+  .email-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .email-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+    word-break: break-all;
+  }
+
+  .manual-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .manual-form[hidden] {
+    display: none;
+  }
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+
+  .email-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 150ms ease-out;
+  }
+
+  .email-input::placeholder {
+    color: #64748b;
+  }
+
+  .email-input:focus {
+    outline: none;
+    border-color: #a78bfa;
+  }
+
+  .field-error {
+    margin: 0;
+    font-size: 13px;
+    color: #fca5a5;
+  }
+
+  .field-error[hidden] {
+    display: none;
+  }
+
+  .status-banner {
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .status-banner[hidden] {
+    display: none;
+  }
+
+  .status-banner p {
+    margin: 0;
+  }
+
+  .status-info {
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    color: #e2e8f0;
+  }
+
+  .status-success {
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .status-title {
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .status-note {
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .status-error {
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    color: #fecaca;
+  }
+
+  .status-link {
+    color: #c4b5fd;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .unsub-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out;
+  }
+
+  .btn-primary {
+    background: #f8fafc;
+    color: #0d0f14;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #e2e8f0;
+  }
+
+  .btn-primary[hidden] {
+    display: none;
+  }
+
+  .btn-secondary {
+    background: #12151d;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #161a24;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #b91c1c;
+  }
+
+  .btn-primary:disabled,
+  .btn-secondary:disabled,
+  .btn-danger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    font-size: 14px;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 150ms ease-out;
+  }
+
+  .btn-ghost:hover {
+    color: #f8fafc;
+  }
+
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .btn-danger:focus-visible,
+  .btn-ghost:focus-visible,
+  .status-link:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(5, 6, 10, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .modal-dialog {
+    width: 100%;
+    max-width: 440px;
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .modal-step-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c4b5fd;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #f8fafc;
+  }
+
+  .modal-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .modal-email-chip {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: #94a3b8;
+    word-break: break-all;
+  }
+
+  .modal-email-chip[hidden] {
+    display: none;
+  }
+
+  .modal-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  .modal-loading[hidden] {
+    display: none;
+  }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #a78bfa;
+    animation: unsub-spin 0.7s linear infinite;
+  }
+
+  @keyframes unsub-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .unsub-page {
+      padding: 48px 16px 64px;
+    }
+
+    .unsub-card {
+      padding: 24px;
+    }
+  }
+</style>
