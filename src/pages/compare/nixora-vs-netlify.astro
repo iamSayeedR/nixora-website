@@ -1,0 +1,962 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const pricingRows = [
+  {
+    feature: "Entry price",
+    netlify: "Free $0, Personal $9, Pro $20 a month",
+    nixora: "Free during the private preview",
+  },
+  {
+    feature: "Free allowance",
+    netlify: "300 credits a month, one pool for everything",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
+  },
+  {
+    feature: "One production deploy",
+    netlify: "15 credits, so about 20 a month on the free plan",
+    nixora: "Free during the preview",
+  },
+  {
+    feature: "When it runs out",
+    netlify: "Every project pauses. Visitors hit a \"Site not available\" page",
+    nixora: "Your app stays live",
+  },
+  {
+    feature: "Card to start",
+    netlify: "Not needed on the free plan",
+    nixora: "Not needed",
+  },
+];
+
+const runsRows = [
+  {
+    feature: "Static sites and frontends",
+    netlify: "Yes. The core of the platform",
+    nixora: "Yes. Vite, Astro, static Next.js, Cloudflare SSR Workers",
+  },
+  {
+    feature: "Node.js",
+    netlify: "Functions, or one long-lived server (Early Access until 7 Jan 2027)",
+    nixora: "A containerized service that stays up",
+  },
+  {
+    feature: "Python",
+    netlify: "Build time only. No Python runtime in the docs",
+    nixora: "FastAPI and Flask run as live services",
+  },
+  {
+    feature: "Time limits",
+    netlify: "60s a function. 30s scheduled. 15 min background",
+    nixora: "Services keep running. Request duration has a set limit",
+  },
+  {
+    feature: "WebSockets",
+    netlify: "Yes, on Netlify Server",
+    nixora: "In development",
+  },
+  {
+    feature: "Background jobs",
+    netlify: "Background functions, up to 15 minutes",
+    nixora: "In development",
+  },
+  {
+    feature: "Docker",
+    netlify: "No documented container runtime",
+    nixora: "We containerize your app. You write no Dockerfile",
+  },
+];
+
+const deploysRows = [
+  {
+    feature: "The usual way",
+    netlify: "Connect a Git repo, then push",
+    nixora: "Run nixora deploy, or point us at GitHub",
+  },
+  {
+    feature: "Git hosts",
+    netlify: "GitHub, GitLab, Bitbucket, Azure DevOps",
+    nixora: "GitHub",
+  },
+  {
+    feature: "MCP server",
+    netlify: "Yes",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Agents on the platform",
+    netlify: "Agent Runners run Claude Code, Codex, Grok Build and others inside your project",
+    nixora: "Your agents deploy as workloads. Agent operations come later",
+  },
+  {
+    feature: "Config file",
+    netlify: "netlify.toml",
+    nixora: "None. We detect the runtime",
+  },
+];
+
+const afterShippingRows = [
+  {
+    feature: "A failed deploy",
+    netlify: "\"Why did it fail?\" explains the error, and costs no credits",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Applying the fix",
+    netlify: "\"Fix with agent\" runs an agent and spends credits",
+    nixora: "In development",
+  },
+  {
+    feature: "Before you ship",
+    netlify: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Logs",
+    netlify: "All plans. 1 day free, 7 days on Pro",
+    nixora: "Logs, pre-flight checks, secret scans, Lighthouse",
+  },
+  {
+    feature: "Rollback",
+    netlify: "Free",
+    nixora: "Supported. Counts toward your 10",
+  },
+  {
+    feature: "Many apps at once",
+    netlify: "One dashboard per project",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseNetlify = [
+  "You ship a static site, a single-page app or a Next.js frontend. Netlify has twelve years of polish on exactly that.",
+  "You want a global edge network. Netlify runs 119+ points of presence. We make no edge claim.",
+  "You want Postgres, blob storage, an image CDN and forms from one vendor.",
+  "Your backend is Node.js and fits in a function, or in the single long-lived server Netlify allows per project.",
+  "You need audit logs, an uptime SLA or compliance paperwork today. Netlify sells those. We are in preview.",
+];
+
+const chooseNixora = [
+  "Your app is Python. FastAPI and Flask run as live services here. Netlify's docs list Python as build-time software only.",
+  "Your code has to stay up. An agent loop or a worker does not fit a request-shaped function.",
+  "You want one command from the terminal, or you want Claude Code or Cursor to deploy for you over MCP.",
+  "You want the failure named. Not a log to scroll, but \"your app bound to localhost, bind to 0.0.0.0 instead\".",
+  "You are going to build more than one of these. Watching, fixing and managing them is what we are building.",
+  "You want to try it with no card, and you do not want a live app paused because an allowance ran out.",
+];
+
+const faqs = [
+  {
+    q: "1. Is Nixora a Netlify alternative?",
+    a: "For some projects, yes. If you host a static site, Netlify is the more complete product, and we are an alternative only if you want the operations side. If you run a Python backend or a long-lived agent, we are the only one of the two that will run it.",
+  },
+  {
+    q: "2. Can Netlify host a Python app?",
+    a: "Not as a running service. Netlify's docs list Python as build-time software. Its runtimes are JavaScript, TypeScript and Go, and Netlify Server runs Node.js. A Flask or FastAPI app needs somewhere else.",
+  },
+  {
+    q: "3. Can I use the free deployments for a commercial project?",
+    a: "Yes. The preview is not limited to hobby projects, and Netlify's free plan allows commercial use too. We are still hardening infrastructure, so talk to the founders before you put anything critical on us.",
+  },
+  {
+    q: "4. Does the choice matter if I build with Claude Code or Cursor?",
+    a: "Both platforms have an MCP server, so your agent can deploy to either. The difference is what comes back. Our MCP tools return deployment status and a diagnostic report, so the agent reads why its own deployment failed. Netlify's route is Agent Runners, which runs an agent inside Netlify rather than in your editor.",
+  },
+  {
+    q: "5. How hard is it to move from Netlify to Nixora?",
+    a: "A static site or a Vite, Astro or static Next.js frontend takes one deployment. Point us at the repo. A Node.js app written as Netlify functions takes more work, because you fold those handlers back into a normal server.",
+  },
+  {
+    q: "6. Which one is cheaper?",
+    a: "Both start free. Netlify becomes easy to forecast once you learn the credit rates, and hard to forecast if traffic spikes. We have published no pricing yet. Take a real advantage while the preview is free.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-netlify/",
+  },
+  headline: "Nixora vs Netlify: 2027 Comparison",
+  description:
+    "Netlify vs Nixora on runtimes, credits, deploy diagnosis and agent workflows. Checked against Netlify's docs, December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2026-12-26",
+  dateModified: "2026-12-26",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Netlify",
+      item: "https://nixora.co.in/compare/nixora-vs-netlify/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Netlify: 2027 Comparison"
+  description="Netlify vs Nixora on runtimes, credits, deploy diagnosis and agent workflows. Checked against Netlify's docs, December 2026."
+  ogTitle="Nixora vs Netlify: 2027 Comparison"
+  ogDescription="Netlify vs Nixora on runtimes, credits, deploy diagnosis and agent workflows. Checked against Netlify's docs, December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-netlify/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Netlify</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Netlify: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Netlify and Nixora both turn your code into a live URL. After that they part ways.
+        </p>
+        <p>
+          Netlify launched in 2014 and named the Jamstack. It runs 119+ points of presence and has served around 25 million developers. You push a repo, it builds your frontend, and it serves it fast. That is a good deal, and it is still the deal.
+        </p>
+        <p>
+          Nixora is new. Version 1 runs today in private preview: the CLI, the web dashboard and the MCP server. We deploy your app. Then we help you run it.
+        </p>
+        <p>
+          Here is the short answer. Pick Netlify for a frontend on a mature edge network. Pick Nixora when your code has to keep running, and when you want your failures explained instead of logged. We deploy frontends too, so this is not frontend against backend.
+        </p>
+        <p class="cmp-promise">
+          One promise about the numbers below. Every Netlify figure comes from Netlify's own docs and pricing page on 24 December 2026. Every Nixora claim describes version 1. Anything we are still building says so.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Netlify: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Netlify vs Nixora Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Netlify</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Netlify">{row.netlify}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Netlify vs Nixora Runs</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Runtime / Capability</th>
+                  <th scope="col">Netlify</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {runsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Netlify">{row.netlify}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Netlify vs Nixora Deploys</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Netlify</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deploysRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Netlify">{row.netlify}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Netlify vs Nixora After Shipping</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Netlify</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShippingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Netlify">{row.netlify}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-text">
+            Not sure your app will run? Tell the founders what you built. They will tell you honestly whether Nixora fits yet.
+          </p>
+        </div>
+        <a
+          href="https://calendly.com/ceo-nixora/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="secondary-cta"
+          data-calendly
+        >
+          Book a 30-minute call
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Netlify If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Netlify If</h2>
+          <ul class="decision-list">
+            {chooseNetlify.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Netlify Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Netlify Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Netlify is built around a build. Your framework makes output. Netlify serves that output from the edge. Functions, edge functions, blobs, a database and an image CDN all exist to support it.
+          </p>
+          <p>
+            In 2026 Netlify stretched that further with Agent Runners and a long-lived Node.js server. The shape is still a pipeline with a CDN at the end.
+          </p>
+          <p>
+            Nixora starts somewhere else. Writing software got cheap. Running it did not.
+          </p>
+          <p>
+            Think about what actually happened the last time an AI tool wrote you an app. The code took an hour. Then you spent the afternoon on the port, the environment variables and the TLS certificate.
+          </p>
+          <p>
+            Next week something fell over at 3am and you read logs to find out why.
+          </p>
+          <p>
+            That afternoon is the product. Deployment is how you get in the door. Two apps is fine. Twenty apps and three agents is a different job, and nobody gives you one place to do it.
+          </p>
+          <p>
+            The second difference is who drives.
+          </p>
+          <p>
+            Netlify's Agent Runners put an agent to work inside Netlify's dashboard.
+          </p>
+          <p>
+            We treat your agents as workloads we deploy and manage, and we expose Nixora to whatever agent you already use through MCP.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Netlify Pricing: Credits Against a Free Preview</h2>
+        <div class="prose-body">
+          <p>Netlify now bills in credits, and this catches people out. One pool pays for everything.</p>
+          <ul class="pricing-bullets">
+            <li>A production deploy costs 15 credits.</li>
+            <li>Bandwidth costs 20 credits per GB.</li>
+            <li>Web requests cost 2 credits per 10,000.</li>
+            <li>Compute costs 10 credits per GB-hour, or 3 on Netlify Server.</li>
+            <li>AI inference costs 180 credits per dollar of model usage.</li>
+          </ul>
+          <p>
+            The free plan gives you 300 credits a month. Personal costs $9 and gives 1,000. Pro costs $20 and starts at 3,000.
+          </p>
+          <p>
+            Do the arithmetic on a quiet month. Eight deploys take 120 credits. Five GB of traffic takes 100. Three hundred thousand requests take 60. Two GB-hours of compute take the last 20. You are at zero, and you have not touched AI inference.
+          </p>
+          <p>
+            Netlify gives you real freebies, and they deserve the credit: deploy previews, branch deploys, failed deploys, rollbacks and form submissions all cost nothing. You also get warnings at 50%, 75% and 100%.
+          </p>
+          <p>
+            Plan for zero, though. When the balance empties, every project on the account pauses and visitors see a "Site not available" page. One noisy project stops the others.
+          </p>
+          <p>
+            Paid plans can auto-recharge, 500 credits for $5 on Personal and 1,500 for $10 on Pro, but only a Team Owner can switch it on. The free plan cannot go over at all.
+          </p>
+          <p>
+            Ours is simpler, because we are earlier. Version 1 is free in private preview. You get 3 successful deployments, and 10 deployments in total including rollbacks. No card.
+          </p>
+          <p>
+            Your app stays live after that. We will tell you about pricing before it ever applies to you.
+          </p>
+          <p>
+            That is not a better deal than 300 credits a month forever, and we are not going to pretend it is. It is a smaller, clearer one, with no risk of a paused site while you try us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If you need a frontend on a mature edge platform, take Netlify. That is a straight answer.
+          </p>
+          <p>
+            If an AI tool wrote your code and the hard part is everything after that, try us. Version 1 deploys it, tells you why it broke, and flags what looks likely to break next.
+          </p>
+          <p>
+            Where it goes from here is one place to run everything you build.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-text">
+              Get free early access: 3 deployments, no credit card, no Dockerfile.
+            </p>
+          </div>
+          <a href="/early-access/" class="shiny-cta">
+            <span>Get Early Access</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+              <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-netlify-heading">
+      <h2 id="faq-netlify-heading" class="cmp-h2">FAQs About Nixora vs Netlify</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #94a3b8;
+    background: #101217;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #e2e8f0;
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .pricing-bullets {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>

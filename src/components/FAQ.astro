@@ -35,12 +35,28 @@ const categories = [
         answer:
           "Traditional deployment platforms primarily focus on getting applications running on infrastructure. Nixora's broader ambition is to provide a control plane for AI-generated software and agents, expanding from deployment into agent workflows, monitoring, troubleshooting, lifecycle management, governance, and autonomous operations.",
       },
+      {
+        id: "how-is-nixora-different-from-vercel",
+        question: "How is Nixora different from Vercel?",
+        answer:
+          "Vercel gets your app running. Nixora does that, then keeps going: diagnosing failures, checking code, and growing into agent workflows, monitoring and autonomous operations.",
+        linkHref: "/compare/nixora-vs-vercel/",
+        linkLabel: "Nixora vs Vercel",
+      },
     ],
   },
   {
     id: "deployment",
     label: "Deployment & Access",
     questions: [
+      {
+        id: "how-do-i-deploy-an-app-built-with-claude-code-or-cursor",
+        question: "How do I deploy an app built with Claude Code or Cursor?",
+        answer:
+          "Run nixora deploy from your project folder, deploy from the dashboard, or ask your coding agent to deploy through the MCP server.",
+        linkHref: "/resources/deploy-cursor-claude-code-app-to-production/",
+        linkLabel: "How to deploy a Claude Code or Cursor app",
+      },
       {
         id: "how-does-nixora-deploy-ai-generated-software",
         question: "How does Nixora deploy AI-generated software and AI agents?",
@@ -63,7 +79,7 @@ const categories = [
         id: "how-can-i-get-early-access-to-nixora",
         question: "How can I get early access to Nixora?",
         answer:
-          "Interested developers and teams can visit Nixora's website and use the official early-access or contact option available on the website. CLI access is currently closed while Nixora strengthens its infrastructure and develops the broader product.",
+          "Interested developers and teams can register on our Early Access page. CLI, Web Dashboard, and MCP Server access are live in private developer preview while Nixora expands infrastructure and develops the broader product.",
         link: true,
       },
     ],
@@ -229,18 +245,13 @@ const getAnswerId = (id) =>
                     <p>
                       {item.link ? (
                         <>
-                          Interested developers and teams can visit{" "}
-                          <a
-                            href="https://nixora.co.in/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Nixora&apos;s website
-                          </a>{" "}
-                          and use the official early-access or contact option
-                          available on the website. CLI access is currently
-                          closed while Nixora strengthens its infrastructure
-                          and develops the broader product.
+                          Interested developers and teams can register on our{" "}
+                          <a href="/early-access/">Early Access page</a>. CLI, Web Dashboard, and MCP Server access are live in private developer preview while Nixora expands infrastructure and develops the broader product.
+                        </>
+                      ) : item.linkHref ? (
+                        <>
+                          {item.answer}{" "}
+                          <a href={item.linkHref}>{item.linkLabel}</a>
                         </>
                       ) : (
                         item.answer
