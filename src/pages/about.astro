@@ -1,15 +1,11 @@
 ---
 import InnerLayout from '../layouts/InnerLayout.astro';
-import Founder from '../components/Founder.astro';
-import AboutLongTermVision from "../components/AboutLongTermVision.astro";
-import AboutTargetCustomers from "../components/AboutTargetCustomers.astro";
-import FinalCTA from "../components/FinalCTA.astro";
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Sayeed Rizwan",
-  "jobTitle": "Founder",
+  "jobTitle": "Founder & CEO",
   "worksFor": {
     "@type": "Organization",
     "name": "Nixora",
@@ -18,7 +14,7 @@ const personSchema = {
   "sameAs": [
     "https://www.linkedin.com/in/sayeedrizwan/"
   ],
-  "description": "Solo technical founder building Nixora. Background spans backend engineering (Java, Spring Boot, Kafka, Docker, Kubernetes) and product management."
+  "description": "Founder and full-time engineer building Nixora, an intelligent Service-as-Software control plane for software applications and AI agents. Background spans distributed backend systems (Java, Spring Boot, Apache Kafka, Docker, Kubernetes), AI systems (Python, LLMs, RAG pipelines), AI & Backend Engineering at Gazi Consultancy, and product management at Journalyst and Hive."
 };
 
 const breadcrumbSchema = {
@@ -40,54 +36,232 @@ const breadcrumbSchema = {
   ]
 };
 
-const milestones = [
-  {
-    date: "August 2026",
-    title: "Founded & Core Engine Built",
-    description:
-      "Nixora founded by Sayeed Rizwan. Initial core engine built for automated containerization, SSL generation, and compute allocation."
-  },
-  {
-    date: "September 2026",
-    title: "Public CLI Launched",
-    description:
-      "Nixora CLI released for testing, reaching 100 developer installs, 64 deployments, 12 returning users, and 150+ early access sign-ups."
-  }
+const lifecyclePhases = [
+  { num: "01", label: "Ship & test", items: "Deployment, testing and agentic evaluation" },
+  { num: "02", label: "Observe & fix", items: "Monitoring, management, troubleshooting and maintenance" },
+  { num: "03", label: "Govern & integrate", items: "Security, governance, dependencies and integrations" },
+  { num: "04", label: "Evolve", items: "Continuous optimization and autonomous operations (longer-term)" }
 ];
 ---
 
 <InnerLayout
-  title="About Nixora | Rethinking How Software & Agents Get Operated"
-  description="Nixora is building a future where developers can focus on creating software and agents while intelligent systems take care of deploying, operating and continuously improving them."
-  ogTitle="Nixora | Beyond Building Software & Agents"
-  ogDescription="AI has changed how software and agents are created. Nixora is working towards changing how they get operated, bringing applications, AI agents and autonomous operations together."
+  title="About Nixora | Service-as-Software Control Plane for Software & AI Agents"
+  description="Nixora is building an intelligent Service-as-Software control plane for software applications and AI agents, bringing deployment, testing, monitoring, management, troubleshooting, and continuous optimization together."
+  ogTitle="About Nixora | AI Creates Software & Agents. Nixora Operates Them."
+  ogDescription="Building the Service-as-Software control plane for software applications and AI agents. Learn why Nixora exists, our philosophy, and the founder behind it."
   jsonLd={[personSchema, breadcrumbSchema]}
 >
   <div class="about-page">
+    <!-- Section 1: Main Introduction -->
+    <section class="about-hero" aria-labelledby="about-hero-heading">
+      <div class="about-container">
+        <div class="hero-grid">
+          <div class="hero-copy" data-reveal>
+            <div class="about-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>About Nixora</span>
+            </div>
 
-    <!-- About Hero (2-column split matching Home & Product) -->
-    <section class="about-hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-kicker-pill">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span>About Nixora</span>
+            <h1 id="about-hero-heading" class="hero-title">
+              Building got fast. <span class="accent-text">Running it didn't.</span>
+            </h1>
+
+            <div class="prose-stack">
+              <p>
+                AI is changing how software applications and AI agents are created. Applications that once took weeks can now be generated in hours, and AI agents are moving beyond experimentation to perform tasks, use tools and operate across systems.
+              </p>
+              <p>
+                But creating them is only the beginning. They still need to be deployed, tested, evaluated, monitored, secured and maintained. As AI-generated applications and agents multiply, managing them through disconnected tools and manual workflows breaks down. <strong class="inline-strong">That gap is why Nixora exists.</strong>
+              </p>
+              <p>
+                We're building an intelligent control plane for software applications and AI agents, guided by our <strong class="inline-strong">Service-as-Software</strong> approach: moving from dashboards that assist with operations to software that actively performs operational work within defined permissions and boundaries.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <a href="/early-access" class="shiny-cta">
+                <span>Get Early Access</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  class="cta-icon"
+                >
+                  <path
+                    d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="https://calendly.com/ceo-nixora/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="secondary-cta"
+                data-calendly
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Talk to the Founders</span>
+              </a>
+            </div>
           </div>
 
-          <h1>
-            Built for the next generation
-            of <span>software &amp; AI agents</span>
-          </h1>
+          <aside class="control-plane-panel" aria-label="Service-as-Software lifecycle" data-reveal>
+            <div class="panel-head">
+              <p class="panel-tagline">
+                AI creates the software and agents. <span class="accent-text">Nixora takes care of operating them.</span>
+              </p>
+            </div>
 
-          <p class="hero-description">
-            We're building the infrastructure that helps AI-generated
-            applications and agents move beyond code and into reliable,
-            real-world use.
+            <div class="cp-phases">
+              {lifecyclePhases.map((phase) => (
+                <div class="cp-phase-row">
+                  <span class="cp-phase-num">{phase.num}</span>
+                  <div class="cp-phase-copy">
+                    <span class="cp-phase-label">{phase.label}</span>
+                    <span class="cp-phase-items">{phase.items}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p class="panel-footnote">
+              Private preview today focuses on core deployment and diagnostics while broader lifecycle capabilities are in development.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Why Now -->
+    <section class="about-section" aria-labelledby="why-now-heading">
+      <div class="about-container">
+        <div class="section-rule" aria-hidden="true"></div>
+
+        <div class="editorial-split" data-reveal>
+          <div class="editorial-aside">
+            <div class="about-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>Why now</span>
+            </div>
+            <h2 id="why-now-heading" class="section-title">
+              Creation got faster than operations
+            </h2>
+          </div>
+
+          <div class="editorial-body">
+            <p class="editorial-lead">
+              The way software applications and AI agents are built is evolving faster than the way they are operated.
+            </p>
+            <p>
+              AI coding tools have reduced the effort to build applications, while AI agents are introducing software that independently performs tasks, uses tools and interacts across systems. Businesses will increasingly need to manage entire environments of applications, agents, integrations, dependencies and infrastructure, understanding how everything performs and where failures originate.
+            </p>
+            <p>
+              Existing approaches leave teams stitching together multiple platforms and handling operations manually. <strong class="inline-strong">Nixora is being built as the operational layer for that world.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The Person Behind It -->
+    <section id="founder" class="about-section" aria-labelledby="founder-heading">
+      <div class="about-container">
+        <div class="section-rule" aria-hidden="true"></div>
+
+        <div class="editorial-split" data-reveal>
+          <div class="editorial-aside">
+            <div class="about-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>Leadership</span>
+            </div>
+            <h2 id="founder-heading" class="section-title">The person behind it</h2>
+
+            <div class="founder-id-card">
+              <div class="avatar-row">
+                <div class="avatar-ring" aria-hidden="true">
+                  <span class="avatar-initials">SR</span>
+                </div>
+                <div class="identity-block">
+                  <h3 class="founder-name">Sayeed Rizwan</h3>
+                  <span class="role-badge">Founder &amp; CEO</span>
+                </div>
+              </div>
+
+              <dl class="founder-meta-list">
+                <div class="meta-row">
+                  <dt>Role</dt>
+                  <dd>Founder &amp; Full-Time Engineer at Nixora</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>Previously</dt>
+                  <dd>AI &amp; Backend Engineer at Gazi Consultancy · Founding PM at Journalyst (1,000+ beta users) · Hive (YC-backed)</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>Systems</dt>
+                  <dd>Java, Spring Boot, Apache Kafka, Docker, Kubernetes, Python, LLMs, RAG</dd>
+                </div>
+              </dl>
+
+              <div class="founder-links">
+                <a
+                  href="https://www.linkedin.com/in/sayeedrizwan/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="founder-link"
+                >
+                  <span>LinkedIn</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="link-sep" aria-hidden="true">·</span>
+                <a href="mailto:ceo@nixora.co.in" class="founder-link">
+                  ceo@nixora.co.in
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-body">
+            <p>
+              Nixora is currently being built by Sayeed, its founder and full-time engineer. Early-access conversations and feedback come directly from the person building the product.
+            </p>
+            <p>
+              He started Nixora after seeing a growing gap between how quickly AI could generate working software applications and agents and how difficult it remained to deploy, operate and maintain them reliably.
+            </p>
+
+            <blockquote class="founder-quote">
+              <p>
+                "AI is making software applications and agents increasingly accessible to build. The next challenge is making everything that gets created reliable, manageable and capable of operating at scale. That's the problem we're building Nixora to solve."
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Closing CTA -->
+    <section class="about-section about-cta" aria-labelledby="about-cta-heading">
+      <div class="about-container">
+        <div class="cta-card" data-reveal>
+          <h2 id="about-cta-heading" class="cta-title">Tell us what you're building</h2>
+          <p class="cta-desc">
+            Whether you're building software applications, AI agents or something entirely new, skip the form and talk to Sayeed directly.
           </p>
-
-          <div class="hero-actions">
-            <a href="/early-access" class="shiny-cta">
-              <span>Get Early Access</span>
+          <div class="cta-actions">
+            <a
+              href="https://calendly.com/ceo-nixora/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shiny-cta"
+              data-calendly
+            >
+              <span>Talk to the Founders</span>
               <svg
                 width="16"
                 height="16"
@@ -103,57 +277,49 @@ const milestones = [
                 />
               </svg>
             </a>
-
-            <a
-              href="https://calendly.com/ceo-nixora/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="secondary-cta"
-              data-calendly
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-              <span>Talk to the Founders</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-milestones-panel" aria-label="Building Nixora milestones">
-          <div class="milestones-header">
-            <span class="milestones-title">Building Nixora</span>
-            <span class="milestones-sub">Progress so far</span>
-          </div>
-
-          <div class="milestones-list">
-            {milestones.map((milestone, idx) => (
-              <article class="milestone-row">
-                <div class="milestone-top">
-                  <span class="milestone-date">{milestone.date}</span>
-                  <span class="milestone-index">{`0${idx + 1}`}</span>
-                </div>
-                <h3>{milestone.title}</h3>
-                <p>{milestone.description}</p>
-              </article>
-            ))}
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Long-Term Vision -->
-    <AboutLongTermVision />
-
-    <!-- Target Customers -->
-    <AboutTargetCustomers />
-
-    <!-- Founder -->
-    <Founder />
-
-    <!-- Final CTA -->
-    <FinalCTA />
   </div>
 </InnerLayout>
+
+<script>
+  function setupAboutReveal() {
+    const items = document.querySelectorAll('.about-page [data-reveal]');
+    if (!items.length) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    items.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
+  }
+
+  setupAboutReveal();
+  document.addEventListener('astro:page-load', setupAboutReveal);
+</script>
 
 <style>
   .about-page {
@@ -163,39 +329,50 @@ const milestones = [
   }
 
   .about-hero {
-    position: relative;
-    padding: 4.5rem 1.5rem 4rem;
+    padding: 64px 24px 48px;
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: 3.5rem;
+  .about-section {
+    padding: 40px 24px;
+  }
+
+  .about-cta {
+    padding-bottom: 80px;
+  }
+
+  .about-container {
     width: 100%;
-    max-width: 1160px;
+    max-width: 1120px;
     margin: 0 auto;
-  }
-
-  .hero-copy {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    text-align: left;
-    min-width: 0;
+    gap: 40px;
   }
 
-  .hero-kicker-pill {
+  /* Scroll Reveal */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .about-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.85rem;
+    gap: 8px;
+    width: fit-content;
+    padding: 4px 12px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.03);
     color: #cbd5e1;
-    font-size: 0.75rem;
+    font-size: 12px;
     font-weight: 500;
   }
 
@@ -207,47 +384,75 @@ const milestones = [
     flex-shrink: 0;
   }
 
-  .about-hero h1 {
-    margin: 0;
-    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-    color: #f4f4f6;
-    text-wrap: balance;
-  }
-
-  .about-hero h1 span {
+  .accent-text {
     color: #a78bfa;
   }
 
-  .hero-description {
-    max-width: 520px;
+  .inline-strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* Hero Grid */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .hero-title {
     margin: 0;
-    color: #94a3b8;
-    font-size: 1rem;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    text-wrap: balance;
+  }
+
+  .prose-stack,
+  .editorial-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .prose-stack p,
+  .editorial-body p {
+    margin: 0;
+    font-size: 16px;
     line-height: 1.65;
+    color: #94a3b8;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.25rem;
+    gap: 12px;
+    margin-top: 4px;
   }
 
-  .hero-actions .shiny-cta {
+  .hero-actions .shiny-cta,
+  .cta-actions .shiny-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 8px;
     white-space: nowrap;
   }
 
   .cta-icon {
-    width: 1rem;
-    height: 1rem;
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
   }
 
@@ -255,17 +460,18 @@ const milestones = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 8px;
     min-height: 40px;
-    padding: 0.55rem 1.25rem;
+    padding: 8px 20px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.03);
     color: #e2e8f0;
-    font-size: 0.875rem;
+    font-size: 14px;
     font-weight: 500;
     text-decoration: none;
-    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .secondary-cta:hover {
@@ -273,120 +479,334 @@ const milestones = [
     background: rgba(255, 255, 255, 0.06);
   }
 
-  /* Right Column: Milestones Panel */
-  .hero-milestones-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.25rem;
+  /* Right Panel: Lifecycle Scope */
+  .control-plane-panel {
+    background: #0d0f14;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
-    background: #101217;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     box-sizing: border-box;
   }
 
-  .milestones-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 0 0.25rem 0.25rem;
+  .panel-head {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  .milestones-title {
-    color: #f4f4f6;
-    font-size: 0.875rem;
+  .panel-tagline {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #f8fafc;
+  }
+
+  .cp-phases {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #101217;
+  }
+
+  .cp-phase-row {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .cp-phase-row:last-child {
+    border-bottom: none;
+  }
+
+  .cp-phase-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #a78bfa;
+    padding-top: 2px;
+  }
+
+  .cp-phase-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cp-phase-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cp-phase-items {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+
+  .panel-footnote {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #71717a;
+  }
+
+  /* Editorial Sections */
+  .section-rule {
+    height: 1px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .editorial-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .editorial-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .editorial-lead {
+    font-size: 18px !important;
+    font-weight: 500;
+    line-height: 1.5 !important;
+    color: #e2e8f0 !important;
+  }
+
+  /* Founder Card */
+  .founder-id-card {
+    width: 100%;
+    margin-top: 8px;
+    padding: 20px;
+    border-radius: 16px;
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .avatar-initials {
+    font-size: 16px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .identity-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .founder-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .role-badge {
+    font-size: 13px;
+    color: #a78bfa;
+  }
+
+  .founder-meta-list {
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .meta-row {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .meta-row dt {
+    color: #71717a;
     font-weight: 500;
   }
 
-  .milestones-sub {
-    color: #71717a;
-    font-size: 0.75rem;
+  .meta-row dd {
+    margin: 0;
+    color: #cbd5e1;
   }
 
-  .milestones-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .milestone-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    background: #0b0d14;
-    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .milestone-row:hover {
-    border-color: rgba(255, 255, 255, 0.16);
-  }
-
-  .milestone-top {
+  .founder-links {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
   }
 
-  .milestone-date {
+  .founder-link {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    gap: 4px;
+    color: #c4b5fd;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 150ms ease-out;
+  }
+
+  .founder-link:hover {
+    color: #ddd6fe;
+  }
+
+  .link-sep {
+    color: #64748b;
+  }
+
+  .founder-quote {
+    margin: 4px 0 0;
+    padding: 20px 24px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .founder-quote p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #e2e8f0;
+  }
+
+  /* Closing CTA */
+  .cta-card {
+    background: #0d0f14;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.03);
-    color: #cbd5e1;
-    font-size: 0.75rem;
-    font-weight: 400;
-    font-variant-numeric: tabular-nums;
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
   }
 
-  .milestone-index {
-    color: #71717a;
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .milestone-row h3 {
+  .cta-title {
     margin: 0;
-    color: #ededed;
-    font-size: 1rem;
+    font-size: clamp(24px, 3vw, 32px);
     font-weight: 500;
-    line-height: 1.35;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: #f8fafc;
   }
 
-  .milestone-row p {
+  .cta-desc {
     margin: 0;
-    color: #94a3b8;
-    font-size: 0.875rem;
+    max-width: 540px;
+    font-size: 16px;
     line-height: 1.6;
-    font-variant-numeric: tabular-nums;
+    color: #94a3b8;
+  }
+
+  .cta-actions {
+    margin-top: 4px;
+  }
+
+  .secondary-cta:focus-visible,
+  .founder-link:focus-visible,
+  .shiny-cta:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
   }
 
   /* Responsive */
   @media (max-width: 960px) {
-    .hero-grid {
+    .hero-grid,
+    .editorial-split {
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 32px;
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     .about-hero {
-      padding: 2.5rem 1.5rem 3rem;
+      padding: 48px 20px 32px;
     }
 
-    .milestone-row {
-      padding: 1rem;
+    .about-section {
+      padding: 32px 20px;
+    }
+
+    .about-cta {
+      padding-bottom: 64px;
+    }
+
+    .about-container {
+      gap: 32px;
+    }
+
+    .meta-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .cta-card {
+      padding: 32px 20px;
     }
   }
 
-  /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
-    .milestone-row,
-    .secondary-cta {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .secondary-cta,
+    .founder-link {
       transition: none;
     }
   }
