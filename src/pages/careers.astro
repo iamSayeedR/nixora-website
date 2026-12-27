@@ -6,14 +6,20 @@ interface ResponsibilityGroup {
   items: string[];
 }
 
+interface ExtraSection {
+  title: string;
+  paragraphs: string[];
+}
+
 interface OpenRole {
   id: string;
   number: string;
   title: string;
   team: string;
   location: string;
-  duration: string;
-  compensation: string;
+  duration?: string;
+  experience?: string;
+  compensation?: string;
   summary: string;
   aboutRole?: string;
   conversion?: string;
@@ -25,6 +31,7 @@ interface OpenRole {
   lookingForNote?: string;
   niceToHaveTitle?: string;
   niceToHave?: string[];
+  extraSections?: ExtraSection[];
   gainTitle?: string;
   whatYouWillGain?: string[];
   whoShouldApply?: string[];
@@ -237,6 +244,142 @@ const openRoles: OpenRole[] = [
     ],
     applySubject: "Application for Founder's Office Intern",
   },
+  {
+    id: "backend-devops-engineer",
+    number: "05",
+    title: "Backend & DevOps Engineer",
+    team: "Engineering & Infrastructure",
+    location: "Remote",
+    experience: "3+ years",
+    summary:
+      "Build backend APIs and deployment workflows in Python, manage containers and multi-cloud infrastructure, and lay the groundwork for observable, human-controlled agentic workflows.",
+    responsibilitiesTitle: "What you'll do",
+    responsibilityGroups: [
+      {
+        items: [
+          "Build backend APIs and deployment workflows, primarily in Python",
+          "Develop secure, reusable infrastructure across AWS, Azure, and Google Cloud",
+          "Manage containers, CI/CD pipelines, and infrastructure as code",
+          "Improve reliability with monitoring, logging, tracing, and incident response",
+          "Build systems that handle failures, retries, rollbacks, and production approvals safely",
+          "Help lay the groundwork for observable, human-controlled agentic workflows",
+        ],
+      },
+    ],
+    lookingFor: [
+      "3+ years in backend, DevOps, or platform engineering",
+      "Strong Python and API development experience; FastAPI is a plus",
+      "Hands-on experience with at least one major cloud provider",
+      "Experience with Docker, CI/CD or similar tools",
+      "Solid knowledge of Linux, networking, security, and production operations",
+      "Familiarity with PostgreSQL and monitoring tools",
+    ],
+    lookingForNote:
+      "Kubernetes, multi-cloud, OpenTelemetry, queues, or AI agent integrations are a plus.",
+    applySubject: "Application for Backend & DevOps Engineer | Nixora",
+  },
+  {
+    id: "content-community-lead",
+    number: "06",
+    title: "Content & Community Lead",
+    team: "Content & Community",
+    location: "Remote",
+    experience: "0 to 3 years",
+    compensation: "ESOP-Based (Transition to Paid Compensation After Pre-Seed Funding)",
+    summary:
+      "Take ownership of Nixora's content strategy, brand voice, social media presence, and developer community growth across LinkedIn, X, Reddit, Discord, and newsletters.",
+    aboutRole:
+      "As the Content & Community Lead, you will take ownership of Nixora's content strategy, social media presence, and community-building initiatives. You will work closely with the founder to establish the brand voice, communicate our product vision, engage with the developer ecosystem, and drive organic growth. This is an ownership-driven opportunity for someone who wants to build something from the ground up rather than simply manage social media accounts.",
+    responsibilitiesTitle: "Key responsibilities",
+    responsibilityGroups: [
+      {
+        heading: "1. Content Strategy & Creation",
+        items: [
+          "Develop and execute content strategies across LinkedIn, X (Twitter), Instagram, and other relevant platforms",
+          "Create engaging content around AI, SaaS, DevOps, cloud infrastructure, software development, and emerging technologies",
+          "Write LinkedIn posts, X threads, newsletters, blogs, and short-form video scripts",
+          "Convert complex technical concepts into simple, engaging, and relatable content",
+          "Maintain a consistent content calendar and publishing schedule",
+          "Collaborate with the founder and engineering team to communicate product updates, features, and use cases",
+        ],
+      },
+      {
+        heading: "2. Community Building & Engagement",
+        items: [
+          "Build and manage Nixora's online community",
+          "Engage with developers, founders, AI enthusiasts, engineers, and potential customers",
+          "Identify relevant communities and conversations across Reddit, Discord, X, LinkedIn, and other platforms",
+          "Participate in meaningful industry discussions and organically introduce Nixora where relevant",
+          "Build relationships with creators, technical influencers, founders, and industry professionals",
+          "Develop initiatives to encourage discussions, feedback, and community participation",
+        ],
+      },
+      {
+        heading: "3. Brand Building & Organic Growth",
+        items: [
+          "Establish and maintain Nixora's brand voice, positioning, and identity",
+          "Identify trending topics and content opportunities in the AI and developer ecosystem",
+          "Experiment with organic growth strategies and distribution channels",
+          "Research competitors, industry developments, and emerging trends",
+          "Support product launches, announcements, campaigns, and partnerships",
+          "Track audience growth, reach, engagement, and other relevant growth metrics",
+        ],
+      },
+      {
+        heading: "4. Newsletter & Campaign Management",
+        items: [
+          "Plan and execute newsletters and email campaigns",
+          "Develop educational content around AI, software infrastructure, and industry developments",
+          "Support product announcements, feature launches, and early-access campaigns",
+          "Experiment with different content formats to improve audience engagement and conversion",
+        ],
+      },
+    ],
+    lookingFor: [
+      "Strong writing, storytelling, and communication skills",
+      "Genuine interest in AI, technology, startups, and software development",
+      "Understanding of platforms such as LinkedIn, X, Instagram, Reddit, and Discord",
+      "Ability to identify trends and turn them into engaging content",
+      "Creative thinking with a strong execution mindset",
+      "Self-driven, proactive, and comfortable working remotely",
+      "Ability to take ownership, work independently, and bring new ideas to the table",
+      "Willingness to learn technical concepts and communicate them effectively",
+    ],
+    niceToHaveTitle: "Good to have",
+    niceToHave: [
+      "Experience managing social media accounts or online communities",
+      "Familiarity with AI tools such as ChatGPT, Claude, Cursor, and other AI products",
+      "Basic understanding of SaaS, APIs, cloud infrastructure, and DevOps",
+      "Experience with Canva, Figma, video editing, or other content creation tools",
+      "Experience writing technical blogs, newsletters, or developer-focused content",
+    ],
+    extraSections: [
+      {
+        title: "Compensation & Equity Structure",
+        paragraphs: [
+          "Nixora is currently at an early-stage startup phase. This role will initially follow an ESOP-based compensation structure. The selected candidate will receive equity participation through Nixora's Employee Stock Option Plan (ESOP), subject to mutually agreed terms and the company's ESOP policy.",
+          "Once Nixora secures its pre-seed funding, the role will transition to a salary-based compensation structure. Compensation after funding will be determined based on prevailing market standards, the candidate's experience, and the responsibilities associated with the role.",
+          "ESOP allocation, vesting schedule, and other relevant terms will be discussed transparently during the selection process. We are looking for someone who believes in the vision, enjoys building from the ground up, and wants to be part of an early-stage startup journey.",
+        ],
+      },
+    ],
+    gainTitle: "What you'll get",
+    whatYouWillGain: [
+      "Opportunity to work directly with the founder",
+      "Ownership of Nixora's content strategy, brand presence, and community growth",
+      "Hands-on experience building the brand of an early-stage AI startup",
+      "Exposure to startup operations, product positioning, marketing, and go-to-market strategy",
+      "Opportunity to build a strong professional portfolio in the AI and developer ecosystem",
+      "A remote and flexible working environment",
+      "Equity participation and the opportunity to grow alongside the company",
+    ],
+    whoShouldApply: [
+      "This role is ideal for someone who doesn't just want to create social media posts but wants to understand how technology companies build audiences, communities, and brands from the ground up.",
+      "We value ownership, creativity, consistency, and execution over certificates or fancy titles.",
+      "If you enjoy technology, storytelling, community building, and the challenge of growing something from zero to one, we would love to hear from you.",
+    ],
+    applySubject: "Application for Content & Community Lead | Nixora",
+  },
 ];
 
 const breadcrumbSchema = {
@@ -260,10 +403,10 @@ const breadcrumbSchema = {
 ---
 
 <InnerLayout
-  title="Nixora Careers | Open Internship Roles & Team Updates"
-  description="Explore open internship roles at Nixora across Creative & Visual Design, Community & Engagement, Content & SEO, and the Founder's Office."
-  ogTitle="Careers at Nixora | Open Internship Roles"
-  ogDescription="Apply for open remote internship roles at Nixora in Creative & Visual Design, Community & Engagement, Content & SEO, and Founder's Office."
+  title="Nixora Careers | Open Roles & Internships"
+  description="Explore open engineering, content, community, and internship roles at Nixora as we build the operational control plane for AI software and agents."
+  ogTitle="Careers at Nixora | Open Roles & Internships"
+  ogDescription="Apply for open remote engineering, content, community, and internship roles at Nixora."
   jsonLd={breadcrumbSchema}
 >
   <div class="careers-page">
@@ -276,7 +419,7 @@ const breadcrumbSchema = {
       <h1 class="careers-title">Join Nixora</h1>
 
       <p class="careers-subtitle">
-        Nixora is building the operational layer and control plane for AI-generated software and AI agents. Build with us, learn by doing, and take ownership across our open remote internship roles.
+        Nixora is building the operational layer and control plane for AI-generated software and AI agents. Build with us, learn by doing, and take ownership across our open remote roles.
       </p>
     </section>
 
@@ -300,10 +443,24 @@ const breadcrumbSchema = {
                       <span>{role.team}</span>
                       <span aria-hidden="true">·</span>
                       <span>{role.location}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{role.duration}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{role.compensation}</span>
+                      {role.experience && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{role.experience}</span>
+                        </>
+                      )}
+                      {role.duration && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{role.duration}</span>
+                        </>
+                      )}
+                      {role.compensation && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{role.compensation}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -315,18 +472,28 @@ const breadcrumbSchema = {
 
               <div class="role-body">
                 <div class="role-facts">
-                  <div class="fact-item">
-                    <span class="fact-label">Duration</span>
-                    <span class="fact-value">{role.duration}</span>
-                  </div>
+                  {role.experience && (
+                    <div class="fact-item">
+                      <span class="fact-label">Experience</span>
+                      <span class="fact-value">{role.experience}</span>
+                    </div>
+                  )}
+                  {role.duration && (
+                    <div class="fact-item">
+                      <span class="fact-label">Duration</span>
+                      <span class="fact-value">{role.duration}</span>
+                    </div>
+                  )}
                   <div class="fact-item">
                     <span class="fact-label">Work mode</span>
                     <span class="fact-value">{role.location}</span>
                   </div>
-                  <div class="fact-item">
-                    <span class="fact-label">Compensation</span>
-                    <span class="fact-value">{role.compensation}</span>
-                  </div>
+                  {role.compensation && (
+                    <div class="fact-item">
+                      <span class="fact-label">Compensation</span>
+                      <span class="fact-value">{role.compensation}</span>
+                    </div>
+                  )}
                   {role.conversion && (
                     <div class="fact-item fact-item-wide">
                       <span class="fact-label">Conversion</span>
@@ -391,6 +558,15 @@ const breadcrumbSchema = {
                   </div>
                 )}
 
+                {role.extraSections && role.extraSections.map((sec) => (
+                  <div class="role-section">
+                    <h4 class="role-section-title">{sec.title}</h4>
+                    {sec.paragraphs.map((para) => (
+                      <p class="role-text">{para}</p>
+                    ))}
+                  </div>
+                ))}
+
                 {role.whatYouWillGain && role.whatYouWillGain.length > 0 && (
                   <div class="role-section">
                     <h4 class="role-section-title">{role.gainTitle || "What you will gain"}</h4>
@@ -422,7 +598,7 @@ const breadcrumbSchema = {
                     href={`mailto:team@nixora.co.in?subject=${encodeURIComponent(role.applySubject)}`}
                     class="careers-link-btn"
                   >
-                    Email team@nixora.co.in
+                    Apply now
                   </a>
                 </div>
               </div>
@@ -440,8 +616,8 @@ const breadcrumbSchema = {
         </p>
       </div>
       <div class="footer-card-actions">
-        <a href="mailto:team@nixora.co.in?subject=Internship%20Application%20-%20Nixora" class="careers-link-btn">
-          Email team@nixora.co.in
+        <a href="mailto:team@nixora.co.in?subject=Application%20-%20Nixora" class="careers-link-btn">
+          Apply now
         </a>
       </div>
     </section>
