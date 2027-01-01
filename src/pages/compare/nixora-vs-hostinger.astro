@@ -1,0 +1,948 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const pricingRows = [
+  {
+    feature: "Entry price",
+    hostinger: "$2.99 a month for Web Apps Hosting Unlimited, on a 48-month term",
+    nixora: "Free during the private preview",
+  },
+  {
+    feature: "Renewal price",
+    hostinger: "$16.99 a month for Unlimited, $25.99 for Pro",
+    nixora: "No pricing published yet",
+  },
+  {
+    feature: "What you get",
+    hostinger: "2 vCPU, 3 GB RAM, 50 GB NVMe on Unlimited. 4 vCPU, 4 GB on Pro",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
+  },
+  {
+    feature: "Commitment",
+    hostinger: "Cheapest rate needs 48 months paid up front",
+    nixora: "None. No card",
+  },
+  {
+    feature: "Shared web hosting",
+    hostinger: "From $1.99 a month, renewing at $10.99",
+    nixora: "Not the same product",
+  },
+  {
+    feature: "Free tier",
+    hostinger: "None",
+    nixora: "Yes, during the preview",
+  },
+];
+
+const runsRows = [
+  {
+    feature: "Static sites and frontends",
+    hostinger: "Yes. Next.js, React, Vite, Vue, Angular, Nuxt",
+    nixora: "Yes. Vite, Astro, static Next.js, Cloudflare SSR Workers",
+  },
+  {
+    feature: "Node.js",
+    hostinger: "Yes, a full Node runtime on Web Apps Hosting",
+    nixora: "Yes, as a containerized service",
+  },
+  {
+    feature: "Python",
+    hostinger: "Not on Web Apps Hosting. Their VPS is the route",
+    nixora: "In development",
+  },
+  {
+    feature: "PHP and WordPress",
+    hostinger: "Yes, the core of their shared hosting",
+    nixora: "No, and we are not trying to",
+  },
+  {
+    feature: "Docker",
+    hostinger: "VPS only, with root access",
+    nixora: "We containerize your app. You write no Dockerfile",
+  },
+  {
+    feature: "Databases",
+    hostinger: "MySQL and PostgreSQL included",
+    nixora: "None of our own. Bring your own",
+  },
+  {
+    feature: "Email hosting",
+    hostinger: "Yes, mailboxes included",
+    nixora: "No",
+  },
+];
+
+const deployingRows = [
+  {
+    feature: "Usual path",
+    hostinger: "Connect GitHub, upload a ZIP, or use the panel",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "From an AI coding tool",
+    hostinger: "Install the Hostinger Connector, sign in, then prompt your assistant",
+    nixora: "MCP server, live in version 1",
+  },
+  {
+    feature: "Agent reads the result",
+    hostinger: "Deploy output in the panel",
+    nixora: "get_diagnostic_report returns the cause to the agent",
+  },
+  {
+    feature: "Config",
+    hostinger: "Panel settings",
+    nixora: "None. We detect the runtime",
+  },
+  {
+    feature: "Preview environments",
+    hostinger: "Not part of the product",
+    nixora: "On the roadmap",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "A failed deploy",
+    hostinger: "Logs in the panel, plus their AI assistant for hosting questions",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    hostinger: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Backups",
+    hostinger: "Weekly or daily, depending on plan",
+    nixora: "Not in version 1",
+  },
+  {
+    feature: "Rollback",
+    hostinger: "Restore from a backup",
+    nixora: "Supported. Counts toward your 10",
+  },
+  {
+    feature: "Scaling",
+    hostinger: "Move to a bigger plan or a VPS",
+    nixora: "On the roadmap",
+  },
+  {
+    feature: "Many apps at once",
+    hostinger: "One panel, unlimited sites under fair use",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseHostinger = [
+  "Your budget is the deciding factor. Nothing in this market beats $2.99 a month, and the hardware you get for it is genuinely usable.",
+  "You want a domain, mailboxes, backups and hosting on one invoice.",
+  "You are running WordPress or PHP. That is their home ground and we do not play there at all.",
+  "You want unlimited sites on one plan and you are fine with a fair usage policy.",
+  "You will actually keep the plan for four years, which is what the headline price assumes.",
+];
+
+const chooseNixora = [
+  "You want the failure explained. Hostinger shows you logs in a panel. We name the cause and the change in plain words.",
+  "You want bugs flagged before the deploy, not after the site 500s.",
+  "You want your agent properly in the loop. Their connector lets an assistant deploy. Our MCP server lets it deploy and then read the diagnostic report, so it can fix its own mistake.",
+  "You do not want a four-year commitment to find out whether a platform fits. Three deployments, no card.",
+  "You know what you are signing up for. We are in private preview, Python is in development, and there is no email, no backups and no WordPress here.",
+];
+
+const faqs = [
+  {
+    q: "1. Can Hostinger host a Node.js or Python app?",
+    a: "Node.js, yes. Their Web Apps Hosting runs a full Node runtime and lists Next.js, React, Vite, Express and NestJS. Python is not part of that product. For Python you would use their VPS, which gives you root and Docker and hands the DevOps back to you.",
+  },
+  {
+    q: "2. Is Nixora a Hostinger alternative?",
+    a: "For a Node or frontend project, yes. For WordPress, PHP, email hosting or a cheap long-term shared plan, no. Python is in development on our side.",
+  },
+  {
+    q: "3. Why is my Hostinger renewal so much higher than the price I paid?",
+    a: "The headline price is a promotional rate for the first term, usually 48 months. Web Apps Hosting Unlimited renews at $16.99 a month and Pro at $25.99. Compare the renewal price when you are deciding.",
+  },
+  {
+    q: "4. What is the difference between the Hostinger Connector and an MCP server?",
+    a: "The connector lets a tool such as Claude Code or Cursor deploy into your hosting. Our MCP server does that and returns the deployment status and a diagnostic report, so the agent can read why a deploy failed and fix it without you pasting logs.",
+  },
+  {
+    q: "5. I built an app with Lovable or Claude Code. Where should it go?",
+    a: "If it is a static site or a simple Node app and price is everything, Hostinger will hold it. If you want the deploy diagnosed, the code checked before it ships and your agent able to do the work, try our preview first. It costs nothing and needs no card.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-hostinger/",
+  },
+  headline: "Nixora vs Hostinger: 2027 Comparison",
+  description:
+    "Hostinger vs Nixora on Node hosting, renewal pricing, AI connectors and deploy diagnosis. Checked against Hostinger, 30 December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Hostinger",
+      item: "https://nixora.co.in/compare/nixora-vs-hostinger/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Hostinger: 2027 Comparison"
+  description="Hostinger vs Nixora on Node hosting, renewal pricing, AI connectors and deploy diagnosis. Checked against Hostinger, 30 December 2026."
+  ogTitle="Nixora vs Hostinger: 2027 Comparison"
+  ogDescription="Hostinger vs Nixora on Node hosting, renewal pricing, AI connectors and deploy diagnosis. Checked against Hostinger, 30 December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-hostinger/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Hostinger</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Hostinger: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Hostinger is the cheapest serious way to put something on the internet. Plans start at $1.99 a month, there is a control panel for everything, and in 2026 they added a connector that lets Claude Code or Cursor deploy straight into your hosting.
+        </p>
+        <p>
+          Nixora is not trying to be cheaper than that. We are trying to be the layer that runs your software and tells you why it broke.
+        </p>
+        <p>
+          There is a real product overlap now. Hostinger's Web Apps Hosting takes a Node.js project from GitHub, a ZIP or an AI coding tool and gives it a URL. That is the same moment we serve.
+        </p>
+        <p>
+          There is also a real difference. Hostinger sells you a box with a panel. We deploy the project, read the failure, and name the fix. Version 1 runs today in private preview with the CLI, the web dashboard and the MCP server.
+        </p>
+        <p class="cmp-promise">
+          Every Hostinger figure below comes from Hostinger's own pages on 30 December 2026. Prices there are the 48-month promotional rate, and the renewal price is the one that matters.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Hostinger: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Hostinger vs Nixora: Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Hostinger</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Hostinger">{row.hostinger}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Hostinger vs Nixora: What Each One Runs</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Runtime / Capability</th>
+                  <th scope="col">Hostinger</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {runsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Hostinger">{row.hostinger}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Hostinger vs Nixora: Deploying</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Hostinger</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deployingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Hostinger">{row.hostinger}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Hostinger vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Hostinger</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Hostinger">{row.hostinger}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">Not sure your app will run on Nixora?</p>
+          <p class="cmp-cta-text">Tell the founders what you built and they will tell you honestly whether it fits yet.</p>
+        </div>
+        <a
+          href="https://calendly.com/ceo-nixora/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="secondary-cta"
+          data-calendly
+        >
+          Book a call
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Hostinger If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Hostinger If</h2>
+          <ul class="decision-list">
+            {chooseHostinger.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Hostinger Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Hostinger Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Hostinger sells hosting. Nixora sells everything after the code is written.
+          </p>
+          <p>
+            That distinction used to be obvious and now it is not, because Hostinger put an AI connector in front of the same panel. So look at what each one does when something goes wrong.
+          </p>
+          <p>
+            Your agent writes a Next.js app and deploys it. The site returns a 500. On Hostinger you open the panel, find the log, read the stack trace and work out that an environment variable never got set. On Nixora you get told that in a sentence, in the terminal you were already in, and so does the agent that wrote the code.
+          </p>
+          <p>
+            The second difference is where each platform is heading. Hostinger is a hosting company adding AI features. We are an operations layer that happens to start with deployment: watch what is running, catch the failure, suggest the fix, and manage every app and agent from one place.
+          </p>
+          <p>
+            If hosting is all you need, their price is unbeatable. If the hard part is the hour after the deployment, that hour is our entire product.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Hostinger Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Read Hostinger's prices twice, because the small number and the real number are different.
+          </p>
+          <p>
+            Web Apps Hosting Unlimited is $2.99 a month on a 48-month term and renews at $16.99.
+          </p>
+          <p>
+            Pro is $6.99 and renews at $25.99. Classic web hosting starts at $1.99 and renews at $10.99, with Pro at $6.99 renewing at $25.99.
+          </p>
+          <p>
+            You get real resources: 2 vCPU, 3 GB of RAM and 50 GB of NVMe on Unlimited, doubling to 4 vCPU and 4 GB on Pro, plus MySQL and PostgreSQL, unlimited sites under a fair usage policy and a pool of Hostinger credits for their AI features.
+          </p>
+          <p>
+            The catch is the commitment. The advertised price assumes four years paid up front, and the renewal is five to six times higher. Work out the four-year total before you compare it to anything monthly.
+          </p>
+          <p>
+            Ours is simpler because we are earlier. Version 1 is free during the private developer preview: 3 successful deployments, 10 in total including rollbacks, no card, no term. Your app stays live afterward, and version 1 is sized for minimal to normal traffic.
+          </p>
+          <p>
+            We have published no pricing yet, so if cost certainty is the decision, Hostinger wins it on paper today.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If you want the cheapest reliable home for a Node or WordPress site and you will keep it for years, buy Hostinger. We would not pretend otherwise.
+          </p>
+          <p>
+            If you are deploying something an AI tool wrote and you want the platform to explain the failures rather than file them, try us. One command, a live URL, and a plain answer when it breaks.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-title">Still paying for a service that sleeps?</p>
+            <p class="cmp-cta-text">Move one app across and see what it costs you in minutes, not a monthly bill.</p>
+          </div>
+          <a href="/early-access/" class="shiny-cta">
+            <span>Deploy my first app free</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+              <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-hostinger-heading">
+      <h2 id="faq-hostinger-heading" class="cmp-h2">FAQs About Nixora vs Hostinger</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,969 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const pricingRows = [
+  {
+    feature: "Entry price",
+    render: "Hobby $0, Pro $25, Scale $499 a month, plus compute",
+    nixora: "Free during the private preview",
+  },
+  {
+    feature: "Free compute",
+    render: "512 MB instance, free",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
+  },
+  {
+    feature: "Smallest paid instance",
+    render: "$7 a month for 0.5 CPU and 512 MB",
+    nixora: "No pricing published yet",
+  },
+  {
+    feature: "Free tier catch",
+    render: "Services spin down after 15 minutes idle and take about a minute to wake",
+    nixora: "Your app stays live",
+  },
+  {
+    feature: "Free limits",
+    render: "750 instance hours, 5 GB bandwidth, 500 build minutes a month",
+    nixora: "Version 1 is sized for minimal to normal traffic",
+  },
+  {
+    feature: "Card to start",
+    render: "Not needed for free instances",
+    nixora: "Not needed",
+  },
+];
+
+const runsRows = [
+  {
+    feature: "Static sites and frontends",
+    render: "Yes, free static sites",
+    nixora: "Yes. Vite, Astro, static Next.js, Cloudflare SSR Workers",
+  },
+  {
+    feature: "Node.js",
+    render: "Yes, as a long-running service",
+    nixora: "Yes, as a containerized service",
+  },
+  {
+    feature: "Python",
+    render: "Yes. Django, Flask, FastAPI",
+    nixora: "In development",
+  },
+  {
+    feature: "Go, Rust, Ruby, Elixir",
+    render: "Yes, all native",
+    nixora: "Not in version 1",
+  },
+  {
+    feature: "Docker",
+    render: "Yes, bring your own Dockerfile",
+    nixora: "We containerize your app. You write no Dockerfile",
+  },
+  {
+    feature: "Background workers",
+    render: "Yes, billed as instances",
+    nixora: "In development",
+  },
+  {
+    feature: "Cron jobs",
+    render: "Yes, $1 a month plus per-minute compute",
+    nixora: "Not in version 1",
+  },
+  {
+    feature: "Managed Postgres",
+    render: "Yes, free 1 GB tier that expires after 30 days",
+    nixora: "None of our own. Bring your own",
+  },
+];
+
+const deployingRows = [
+  {
+    feature: "Usual path",
+    render: "Connect a Git repo, then push",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "Git hosts",
+    render: "GitHub, GitLab, Bitbucket",
+    nixora: "GitHub",
+  },
+  {
+    feature: "Config",
+    render: "render.yaml blueprint, or the dashboard",
+    nixora: "None. We detect the runtime",
+  },
+  {
+    feature: "MCP server",
+    render: "Yes",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Preview environments",
+    render: "Yes, per pull request",
+    nixora: "On the roadmap",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "A failed deploy",
+    render: "Build and runtime logs to read yourself",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    render: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Log retention",
+    render: "7 days on the free plan",
+    nixora: "Logs, pre-flight checks, secret scans",
+  },
+  {
+    feature: "Rollback",
+    render: "Yes, to a previous deploy",
+    nixora: "Supported. Counts toward your 10",
+  },
+  {
+    feature: "Autoscaling",
+    render: "Yes, on Pro and above",
+    nixora: "On the roadmap",
+  },
+  {
+    feature: "Many apps at once",
+    render: "A dashboard per service",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseRender = [
+  "You need Python, Go, Rust, Ruby or Elixir in production this week. Render runs all of them today.",
+  "You want managed Postgres and a key-value store from the same vendor as your app.",
+  "You need background workers and cron jobs that someone else keeps alive.",
+  "You want preview environments on every pull request without building it yourself.",
+  "You want a platform with years of production mileage behind it, with autoscaling and an SLA you can buy.",
+];
+
+const chooseNixora = [
+  "You want the failure explained rather than logged. Our diagnosis names the cause and the change.",
+  "You want bugs flagged before the build, not after. Code diagnosis reads your project ahead of the deployment.",
+  "You want your coding agent in the loop. Claude Code or Cursor can deploy through MCP and read the diagnostic report themselves.",
+  "You do not want a free app that falls asleep. Render's free instances spin down after 15 minutes and take about a minute to wake. Ours stay live.",
+  "You are honest about the stage we are at. We are in private preview, Python is in development, and there are no managed databases, cron jobs or autoscaling in version 1.",
+];
+
+const faqs = [
+  {
+    q: "1. Is Nixora a Render alternative?",
+    a: "For Node and frontend projects, yes. For Python, Go, Ruby, Rust or Elixir, not yet. Python is in development on our side, and Render runs all of those today.",
+  },
+  {
+    q: "2. Why does my Render free app take so long to load?",
+    a: "Free instances spin down after 15 minutes without traffic. The next request wakes the service, and Render says that takes about a minute. Moving to a paid instance from $7 a month removes the spin down.",
+  },
+  {
+    q: "3. Does Render have a free database?",
+    a: "Yes, with conditions. Free Postgres gives you 1 GB and no backups, and it expires 30 days after creation. You then get a 14-day grace period to upgrade before Render deletes it.",
+  },
+  {
+    q: "4. Can my AI coding agent deploy to Nixora?",
+    a: "Yes. Our MCP server is live in version 1 with create_deployment, list_deployments and get_diagnostic_report. Claude Code, Cursor or Codex can deploy and then read why the deploy failed without you pasting logs.",
+  },
+  {
+    q: "5. How do I move an app from Render to Nixora?",
+    a: "Point us at the same GitHub repository and deploy. Copy your environment variables across. If you rely on Render Postgres, keep it or move the database somewhere else first, because version 1 of Nixora does not provide a managed database.",
+  },
+  {
+    q: "6. Which is cheaper?",
+    a: "At the smallest scale Render is free if you accept a sleeping app, and $7 a month if you do not. Nixora is free during the preview with no card and no sleeping. We have published no pricing yet, so check back before you commit a budget.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-render/",
+  },
+  headline: "Nixora vs Render: 2027 Comparison",
+  description:
+    "Render vs Nixora on runtimes, free-tier spin down, pricing and deploy diagnosis. Checked against Render docs, 30 December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Render",
+      item: "https://nixora.co.in/compare/nixora-vs-render/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Render: 2027 Comparison"
+  description="Render vs Nixora on runtimes, free-tier spin down, pricing and deploy diagnosis. Checked against Render docs, 30 December 2026."
+  ogTitle="Nixora vs Render: 2027 Comparison"
+  ogDescription="Render vs Nixora on runtimes, free-tier spin down, pricing and deploy diagnosis. Checked against Render docs, 30 December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-render/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Render</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Render: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Render is the platform people moved to when Heroku's free tier disappeared and AWS felt like a second job. It deploys almost anything, it has run production workloads for years, and it does not ask you to learn Kubernetes.
+        </p>
+        <p>
+          We will say the obvious thing first. On raw runtime coverage, Render is ahead of us today. Node, Python, Go, Rust, Ruby, Elixir and your own Dockerfile all run there. Our Python support is still in development.
+        </p>
+        <p>
+          So why write this page at all?
+        </p>
+        <p>
+          Because Render hands you a dashboard and a log stream, then leaves the thinking to you. Nixora is built around the opposite idea: when your deploy fails, the platform should tell you what broke and what to change.
+        </p>
+        <p>
+          Version 1 of Nixora runs today in private preview: the CLI, the web dashboard and the MCP server. We deploy your project, diagnose the failures, and flag the bugs before you ship them.
+        </p>
+        <p class="cmp-promise">
+          Every Render figure below comes from Render's own pricing page and docs on 30 December 2026. Every Nixora claim describes version 1.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Render: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Render vs Nixora: Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Render</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Render">{row.render}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Render vs Nixora: What Each One Runs</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Runtime / Capability</th>
+                  <th scope="col">Render</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {runsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Render">{row.render}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Render vs Nixora: Deploying</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Render</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deployingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Render">{row.render}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Render vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Render</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Render">{row.render}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">Not sure your app will run on Nixora?</p>
+          <p class="cmp-cta-text">Tell the founders what you built and they will tell you honestly whether it fits yet.</p>
+        </div>
+        <a
+          href="https://calendly.com/ceo-nixora/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="secondary-cta"
+          data-calendly
+        >
+          Book a call
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Render If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Render If</h2>
+          <ul class="decision-list">
+            {chooseRender.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Render Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Render Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Render is a platform-as-a-service that grew up properly. You bring a repo or a Dockerfile, it builds, it runs, it scales when you pay for it. The product is the infrastructure.
+          </p>
+          <p>
+            Nixora is a control plane. Deployment is how you get in the door. The product is what happens after: watching the thing, catching the failure, telling you the fix, and eventually managing every app and agent you have from one place.
+          </p>
+          <p>
+            Picture the same bad afternoon on both. Your AI tool wrote an Express API. The deploy fails.
+          </p>
+          <p>
+            On Render you open the log stream, scroll to the stack trace, recognize that the container never bound a port, and go fix it.
+          </p>
+          <p>
+            On Nixora the CLI says the app listens on localhost instead of 0.0.0.0 and points at the line.
+          </p>
+          <p>
+            That difference is small on your second deployment and enormous on your first.
+          </p>
+          <p>
+            The other difference is who the platform expects at the keyboard. Render assumes a developer. We assume a developer and their agent, which is why MCP is in version 1 rather than on a slide.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Render Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Render's pricing is honest and easy to read, which is more than most of this market manages.
+          </p>
+          <p>
+            <strong>The plan fee comes first:</strong> Hobby $0, Pro $25 a month, Scale $499. Then you pay for compute. The smallest paid instance is $7 a month for 0.5 CPU and 512 MB. One CPU and 2 GB costs $25.
+          </p>
+          <p>
+            The free tier is where the trade-off lives. A free 512 MB instance spins down after 15 minutes with no traffic and takes roughly a minute to come back, so the first visitor after a quiet hour waits and watches a loading page.
+          </p>
+          <p>
+            You get 750 free instance hours a month, 5 GB of bandwidth and 500 build minutes. Free Postgres is 1 GB, has no backups, and expires 30 days after you create it.
+          </p>
+          <p>
+            <strong>Databases are priced separately:</strong> $6 a month for the smallest Postgres, $19 for 1 GB, $40 for 1 CPU and 2 GB.
+          </p>
+          <p>
+            Ours is simpler because we are earlier. Version 1 is free during the private developer preview. You get 3 successful deployments, and 10 deployments in total including rollbacks. No card. Your app stays live afterward.
+          </p>
+          <p>
+            We have published no pricing yet.
+          </p>
+          <p>
+            If you are costing out a year, Render is the one you can model. If you want to try something today without a card and without a sleeping app, that is us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If your stack is Python, Go or Ruby, or you need cron workers, managed Postgres and autoscaling right now, use Render. It will do the job today and we would be wasting your time to argue.
+          </p>
+          <p>
+            If you are shipping a Node or frontend project, and the part that hurts is the failure you cannot read, try us. One command, a live URL, and a diagnosis in plain words when something breaks.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-title">Still paying for a service that sleeps?</p>
+            <p class="cmp-cta-text">Move one app across and see what it costs you in minutes, not a monthly bill.</p>
+          </div>
+          <a href="/early-access/" class="shiny-cta">
+            <span>Deploy my first app free</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+              <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-render-heading">
+      <h2 id="faq-render-heading" class="cmp-h2">FAQs About Nixora vs Render</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>

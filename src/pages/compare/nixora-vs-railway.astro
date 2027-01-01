@@ -1,0 +1,961 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const pricingRows = [
+  {
+    feature: "Entry price",
+    railway: "Free $0, Hobby $5, Pro $20 a month minimum usage",
+    nixora: "Free during the private preview",
+  },
+  {
+    feature: "Free allowance",
+    railway: "$5 of usage credit a month, no card",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
+  },
+  {
+    feature: "How you are charged",
+    railway: "Per second: $20 per vCPU-month, $10 per GB-month, $0.05 per GB of egress",
+    nixora: "No pricing published yet",
+  },
+  {
+    feature: "Free tier catch",
+    railway: "Containers sleep after 5 to 10 idle minutes and wake on request",
+    nixora: "Your app stays live",
+  },
+  {
+    feature: "When credits run out",
+    railway: "Services stop until the next cycle or you upgrade",
+    nixora: "Version 1 is sized for minimal to normal traffic",
+  },
+  {
+    feature: "Free plan limits",
+    railway: "1 project, 3 services, 1 vCPU and 0.5 GB each, no cron, no custom domains on containers",
+    nixora: "Custom domains: confirm before publishing",
+  },
+];
+
+const runsRows = [
+  {
+    feature: "Static sites and frontends",
+    railway: "Yes, Websites on 28 edge locations",
+    nixora: "Yes. Vite, Astro, static Next.js, Cloudflare SSR Workers",
+  },
+  {
+    feature: "Node.js",
+    railway: "Yes",
+    nixora: "Yes, as a containerized service",
+  },
+  {
+    feature: "Python and other languages",
+    railway: "Yes, via Nixpacks or your Dockerfile",
+    nixora: "Python is in development",
+  },
+  {
+    feature: "Docker",
+    railway: "Yes",
+    nixora: "We containerize your app. You write no Dockerfile",
+  },
+  {
+    feature: "Databases",
+    railway: "Postgres, MySQL, Redis, MongoDB in a click",
+    nixora: "None of our own. Bring your own",
+  },
+  {
+    feature: "Background workers",
+    railway: "Yes, as services",
+    nixora: "In development",
+  },
+  {
+    feature: "Cron",
+    railway: "Hobby and above",
+    nixora: "Not in version 1",
+  },
+  {
+    feature: "Always on",
+    railway: "Hobby and above. Free services sleep",
+    nixora: "Confirm sleep behavior before publishing",
+  },
+];
+
+const deployingRows = [
+  {
+    feature: "Usual path",
+    railway: "Connect a repo, deploy a template, or railway up",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "Templates",
+    railway: "A large marketplace, creators earn a share of usage",
+    nixora: "Not in version 1",
+  },
+  {
+    feature: "MCP server",
+    railway: "Yes",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Config",
+    railway: "railway.json or the canvas",
+    nixora: "None. We detect the runtime",
+  },
+  {
+    feature: "Preview environments",
+    railway: "Yes, per pull request",
+    nixora: "On the roadmap",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "A failed deploy",
+    railway: "Build and deploy logs to read yourself",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    railway: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Cost visibility",
+    railway: "Usage graphs per service, billed per second",
+    nixora: "Cost views are on the roadmap",
+  },
+  {
+    feature: "Rollback",
+    railway: "Yes, redeploy a previous version",
+    nixora: "Supported. Counts toward your 10",
+  },
+  {
+    feature: "Many apps at once",
+    railway: "A canvas per project",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseRailway = [
+  "You need a database next to your app in one click. Postgres, Redis, MySQL and MongoDB are a right-click away on the canvas.",
+  "Your stack is Python, Go, Ruby or anything else with a Dockerfile. Railway runs today.",
+  "You want templates. Deploying someone else's working stack in a click saves real hours.",
+  "You like paying for exactly what you use, and you are comfortable watching a usage graph.",
+  "You need cron, custom domains on services and always-on containers, which means Hobby at $5 a month or above.",
+];
+
+const chooseNixora = [
+  'You want the failure named. Not a log to scroll, but "your app bound to localhost, bind to 0.0.0.0 instead".',
+  "You want bugs caught before the deploy. Code diagnosis reads the project first.",
+  "You want your agent to do the boring part. Claude Code, Cursor or Codex can deploy over MCP and pull the diagnostic report themselves.",
+  "You do not want a free app that sleeps between visitors, and you do not want to learn a pricing formula on day one.",
+  "You accept where we are. Private preview, Python in development, no managed databases, no cron, no autoscaling in version 1.",
+];
+
+const faqs = [
+  {
+    q: "1. Is Nixora a Railway alternative?",
+    a: "For Node and frontend projects, yes. For a Python service, a managed database or a cron job, not in version 1. Python support is in development and we provide no database of our own.",
+  },
+  {
+    q: "2. Why do Railway free services go to sleep?",
+    a: "Railway's free plan runs containers serverlessly. A service sleeps after 5 to 10 minutes without outbound traffic and wakes on the next request. Services that keep traffic flowing, such as a WebSocket bot or a queue poller, stay awake and spend credit.",
+  },
+  {
+    q: "3. What happens when Railway's $5 credit runs out?",
+    a: "Your services stop until the next billing cycle, or until you upgrade. Volumes and bucket files are kept, so your data survives.",
+  },
+  {
+    q: "4. How much does Railway actually cost for a small app?",
+    a: "Work it out from the rates. A service holding 512 MB around the clock costs roughly $5 a month in memory alone, before CPU and egress. That is why a small always-on app uses the entire free allowance.",
+  },
+  {
+    q: "5. Can Claude Code or Cursor deploy for me?",
+    a: "On both platforms, yes. The difference is what comes back. Our MCP tools return the deployment status and a diagnostic report, so the agent that wrote the code can read why its deploy failed and fix it.",
+  },
+  {
+    q: "6. How do I move an app from Railway to Nixora?",
+    a: "Point us at the same GitHub repository, copy your environment variables, and deploy. If the app uses a Railway database, keep that database and connect to it, because version 1 of Nixora does not host databases.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-railway/",
+  },
+  headline: "Nixora vs Railway: 2027 Comparison",
+  description:
+    "Railway vs Nixora on usage pricing, sleeping services, runtimes and deploy diagnosis. Checked against Railway docs, 30 December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Railway",
+      item: "https://nixora.co.in/compare/nixora-vs-railway/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Railway: 2027 Comparison"
+  description="Railway vs Nixora on usage pricing, sleeping services, runtimes and deploy diagnosis. Checked against Railway docs, 30 December 2026."
+  ogTitle="Nixora vs Railway: 2027 Comparison"
+  ogDescription="Railway vs Nixora on usage pricing, sleeping services, runtimes and deploy diagnosis. Checked against Railway docs, 30 December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-railway/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Railway</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Railway: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Railway is the platform developers recommend to each other. A repo goes in, a running service comes out, and the canvas shows you how the pieces connect. Two million people use it.
+        </p>
+        <p>
+          It also bills by the second. You pay for the vCPU, the memory, the egress and the volume your app actually uses. That is fair, and it is harder to predict than a flat $20.
+        </p>
+        <p>
+          Nixora comes at the same problem from the other end. Version 1 runs today in private preview: the CLI, the web dashboard and the MCP server. We deploy your project, diagnose the failures, and flag likely bugs before you ship.
+        </p>
+        <p>
+          Here is the honest summary. Railway runs more languages and more services than we do today. We explain failures, we work with your coding agent through MCP, and nothing sleeps on us.
+        </p>
+        <p class="cmp-promise">
+          Every Railway figure below comes from Railway's own pricing page and docs on 30 December 2026. Every Nixora claim describes version 1, and anything in development says so.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Railway: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Railway vs Nixora: Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Railway</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Railway">{row.railway}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Railway vs Nixora: What Each One Runs</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Runtime / Capability</th>
+                  <th scope="col">Railway</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {runsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Railway">{row.railway}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Railway vs Nixora: Deploying</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Railway</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deployingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Railway">{row.railway}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Railway vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Railway</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Railway">{row.railway}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">Not sure your app will run on Nixora?</p>
+          <p class="cmp-cta-text">Tell the founders what you built and they will tell you honestly whether it fits yet.</p>
+        </div>
+        <a
+          href="https://calendly.com/ceo-nixora/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="secondary-cta"
+          data-calendly
+        >
+          Book a call
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Railway If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Railway If</h2>
+          <ul class="decision-list">
+            {chooseRailway.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Railway Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Railway Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Railway sells infrastructure with excellent manners. The canvas, the templates and the per-second billing all serve one idea: give developers primitives and get out of the way.
+          </p>
+          <p>
+            Nixora sells the part after the code. Deployment is the entry point. The product is the operation: watching what is running, catching the failure, naming the fix, and eventually managing every app and agent you own from one place.
+          </p>
+          <p>
+            Run the same bad hour through both. Your agent wrote an Express API with a Postgres connection. The build succeeds and the container dies on boot.
+          </p>
+          <p>
+            Railway shows you the crash loop and the log. You read it, spot that a dependency sat in devDependencies and never installed, and fix it.
+          </p>
+          <p>
+            We read that log for you and say it in a sentence. On your tenth deployment that is a convenience. On your first it is the difference between shipping and giving up.
+          </p>
+          <p>
+            The second difference is the audience.
+          </p>
+          <p>
+            Railway was built for developers who know what a service is. We are built for the person whose AI tool just handed them one, and for the agent standing next to them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Railway Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Railway charges for resources by the second, and the rates are published plainly.
+          </p>
+          <p>
+            Memory costs about $10 per GB-month. A vCPU costs about $20 a month. Egress is $0.05 per GB. Volumes are billed per GB-second. Nothing is bundled, so your bill is literally your usage.
+          </p>
+          <p>
+            The free plan gives you $5 of that usage each cycle with no card. You get one project, up to three container services at 1 vCPU and 0.5 GB each, a 0.5 GB volume and a 10 GB bucket.
+          </p>
+          <p>
+            Railway's own docs put $5 at roughly 500 MB of RAM running around the clock, so a small always-awake app spends it.
+          </p>
+          <p>
+            Free containers sleep after 5 to 10 minutes without outbound traffic and wake on the next request. When the $5 is gone, services stop until the next cycle. Hobby at $5 a month and Pro at $20 include the same value in usage credit and lift the limits.
+          </p>
+          <p>
+            Ours is simpler because we are earlier. Version 1 is free during the private developer preview: 3 successful deployments, 10 in total including rollbacks. Your app stays live afterward, and version 1 is sized for minimal to normal traffic.
+          </p>
+          <p>
+            We have published no pricing yet.
+          </p>
+          <p>
+            If you need to forecast a year, Railway's numbers are there to model. If you want to try something tonight without a card, start with us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If you want a database, a worker and a cron job wired together this week, use Railway. It is good at exactly that.
+          </p>
+          <p>
+            If you have a project an AI tool wrote, and the hard part is everything after the code, try us. One command, a live URL, and an explanation when it breaks.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-title">Still paying for a service that sleeps?</p>
+            <p class="cmp-cta-text">Move one app across and see what it costs you in minutes, not a monthly bill.</p>
+          </div>
+          <a href="/early-access/" class="shiny-cta">
+            <span>Deploy my first app free</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+              <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-railway-heading">
+      <h2 id="faq-railway-heading" class="cmp-h2">FAQs About Nixora vs Railway</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>

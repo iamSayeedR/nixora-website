@@ -1,0 +1,959 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const whatEachIsForRows = [
+  {
+    feature: "Core job",
+    supabase: "Postgres database, auth, storage, realtime",
+    nixora: "Deploy and run your application",
+  },
+  {
+    feature: "Hosts your frontend",
+    supabase: "Not its purpose. Static hosting is not the product",
+    nixora: "Yes. Vite, Astro, static Next.js, Cloudflare SSR Workers",
+  },
+  {
+    feature: "Hosts your backend",
+    supabase: "Edge Functions only, per function",
+    nixora: "Node.js services. Python services are in development",
+  },
+  {
+    feature: "Database",
+    supabase: "The whole point. Managed Postgres",
+    nixora: "None of our own. Bring Supabase, Neon or your own Postgres",
+  },
+  {
+    feature: "Auth and storage",
+    supabase: "Built in",
+    nixora: "Not our layer. Keep using Supabase",
+  },
+  {
+    feature: "Use them together",
+    supabase: "Yes, and most people should",
+    nixora: "Yes. Supabase holds the data, we run the app",
+  },
+];
+
+const functionsServicesRows = [
+  {
+    feature: "Shape of the code",
+    supabase: "A function per endpoint",
+    nixora: "A whole application that stays up",
+  },
+  {
+    feature: "Language",
+    supabase: "JavaScript and TypeScript",
+    nixora: "Node.js today. Python in development",
+  },
+  {
+    feature: "Time limit",
+    supabase: "150 seconds on Free, 400 on Pro. 2 seconds of CPU per worker",
+    nixora: "Services keep running, with a set limit on request duration",
+  },
+  {
+    feature: "Memory",
+    supabase: "256 MB",
+    nixora: "Sized per service",
+  },
+  {
+    feature: "Bundle size",
+    supabase: "20 MB from the CLI, 5 MB from the dashboard",
+    nixora: "Your project, containerized for you",
+  },
+  {
+    feature: "Long-running work",
+    supabase: "Not the model",
+    nixora: "Background workers are in development",
+  },
+  {
+    feature: "Docker",
+    supabase: "Not applicable",
+    nixora: "We containerize your app. You write no Dockerfile",
+  },
+];
+
+const deployingRows = [
+  {
+    feature: "Usual path",
+    supabase: "supabase functions deploy, or GitHub CI",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "Preview environments",
+    supabase: "Database branching and preview branches",
+    nixora: "Preview deployments are on the roadmap",
+  },
+  {
+    feature: "MCP server",
+    supabase: "Yes",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Config",
+    supabase: "supabase/config.toml and migrations",
+    nixora: "None. We detect the runtime",
+  },
+  {
+    feature: "Rollback",
+    supabase: "Per migration and per function",
+    nixora: "Supported. Counts toward your 10",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "A failed deploy",
+    supabase: "Logs and deploy output to read",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    supabase: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Idle projects",
+    supabase: "Free projects pause after 1 week of inactivity",
+    nixora: "Your app stays live",
+  },
+  {
+    feature: "Logs",
+    supabase: "7 days on Pro, 1 day on Free",
+    nixora: "Logs, pre-flight checks, secret scans",
+  },
+  {
+    feature: "Many apps at once",
+    supabase: "One dashboard per project",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseSupabase = [
+  "You need a database today. Supabase gives you Postgres, auth, storage and realtime behind one key, and nothing we have replaces that.",
+  "Your whole backend genuinely fits in a few functions that answer a request and finish.",
+  "You want row-level security, generated APIs and a SQL editor without hiring anyone to run Postgres.",
+  "Your AI tool already wired Supabase in. Leave it there. Ripping it out buys you nothing.",
+  "You want database branching for previews, which is a genuinely good feature and we do not have it yet.",
+];
+
+const chooseNixora = [
+  "Your app is more than functions. A long-lived server, a worker or an agent loop has no home on Supabase.",
+  "You want the whole project live, frontend included, from one command instead of three services.",
+  "You want the failure named. Not a log to scroll, but \"your app bound to localhost, bind to 0.0.0.0 instead\".",
+  "You want your coding agent to deploy for you. Our MCP tools return the deployment status and the diagnostic report, so the agent that wrote the code can read why its own deployment failed.",
+  "You want to try it with no card. Be straight with yourself about the trade: we are in private preview, we have no managed database of our own, and Python services are still in development.",
+];
+
+const faqs = [
+  {
+    q: "1. Can Supabase host my frontend or my backend app?",
+    a: "Not as a general application host. Supabase runs Edge Functions, which are single functions with a 150-second ceiling on the free plan and 2 seconds of CPU per worker. A React build, an Express server or a FastAPI service needs a host. That is the gap people hit, and it is what Nixora fills.",
+  },
+  {
+    q: "2. Is Nixora a Supabase alternative?",
+    a: "No, and we would rather say so. Supabase is a database platform. We deploy and run applications. Use Supabase for Postgres, auth and storage, and use us to get the app live. We do not offer a managed database in version 1.",
+  },
+  {
+    q: "3. Why did my Supabase project stop working?",
+    a: "If it is on the free plan and nothing touches it for a week, Supabase pauses it. Free projects pause after 7 days of inactivity and you restore them from the dashboard. Paid projects do not pause.",
+  },
+  {
+    q: "4. What are the Supabase Edge Function limits?",
+    a: "Supabase's docs list 150 seconds of wall clock on Free and 400 seconds on Pro, 2 seconds of CPU per worker, 256 MB of memory, and a bundle limit of 20 MB from the CLI or 5 MB from the dashboard. Requests that idle for 150 seconds return a 504.",
+  },
+  {
+    q: "5. I built my app with Lovable or Cursor and it uses Supabase. What do I deploy where?",
+    a: "Leave the database, auth and storage on Supabase. Push the repository to GitHub, point Nixora at it, and we build and host the app. Your Supabase keys go in as environment variables.",
+  },
+  {
+    q: "6. Which is cheaper?",
+    a: "They are not the same purchase. Supabase is free until you outgrow 500 MB and 5 GB of egress, then $25 a month and up. Nixora is free during the preview with no card. We have published no pricing yet, so compare when we do.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-supabase/",
+  },
+  headline: "Nixora vs Supabase: 2027 Comparison",
+  description:
+    "Supabase vs Nixora on hosting, Edge Function limits, free-tier pausing and pricing. Checked against Supabase docs, 30 December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Supabase",
+      item: "https://nixora.co.in/compare/nixora-vs-supabase/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Supabase: 2027 Comparison"
+  description="Supabase vs Nixora on hosting, Edge Function limits, free-tier pausing and pricing. Checked against Supabase docs, 30 December 2026."
+  ogTitle="Nixora vs Supabase: 2027 Comparison"
+  ogDescription="Supabase vs Nixora on hosting, Edge Function limits, free-tier pausing and pricing. Checked against Supabase docs, 30 December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-supabase/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Supabase</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Supabase: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Supabase gives your app a database. Nixora gives your app somewhere to run. Those are different jobs, and most people need both.
+        </p>
+        <p>
+          Supabase is a backend built on Postgres. You get a database, authentication, file storage, realtime and Edge Functions, and you get them in minutes. Half the AI coding tools on the market wire it in by default.
+        </p>
+        <p>
+          What Supabase does not do is host your application. Your React frontend, your Express API, your FastAPI service and your agent still need a home. People find this out the moment their Lovable or Cursor project outgrows a single function.
+        </p>
+        <p>
+          Nixora is that home. Version 1 runs today in private preview: the CLI, the web dashboard and the MCP server. You point us at your project, we deploy it, and we tell you why it broke when it does.
+        </p>
+        <p>
+          So this page is less a fight and more a map. Where Supabase ends, we begin.
+        </p>
+        <p class="cmp-promise">
+          Every Supabase figure below comes from Supabase's own pricing page and docs on 30 December 2026. Every Nixora claim describes version 1, and anything we are still building says so.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Supabase: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Supabase vs Nixora: What Each One Is For</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Supabase</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {whatEachIsForRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Supabase">{row.supabase}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Supabase vs Nixora: Functions &amp; Services</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Runtime / Limit</th>
+                  <th scope="col">Supabase</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {functionsServicesRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Supabase">{row.supabase}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Supabase vs Nixora: Deploying</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Supabase</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deployingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Supabase">{row.supabase}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Supabase vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Supabase</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Supabase">{row.supabase}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">First thing you built with AI?</p>
+          <p class="cmp-cta-text">Shipping it is the part nobody explains. We'll do that half.</p>
+        </div>
+        <a href="/early-access/" class="shiny-cta">
+          <span>Put it online free</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+            <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Supabase If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Supabase If</h2>
+          <ul class="decision-list">
+            {chooseSupabase.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Supabase Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Supabase Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Supabase sells a backend. Nixora sells everything after the code is written.
+          </p>
+          <p>
+            That sounds like marketing until you watch what happens on a real project. Your AI tool writes a React frontend, a Supabase schema and an Express API.
+          </p>
+          <p>
+            Supabase takes the schema and the auth. Then you stop. The frontend needs hosting. The API needs a process that stays up. The environment variables need setting in three places.
+          </p>
+          <p>
+            That gap is where people stall for an afternoon, and it is the part we took.
+          </p>
+          <p>
+            The second difference is what each platform watches.
+          </p>
+          <p>
+            Supabase watches your data: rows, policies, migrations, function invocations. We watch your running software: did it build, did it start, did it bind the right port, what broke and what will break next.
+          </p>
+          <p>
+            Neither of us is trying to be the other. The honest recommendation on this page is to run both.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Supabase Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Supabase prices in quotas with real overages, and the free tier has one rule that catches everyone.
+          </p>
+          <p>
+            Free gives you 500 MB of database, 5 GB of egress, 50,000 monthly active users, 1 GB of storage and 500,000 Edge Function calls, across 2 active projects. Free projects pause after a week of inactivity. A side project you check monthly is asleep when you come back.
+          </p>
+          <p>
+            Pro starts at $25 a month per organization, with $10 of compute credit. You get 8 GB of database disk, 250 GB of egress, 100,000 monthly active users and 2 million function calls.
+          </p>
+          <p>
+            <strong>Past that you pay:</strong> $0.125 per GB of disk, $0.09 per GB of egress, $2 per million function calls. Compute add-ons run from $10 a month for Micro to $3,730 for 16XL.
+          </p>
+          <p>
+            The spend cap is on by default, which is a kindness. Turn it off and your bill follows your traffic.
+          </p>
+          <p>
+            Ours is simpler because we are earlier.
+          </p>
+          <p>
+            Nixora Version 1 is free during the private developer preview. You get 3 successful deployments, and 10 deployments in total including rollbacks. Your app stays live after that, and version 1 is sized for minimal to normal traffic.
+          </p>
+          <p>
+            We have published no pricing yet. That is a real problem if you are budgeting a year ahead, and a real advantage while the preview is free.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If what you need is a database with auth attached, use Supabase. Nothing on this page should talk you out of it.
+          </p>
+          <p>
+            If the part you are stuck on is getting the app itself live and keeping it there, that is us. Bring your Supabase keys with you.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-title">We don't run everything yet.</p>
+            <p class="cmp-cta-text">Tell Sayeed what you built and he'll say plainly whether it fits.</p>
+          </div>
+          <a
+            href="https://calendly.com/ceo-nixora/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-cta"
+            data-calendly
+          >
+            30 minutes with the founder
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-supabase-heading">
+      <h2 id="faq-supabase-heading" class="cmp-h2">FAQs About Nixora vs Supabase</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>

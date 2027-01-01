@@ -668,9 +668,10 @@ const faqSchema = {
 
   .cmp-table-wrap {
     background: #0d0f14;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.42);
     border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
   }
 
   .cmp-table {
@@ -682,22 +683,23 @@ const faqSchema = {
   }
 
   .cmp-table thead th {
-    padding: 14px 20px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #94a3b8;
-    background: #101217;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
   }
 
   .cmp-table thead th.col-nixora {
     color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
   }
 
   .cmp-table tbody th,
   .cmp-table tbody td {
     padding: 14px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     vertical-align: top;
   }
 
@@ -719,13 +721,14 @@ const faqSchema = {
   }
 
   .cmp-table tbody td.cell-nixora {
-    color: #e2e8f0;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
   }
 
   /* CTA Boxes */
   .cmp-cta-box {
-    background: #0d0f14;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
     border-radius: 14px;
     padding: 20px 24px;
     display: flex;
@@ -733,6 +736,14 @@ const faqSchema = {
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
   }
 
   .cmp-cta-inline {

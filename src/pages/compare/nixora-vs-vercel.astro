@@ -1,51 +1,189 @@
 ---
 import InnerLayout from "../../layouts/InnerLayout.astro";
 
-const comparisonRows = [
+const pricingRows = [
   {
-    feature: "Core Paradigm",
-    vercel: "Git repository push & CI/CD pipeline",
-    nixora: "Direct CLI deploy (nixora deploy), GitHub, or MCP",
+    feature: "Entry price",
+    vercel: "Hobby $0, Pro $20 a month per user",
+    nixora: "Free during the private preview",
   },
   {
-    feature: "Primary Target Workload",
-    vercel: "Frontend, Jamstack & Next.js applications",
-    nixora: "Full-stack AI apps, backend APIs & AI agents",
+    feature: "Free allowance",
+    vercel: "100 GB of fast data transfer, 1M CDN requests, 1M function invocations, 4 CPU-hours",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
   },
   {
-    feature: "Runtime Model",
-    vercel: "Serverless functions & edge compute",
-    nixora: "Containerized persistent application runtimes",
+    feature: "Deploy limits",
+    vercel: "100 deployments a day on Hobby",
+    nixora: "Version 1 is sized for minimal to normal traffic",
   },
   {
-    feature: "Execution Model",
-    vercel: "Request-driven with execution duration limits",
-    nixora: "Persistent processes for services & agent loops",
+    feature: "When you go over",
+    vercel: "Hobby projects are paused, usually for 30 days, and do not resume on their own",
+    nixora: "Your app stays live",
   },
   {
-    feature: "Containerization",
-    vercel: "Framework build output API / preset runners",
-    nixora: "Auto-detected runtime containerization",
+    feature: "Paid overages",
+    vercel: "$0.60 per million invocations, Active CPU from $0.128 an hour, builds $0.007 a minute",
+    nixora: "No pricing published yet",
   },
   {
-    feature: "Deployment Diagnostics",
-    vercel: "Build logs & runtime logs via dashboard",
-    nixora: "AI failure root-cause analysis (nixora diagnose)",
+    feature: "Card to start",
+    vercel: "Not needed on Hobby",
+    nixora: "Not needed",
+  },
+];
+
+const runsRows = [
+  {
+    feature: "Static sites and frontends",
+    vercel: "Yes. Next.js, React, Svelte, Nuxt and more",
+    nixora: "Yes. Vite, Astro, static Next.js, Cloudflare SSR Workers",
   },
   {
-    feature: "AI Agent Integration",
-    vercel: "Vercel AI SDK & manual API webhooks",
-    nixora: "MCP server live in preview; autonomous operations on roadmap",
+    feature: "Node.js",
+    vercel: "Functions, and Fluid compute for longer work",
+    nixora: "Yes, as a containerized service",
   },
   {
-    feature: "Web Management UI",
-    vercel: "Mature web console & analytics dashboard",
-    nixora: "Web Dashboard & CLI live in private preview",
+    feature: "Python",
+    vercel: "Python functions, inside the same request-shaped model",
+    nixora: "In development",
   },
   {
-    feature: "Current Availability",
-    vercel: "Publicly available global platform",
-    nixora: "Private developer preview (Pilot V1)",
+    feature: "Always-on services",
+    vercel: "Not the model. Functions start and finish",
+    nixora: "Services stay running, with a set limit on request duration",
+  },
+  {
+    feature: "Function duration",
+    vercel: "300 seconds on Hobby, up to 800 on Pro",
+    nixora: "Confirm the platform limit before publishing",
+  },
+  {
+    feature: "Background jobs",
+    vercel: "Cron and queues, within function limits",
+    nixora: "In development",
+  },
+  {
+    feature: "Docker",
+    vercel: "No container runtime",
+    nixora: "We containerize your app. You write no Dockerfile",
+  },
+  {
+    feature: "Logs on the free plan",
+    vercel: "1 hour of runtime logs",
+    nixora: "Logs, pre-flight checks, secret scans",
+  },
+];
+
+const deployingRows = [
+  {
+    feature: "Usual path",
+    vercel: "Connect a Git repo, then push",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "Git hosts",
+    vercel: "GitHub, GitLab, Bitbucket",
+    nixora: "GitHub",
+  },
+  {
+    feature: "Preview deployments",
+    vercel: "Yes, one per branch. Their best feature",
+    nixora: "On the roadmap",
+  },
+  {
+    feature: "MCP server",
+    vercel: "Yes",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Config",
+    vercel: "vercel.json",
+    nixora: "None. We detect the runtime",
+  },
+  {
+    feature: "Rollback",
+    vercel: "Instant, to any previous deployment",
+    nixora: "Supported. Counts toward your 10",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "A failed deploy",
+    vercel: "Build logs, plus AI help in the dashboard",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    vercel: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Observability",
+    vercel: "Analytics, Speed Insights, log drains, mostly paid",
+    nixora: "Logs today, deeper observability in development",
+  },
+  {
+    feature: "Going over limits",
+    vercel: "Hobby pauses. Pro bills you",
+    nixora: "Your app stays live",
+  },
+  {
+    feature: "Autoscaling",
+    vercel: "Automatic, and you pay for it",
+    nixora: "On the roadmap",
+  },
+  {
+    feature: "Many apps at once",
+    vercel: "A project list per team",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseVercel = [
+  "You are shipping Next.js. Vercel builds the framework and runs it better than anyone, and that is not a close call.",
+  "You want preview deployments on every pull request with zero setup. It is the feature teams miss most when they leave.",
+  "You want a global edge network, image optimization, analytics and a web application firewall from one vendor.",
+  "Your backend fits in functions. If each request starts and finishes inside a few hundred seconds, the serverless model is fine.",
+  "You need an SLA, SSO or compliance paperwork today. Vercel sells those. We are in private preview.",
+];
+
+const chooseNixora = [
+  "Your code has to stay up. An agent loop, a queue worker or a socket server does not fit a function.",
+  'You want the failure named. Not a log to scroll, but "your app bound to localhost, bind to 0.0.0.0 instead".',
+  "You want bugs flagged before the build, not after the deploy fails.",
+  "You want your coding agent to do the deploying. Both platforms ship MCP. Ours returns the diagnostic report, so the agent can read why its own deploy failed.",
+  "You do not want a free project paused for a month because a post did well. Vercel pauses Hobby projects that exceed the allowance, usually for 30 days. Ours stay live.",
+  "You accept the stage we are at. Private preview, Python in development, no preview deployments and no edge network in version 1.",
+];
+
+const faqs = [
+  {
+    q: "1. Is Nixora a Vercel alternative?",
+    a: "For frontends and Node apps, yes. For Next.js with preview deployments on an edge network, Vercel is the more complete product today and we would rather say so than oversell.",
+  },
+  {
+    q: "2. Can Vercel run a FastAPI or Flask app?",
+    a: "Only as functions. Vercel supports Python functions inside the same request-shaped model, with a maximum duration of 300 seconds on Hobby. A service that holds state, runs a scheduler or keeps sockets open does not fit. Our own Python support is in development, so check with us before you plan a migration.",
+  },
+  {
+    q: "3. Why did Vercel pause my Hobby project?",
+    a: "You went past an included allowance. Vercel's docs say Hobby teams that exceed limits are paused, usually for 30 days, and that the project does not resume automatically. Upgrading to Pro is the documented way back.",
+  },
+  {
+    q: "4. What does Vercel cost for a small production app?",
+    a: "Pro is $20 a month per user, then metered usage: $0.60 per million function invocations, Active CPU from $0.128 an hour and builds at $0.007 a minute. The bill moves with traffic, so model a busy month, not an average one.",
+  },
+  {
+    q: "5. Can Claude Code or Cursor deploy for me?",
+    a: "On both platforms, yes, through MCP. The difference is the return trip. Our MCP server exposes create_deployment, list_deployments and get_diagnostic_report, so the agent reads the reason a deploy failed and fixes it without you pasting logs.",
+  },
+  {
+    q: "6. How do I move a project from Vercel to Nixora?",
+    a: "A static site or a Vite, Astro or static Next.js frontend takes one deployment: point us at the repo and copy the environment variables. An app written as Vercel functions takes more work, because those handlers fold back into a normal server.",
   },
 ];
 
@@ -56,9 +194,9 @@ const articleSchema = {
     "@type": "WebPage",
     "@id": "https://nixora.co.in/compare/nixora-vs-vercel/",
   },
-  headline: "Nixora vs Vercel: Architectural Comparison for AI-Generated Software & Agents",
+  headline: "Nixora vs Vercel: 2027 Comparison",
   description:
-    "Compare Nixora vs Vercel for AI-generated applications. Explore their deployment architectures, backend workloads, persistent services, and operational capabilities.",
+    "Vercel vs Nixora on runtimes, Hobby limits, pausing, pricing and deploy diagnosis. Checked against Vercel docs, 30 December 2026.",
   image: "https://nixora.co.in/og-image-v2.png",
   author: {
     "@type": "Person",
@@ -75,8 +213,8 @@ const articleSchema = {
       url: "https://nixora.co.in/logo-full.jpg",
     },
   },
-  datePublished: "2026-08-24",
-  dateModified: "2026-12-26",
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
 };
 
 const breadcrumbSchema = {
@@ -93,18 +231,31 @@ const breadcrumbSchema = {
     },
   ],
 };
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <InnerLayout
-  title="Nixora vs Vercel | Deployment & AI Operations"
-  description="Compare Nixora and Vercel across application deployment, AI agent operations and the broader vision of intelligent software and agent operations."
-  ogTitle="Nixora vs Vercel | Different Approaches to Software & Agents"
-  ogDescription="Explore how Nixora's broader vision for AI application and agent operations differs from Vercel's focus on frontend development and deployment."
+  title="Nixora vs Vercel: 2027 Comparison"
+  description="Vercel vs Nixora on runtimes, Hobby limits, pausing, pricing and deploy diagnosis. Checked against Vercel docs, 30 December 2026."
+  ogTitle="Nixora vs Vercel: 2027 Comparison"
+  ogDescription="Vercel vs Nixora on runtimes, Hobby limits, pausing, pricing and deploy diagnosis. Checked against Vercel docs, 30 December 2026."
   canonicalURL="https://nixora.co.in/compare/nixora-vs-vercel/"
-  jsonLd={[articleSchema, breadcrumbSchema]}
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
 >
   <article class="cmp-page">
-    <!-- Hero -->
+    <!-- Hero / Intro -->
     <header class="cmp-hero">
       <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
         <a href="/compare/">Compare</a>
@@ -112,114 +263,275 @@ const breadcrumbSchema = {
         <span>Nixora vs Vercel</span>
       </nav>
 
-      <h1 class="cmp-title">Nixora vs Vercel</h1>
+      <h1 class="cmp-title">Nixora vs Vercel: 2027 Comparison</h1>
 
       <div class="cmp-intro-prose">
         <p class="cmp-lead">
-          A technical comparison between Vercel's Git-first web platform and Nixora's control plane for AI-generated software and AI agents.
+          Vercel is the default. Your AI tool suggests it, your framework was built by the same company, and one git push puts a Next.js app on a global edge network. That is a good product and this page is not going to pretend otherwise.
+        </p>
+        <p>
+          The gap shows up after the push. Vercel is a frontend cloud: functions, edge middleware and a CDN. A long-lived service, a queue worker or an agent that runs all day does not fit that shape.
+        </p>
+        <p>
+          Nixora is built for what happens after the code. Version 1 runs today in private preview: the CLI, the web dashboard and the MCP server. We deploy your project, diagnose the failure and flag likely bugs before you ship. We deploy frontends too, so this is not frontend against backend.
+        </p>
+        <p>
+          <strong>The short answer:</strong> pick Vercel for a Next.js frontend on a mature edge platform. Pick Nixora when your code has to keep running, and when you want your failures explained rather than logged.
+        </p>
+        <p class="cmp-promise">
+          Every Vercel figure below comes from Vercel's own pricing page and docs on 30 December 2026. Every Nixora claim describes version 1.
         </p>
       </div>
     </header>
 
-    <!-- Comparison Table -->
-    <section class="cmp-section" aria-labelledby="vercel-table-heading">
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
       <div class="cmp-section-head">
-        <h2 id="vercel-table-heading" class="cmp-h2">Architecture &amp; Capability Comparison</h2>
-        <p class="cmp-sub">Side-by-side breakdown of runtime model, deployment workflow, and diagnostics.</p>
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Vercel: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
       </div>
 
-      <div class="cmp-table-wrap">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th scope="col">Feature / Capability</th>
-              <th scope="col">Vercel</th>
-              <th scope="col" class="col-nixora">Nixora (Control Plane)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {comparisonRows.map((row) => (
-              <tr>
-                <th scope="row">{row.feature}</th>
-                <td data-label="Vercel">{row.vercel}</td>
-                <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Vercel vs Nixora: Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Vercel</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Vercel">{row.vercel}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-    <!-- Architectural Explanation -->
-    <section class="cmp-section" aria-labelledby="vercel-arch-heading">
-      <div class="prose-panel">
-        <h2 id="vercel-arch-heading" class="cmp-h2">Understanding the Two Architectural Approaches</h2>
-        <div class="prose-body">
-          <p>
-            Vercel is an established, industry-standard deployment platform that transformed how frontend engineering teams ship modern web applications. Built around Git repository webhooks, edge caching, and serverless compute, Vercel provides a seamless developer experience for Next.js and frontend frameworks.
-          </p>
-          <p>
-            Nixora approaches application delivery from a different angle: <strong>the operational reality of AI-generated software and AI agents</strong>. When developers write code using AI coding tools (such as Cursor, Claude Code, Codex, or Gemini CLI), they frequently produce full-stack applications with stateful backends (Python FastAPI, Flask, Express, SQLite, background workers) or autonomous agent loops. Nixora is being built as the operational control plane to containerize, deploy, diagnose, and govern these workloads with minimal friction.
-          </p>
+        <div class="table-block">
+          <h3 class="table-title">2. Vercel vs Nixora: What Each One Runs</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Runtime / Capability</th>
+                  <th scope="col">Vercel</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {runsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Vercel">{row.vercel}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Vercel vs Nixora: Deploying</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Vercel</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deployingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Vercel">{row.vercel}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Vercel vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Vercel</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Vercel">{row.vercel}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">Not sure your app will run on Nixora?</p>
+          <p class="cmp-cta-text">Tell the founders what you built and they will tell you honestly whether it fits yet.</p>
+        </div>
+        <a
+          href="https://calendly.com/ceo-nixora/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="secondary-cta"
+          data-calendly
+        >
+          Book a call
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Vercel If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
       <div class="decision-grid">
         <div class="decision-card">
-          <h2 class="cmp-h2">Frontend Serverless vs. Persistent Workloads</h2>
+          <h2 class="cmp-h2">Choose Vercel If</h2>
           <ul class="decision-list">
-            <li>
-              <strong>Vercel's Serverless Architecture:</strong> Packages backend routes into serverless functions with rapid scale-to-zero and global edge delivery. Functions enforce execution timeouts (typically 15 to 300 seconds depending on plan tier) and ephemeral filesystems, so long-running agent loops and background workers require external hosting.
-            </li>
-            <li>
-              <strong>Nixora's Containerized Model:</strong> Packages applications into standard containerized workloads with persistent process execution, allowing Python FastAPI applications, Node.js services, and long-running AI agents to run while Nixora handles dependency detection, port binding, and TLS certificates.
-            </li>
+            {chooseVercel.map((item) => (
+              <li>{item}</li>
+            ))}
           </ul>
         </div>
 
         <div class="decision-card decision-card-nixora">
-          <h2 class="cmp-h2">Diagnostics: Raw Logs vs. Guided Explanation</h2>
+          <h2 class="cmp-h2">Choose Nixora If</h2>
           <ul class="decision-list">
-            <li>Binding to <code>localhost</code> or <code>127.0.0.1</code> instead of <code>0.0.0.0</code>.</li>
-            <li>Missing production environment variables referenced in generated code.</li>
-            <li>Port mismatches between application listen calls and container ingress definitions.</li>
-            <li>
-              Instead of scrolling raw build logs, <code>nixora diagnose</code> inspects container execution failures, explains the configuration mistake in plain terms, and provides remediation guidance.
-            </li>
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
           </ul>
         </div>
       </div>
+    </section>
 
+    <!-- Where Nixora vs Vercel Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
       <div class="prose-panel">
-        <h2 class="cmp-h2">Workflow &amp; Current Implementation Status</h2>
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Vercel Really Differ</h2>
         <div class="prose-body">
           <p>
-            Vercel operates around a Git-centric workflow where pushing to GitHub, GitLab, or Bitbucket triggers automated CI/CD builds and preview branches. Nixora focuses on rapid AI-native iteration: run <code>nixora deploy</code> from your terminal, deploy from the Web Dashboard, or let coding agents deploy via the live MCP server.
+            Vercel is a build pipeline with a CDN at the end. Your framework produces output, Vercel serves it fast, and functions fill the gaps. Fluid compute stretched that model, but the shape is the same.
           </p>
           <p>
-            <strong>Vercel Today:</strong> A mature global platform serving billions of requests with team governance, enterprise security, preview deployments, and analytics.
+            Nixora starts from a different premise. Writing software got cheap. Running it did not.
           </p>
           <p>
-            <strong>Nixora Today:</strong> Private developer preview (Pilot V1) with live CLI, Web Dashboard, and MCP Server application deployment, automated containerization, and failure diagnosis. Multi-provider infrastructure management and autonomous lifecycle operations are active roadmap areas.
+            Think about the last time an AI tool wrote you an app. The code took an hour. Then you spent the afternoon on the port, the environment variables and the certificate. The week after, something fell over at 3am and you read logs to work out why.
           </p>
           <p>
-            Explore our <a href="/compare/nixora-vs-netlify/" class="inline-link">Nixora vs Netlify</a> and <a href="/compare/nixora-vs-traditional-cloud/" class="inline-link">Nixora vs Traditional Cloud</a> comparisons, or read <a href="/resources/why-ai-agent-output-wont-run-in-production/" class="inline-link">Why AI Coding Agent Output Fails in Production</a>.
+            That afternoon is our product. Deployment is how you get in the door.
+          </p>
+          <p>
+            The second difference is who the platform expects at the keyboard.
+          </p>
+          <p>
+            Vercel assumes a frontend developer.
+          </p>
+          <p>
+            We assume a developer and the agent next to them, which is why MCP is in version 1 and why our tools hand back diagnosis instead of a log stream.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Vercel Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Vercel's Hobby plan is generous, and it has one rule worth reading twice.
+          </p>
+          <p>
+            Free gives you 100 GB of fast data transfer, 10 GB of fast origin transfer, 1 million CDN requests, 1 million function invocations, 4 CPU-hours of active compute, 360 GB-hours of provisioned memory, 5,000 image transformations and up to 100 deployments a day.
+          </p>
+          <p>
+            Go past that on Hobby and Vercel pauses the project. Their docs say pauses usually last 30 days and the project does not resume automatically. A side project that gets written about on a Tuesday can be down until February.
+          </p>
+          <p>
+            Pro costs $20 a month per user, lifts the ceilings and meters the rest: $0.60 per million invocations, Active CPU from $0.128 an hour, provisioned memory from $0.0106 per GB-hour and builds at $0.007 a minute.
+          </p>
+          <p>
+            Ours is simpler because we are earlier. Version 1 is free during the private developer preview: 3 successful deployments, 10 in total including rollbacks, no card. Your app stays live afterward, and version 1 is sized for minimal to normal traffic.
+          </p>
+          <p>
+            That is not a better deal than Vercel's Hobby plan and we will not claim it is. It is a smaller, clearer one, with no risk of a paused project while you try us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If you are building a Next.js frontend, use Vercel. Preview deployments alone are worth it.
+          </p>
+          <p>
+            If the hard part is keeping the thing running and understanding why it broke, try us. One command, a live URL, and an explanation in plain words.
           </p>
         </div>
 
+        <!-- CTA Box 2 -->
         <div class="cmp-cta-box cmp-cta-inline">
           <div class="cmp-cta-copy">
-            <p class="cmp-cta-text">
-              Get free early access: 3 deployments, no credit card, no Dockerfile.
-            </p>
+            <p class="cmp-cta-title">First thing you built with AI?</p>
+            <p class="cmp-cta-text">Shipping it is the part nobody explains. We'll do that half.</p>
           </div>
           <a href="/early-access/" class="shiny-cta">
-            <span>Get Early Access</span>
+            <span>Put it online free</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
               <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
             </svg>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-vercel-heading">
+      <h2 id="faq-vercel-heading" class="cmp-h2">FAQs About Nixora vs Vercel</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   </article>
@@ -252,14 +564,12 @@ const breadcrumbSchema = {
     color: #94a3b8;
   }
 
-  .cmp-breadcrumb a,
-  .inline-link {
+  .cmp-breadcrumb a {
     color: #c4b5fd;
     text-decoration: none;
   }
 
-  .cmp-breadcrumb a:hover,
-  .inline-link:hover {
+  .cmp-breadcrumb a:hover {
     text-decoration: underline;
   }
 
@@ -279,11 +589,30 @@ const breadcrumbSchema = {
     max-width: 78ch;
   }
 
-  .cmp-lead {
+  .cmp-intro-prose p {
     margin: 0;
-    font-size: 18px;
-    line-height: 1.65;
-    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-intro-prose strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
   }
 
   .cmp-section {
@@ -300,10 +629,10 @@ const breadcrumbSchema = {
 
   .cmp-h2 {
     margin: 0;
-    font-size: clamp(22px, 2.8vw, 28px);
+    font-size: clamp(22px, 2.8vw, 30px);
     font-weight: 500;
     letter-spacing: -0.02em;
-    line-height: 1.25;
+    line-height: 1.2;
     color: #f8fafc;
   }
 
@@ -313,11 +642,31 @@ const breadcrumbSchema = {
     color: #94a3b8;
   }
 
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
   .cmp-table-wrap {
     background: #0d0f14;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.42);
     border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
   }
 
   .cmp-table {
@@ -329,22 +678,23 @@ const breadcrumbSchema = {
   }
 
   .cmp-table thead th {
-    padding: 14px 20px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #94a3b8;
-    background: #101217;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
   }
 
   .cmp-table thead th.col-nixora {
     color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
   }
 
   .cmp-table tbody th,
   .cmp-table tbody td {
     padding: 14px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     vertical-align: top;
   }
 
@@ -354,20 +704,103 @@ const breadcrumbSchema = {
   }
 
   .cmp-table tbody th {
-    width: 26%;
+    width: 24%;
     font-weight: 500;
     color: #f8fafc;
   }
 
   .cmp-table tbody td {
-    width: 37%;
+    width: 38%;
     color: #94a3b8;
+    font-variant-numeric: tabular-nums;
   }
 
   .cmp-table tbody td.cell-nixora {
-    color: #e2e8f0;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
   }
 
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
   .decision-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -395,16 +828,11 @@ const breadcrumbSchema = {
     flex-direction: column;
     gap: 12px;
     font-size: 14px;
-    line-height: 1.65;
+    line-height: 1.6;
     color: #cbd5e1;
   }
 
-  .decision-list strong,
-  .prose-body strong {
-    color: #f8fafc;
-    font-weight: 500;
-  }
-
+  /* Prose Panels */
   .prose-panel {
     background: #0d0f14;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -419,7 +847,7 @@ const breadcrumbSchema = {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-width: 78ch;
+    max-width: 76ch;
   }
 
   .prose-body p {
@@ -429,55 +857,71 @@ const breadcrumbSchema = {
     color: #94a3b8;
   }
 
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.9em;
-    color: #c4b5fd;
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
   }
 
-  .cmp-cta-box {
-    background: #101217;
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
-    padding: 20px 24px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .cmp-cta-inline {
-    margin-top: 8px;
-  }
-
-  .cmp-cta-copy {
-    flex: 1 1 320px;
-  }
-
-  .cmp-cta-text {
-    margin: 0;
+    gap: 16px;
     font-size: 15px;
-    line-height: 1.55;
-    color: #e2e8f0;
+    font-weight: 500;
+    color: #f8fafc;
   }
 
-  .cmp-cta-box .shiny-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
+  .faq-q::-webkit-details-marker {
+    display: none;
   }
 
-  .cta-icon {
-    width: 16px;
-    height: 16px;
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
     flex-shrink: 0;
   }
 
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
   .shiny-cta:focus-visible,
-  .cmp-breadcrumb a:focus-visible,
-  .inline-link:focus-visible {
+  .cmp-breadcrumb a:focus-visible {
     outline: 2px solid #a78bfa;
     outline-offset: 2px;
   }

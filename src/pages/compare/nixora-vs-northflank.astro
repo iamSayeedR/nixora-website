@@ -1,0 +1,965 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const pricingRows = [
+  {
+    feature: "Entry price",
+    northflank: "Free Sandbox, then pay as you go",
+    nixora: "Free during the private preview",
+  },
+  {
+    feature: "Free allowance",
+    northflank: "2 services, 2 jobs, 1 database, up to $20 of resources a month",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
+  },
+  {
+    feature: "Card to start",
+    northflank: "Required, even on the free Sandbox",
+    nixora: "Not needed",
+  },
+  {
+    feature: "Compute rates",
+    northflank: "$0.01667 per vCPU-hour, $0.00833 per GB-hour of memory",
+    nixora: "No pricing published yet",
+  },
+  {
+    feature: "Storage and egress",
+    northflank: "$0.11657 per GiB-month of NVMe, $0.06 per GB of egress",
+    nixora: "Included in the preview",
+  },
+  {
+    feature: "Sleeping",
+    northflank: "No. Free services stay on",
+    nixora: "Your app stays live",
+  },
+  {
+    feature: "GPUs",
+    northflank: "L4 from $0.80 an hour up to B200 at $5.87",
+    nixora: "Not in version 1",
+  },
+];
+
+const runsRows = [
+  {
+    feature: "Static sites and frontends",
+    northflank: "Yes",
+    nixora: "Yes. Vite, Astro, static Next.js, Cloudflare SSR Workers",
+  },
+  {
+    feature: "Node.js",
+    northflank: "Yes, as a container",
+    nixora: "Yes, as a containerized service",
+  },
+  {
+    feature: "Python and anything else",
+    northflank: "Yes, any language in a container",
+    nixora: "Python is in development",
+  },
+  {
+    feature: "Docker",
+    northflank: "Yes. Bring your Dockerfile or use buildpacks",
+    nixora: "We containerize your app. You write no Dockerfile",
+  },
+  {
+    feature: "Databases",
+    northflank: "Managed Postgres, MySQL, Redis, MongoDB",
+    nixora: "None of our own. Bring your own",
+  },
+  {
+    feature: "Jobs and cron",
+    northflank: "Yes, first-class",
+    nixora: "In development",
+  },
+  {
+    feature: "GPUs and AI workloads",
+    northflank: "Yes, including B200 and H100 classes",
+    nixora: "Not in version 1",
+  },
+  {
+    feature: "Your own cloud account",
+    northflank: "Yes, BYOC on AWS, GCP, Azure and others",
+    nixora: "No. We run it for you",
+  },
+];
+
+const deployingRows = [
+  {
+    feature: "Usual path",
+    northflank: "Connect a repo, define a service, pick a resource plan",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "Decisions before launch",
+    northflank: "Service type, plan, region, build method",
+    nixora: "None. We detect the runtime",
+  },
+  {
+    feature: "Config as code",
+    northflank: "Yes, templates and pipelines",
+    nixora: "None in version 1",
+  },
+  {
+    feature: "MCP server",
+    northflank: "Yes",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Preview environments",
+    northflank: "Yes, per pull request",
+    nixora: "On the roadmap",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "A failed deploy",
+    northflank: "Build and runtime logs, plus metrics",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    northflank: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Observability",
+    northflank: "Metrics, logs and alerts built in",
+    nixora: "Logs today, deeper observability in development",
+  },
+  {
+    feature: "Scaling",
+    northflank: "Horizontal and vertical autoscaling",
+    nixora: "On the roadmap",
+  },
+  {
+    feature: "Rollback",
+    northflank: "Yes, to a previous build",
+    nixora: "Supported. Counts toward your 10",
+  },
+  {
+    feature: "Many apps at once",
+    northflank: "Projects with full RBAC",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseNorthflank = [
+  "You run containers in production and you want control: regions, resource plans, pipelines, autoscaling and role-based access.",
+  "You need GPUs. Northflank rents them from $0.80 an hour for an L4 up to $5.87 for a B200, which is not a market we are in.",
+  "You want to deploy into your own AWS, GCP or Azure account and keep the cloud bill where it is.",
+  "You need managed databases, jobs and cron next to your services.",
+  "Your stack is Python, Go, Rust or anything else with a Dockerfile. Northflank runs all of it today. Our Python support is in development.",
+];
+
+const chooseNixora = [
+  "You want to deploy without learning a platform first. No service type, no resource plan, no Dockerfile.",
+  'You want the failure named. Not a log to scroll, but "your app bound to localhost, bind to 0.0.0.0 instead".',
+  "You want bugs flagged before the build rather than after the container crash-loops.",
+  "You want your coding agent in the loop. Claude Code or Cursor can deploy over MCP and read the diagnostic report themselves.",
+  "You want to try something without putting a card down. Northflank asks for one even on the free Sandbox.",
+  "You accept where we are. Private preview, Python in development, no managed databases, no GPUs, no BYOC in version 1.",
+];
+
+const faqs = [
+  {
+    q: "1. Is Nixora a Northflank alternative?",
+    a: "For a simple Node or frontend project, yes, and we are easier to start. For containers in production, GPUs, managed databases or BYOC, Northflank does more than version 1 of Nixora does. Python support is in development here.",
+  },
+  {
+    q: "2. Is Northflank's free tier really free?",
+    a: "It is free in money but not in friction. The Sandbox covers 2 services, 2 jobs, 1 database and up to $20 of resources a month, with no sleeping, but you must add a payment method before you can use it.",
+  },
+  {
+    q: "3. Do Northflank services sleep when idle?",
+    a: "No. That is one of its better details. Free Sandbox services stay running, unlike free tiers that spin down after a quiet quarter of an hour.",
+  },
+  {
+    q: "4. What does Northflank cost for a small always-on service?",
+    a: "Work it from the rates: $0.01667 per vCPU-hour and $0.00833 per GB-hour. A service with half a vCPU and 1 GB running all month lands in the region of $12, which is also roughly their smallest fixed compute plan.",
+  },
+  {
+    q: "5. Do I need to know Docker or Kubernetes to use Nixora?",
+    a: "No. You write no Dockerfile and choose no resource plan. We detect the runtime and containerize the project for you. Northflank will happily take your Dockerfile if you have one.",
+  },
+  {
+    q: "6. Can my AI coding agent deploy for me?",
+    a: "Both platforms expose an MCP server. Ours returns create_deployment, list_deployments and get_diagnostic_report, so the agent that wrote the code can deploy it and then read why the deploy failed.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-northflank/",
+  },
+  headline: "Nixora vs Northflank: 2027 Comparison",
+  description:
+    "Northflank vs Nixora on containers, BYOC, GPU pricing and deploy diagnosis. Checked against Northflank docs, 30 December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Northflank",
+      item: "https://nixora.co.in/compare/nixora-vs-northflank/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Northflank: 2027 Comparison"
+  description="Northflank vs Nixora on containers, BYOC, GPU pricing and deploy diagnosis. Checked against Northflank docs, 30 December 2026."
+  ogTitle="Nixora vs Northflank: 2027 Comparison"
+  ogDescription="Northflank vs Nixora on containers, BYOC, GPU pricing and deploy diagnosis. Checked against Northflank docs, 30 December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-northflank/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Northflank</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Northflank: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Northflank is the serious one in this comparison. It runs containers, jobs, databases and GPUs, it deploys into your own cloud account, and it does not sleep your services on the free tier. Teams run real production on it.
+        </p>
+        <p>
+          It also expects you to know what you are doing. Services, jobs, addons, build pipelines, resource plans and BYOC clusters are all concepts you choose between before anything is live.
+        </p>
+        <p>
+          Nixora removes that choice. Version 1 runs today in private preview: the CLI, the web dashboard and the MCP server. Point us at the repository, we detect the runtime, containerize the app and give you a URL. When it breaks, we say why.
+        </p>
+        <p>
+          <strong>The honest summary:</strong> Northflank does far more than we do today. We are easier to start, and we explain failures rather than filing them.
+        </p>
+        <p class="cmp-promise">
+          Every Northflank figure below comes from Northflank's own pricing page and docs on 30 December 2026. Every Nixora claim describes version 1.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Northflank: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Northflank vs Nixora: Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Northflank</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Northflank">{row.northflank}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Northflank vs Nixora: What Each One Runs</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Runtime / Capability</th>
+                  <th scope="col">Northflank</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {runsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Northflank">{row.northflank}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Northflank vs Nixora: Deploying</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Northflank</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deployingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Northflank">{row.northflank}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Northflank vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Northflank</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Northflank">{row.northflank}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">Not sure your app will run on Nixora?</p>
+          <p class="cmp-cta-text">Tell the founders what you built and they will tell you honestly whether it fits yet.</p>
+        </div>
+        <a
+          href="https://calendly.com/ceo-nixora/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="secondary-cta"
+          data-calendly
+        >
+          Book a call
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Northflank If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Northflank If</h2>
+          <ul class="decision-list">
+            {chooseNorthflank.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Northflank Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Northflank Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Northflank gives you a very good control panel for infrastructure. Nixora is trying to be the layer that operates the software and agents for you.
+          </p>
+          <p>
+            The split shows up in what each one asks of you. Northflank asks what kind of workload this is, which plan it should run on, which region, which build method. Those are the right questions for a platform team and the wrong ones for someone whose agent wrote an API an hour ago.
+          </p>
+          <p>
+            We ask for the repository.
+          </p>
+          <p>
+            It shows up again when things break. Northflank hands you logs, metrics and alerts, which is everything you need if you can read them. We read them and tell you the cause in a sentence, in the terminal you were already in, and hand the same report to your agent over MCP.
+          </p>
+          <p>
+            Northflank is further along on infrastructure than we are, by a distance. We are further along on explaining what went wrong, and that is the half we are betting on.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Northflank Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Northflank charges for resources with no plan fee, and the rates are clear.
+          </p>
+          <p>
+            Compute is $0.01667 per vCPU-hour and $0.00833 per GB-hour of memory. Persistent NVMe storage is $0.11657 per GiB-month and egress is $0.06 per GB. Fixed compute plans run from $12 a month for nf-compute-50 up to $192 for nf-compute-800-1.
+          </p>
+          <p>
+            The free Sandbox gives you 2 services, 2 jobs and 1 database, up to $20 of resources a month, and nothing sleeps. You do need a payment method on file to use it, which rules it out if you are just poking around.
+          </p>
+          <p>
+            GPUs are priced separately: an L4 at $0.80 an hour, up to a B200 at $5.87. If you are serving models, that is a genuine reason to be there rather than here.
+          </p>
+          <p>
+            Ours is simpler because we are earlier. Version 1 is free during the private developer preview: 3 successful deployments, 10 in total including rollbacks, no card. Your app stays live afterward, and version 1 is sized for minimal to normal traffic.
+          </p>
+          <p>
+            If you want to model a production bill, Northflank's numbers are there. If you want to test a platform tonight without handing over a card, start with us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If you are running production containers, GPUs or your own cloud account, use Northflank. It is a more capable platform than ours today and we are not going to argue the point.
+          </p>
+          <p>
+            If you have a project an AI tool wrote and you want it live without learning a platform, try us. One command, a URL with HTTPS, and a plain answer when something breaks.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-title">Still paying for a service that sleeps?</p>
+            <p class="cmp-cta-text">Move one app across and see what it costs you in minutes, not a monthly bill.</p>
+          </div>
+          <a href="/early-access/" class="shiny-cta">
+            <span>Deploy my first app free</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+              <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-northflank-heading">
+      <h2 id="faq-northflank-heading" class="cmp-h2">FAQs About Nixora vs Northflank</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-intro-prose strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>

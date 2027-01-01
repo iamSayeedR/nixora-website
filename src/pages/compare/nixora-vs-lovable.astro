@@ -1,0 +1,961 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const whatForRows = [
+  {
+    feature: "Core job",
+    lovable: "Write the app from a prompt",
+    nixora: "Deploy and run the app",
+  },
+  {
+    feature: "You start with",
+    lovable: "An idea in a text box",
+    nixora: "Code you already have",
+  },
+  {
+    feature: "Writes code for you",
+    lovable: "Yes, that is the product",
+    nixora: "No. We deploy what exists",
+  },
+  {
+    feature: "Hosting",
+    lovable: "Publishing to a lovable.app subdomain",
+    nixora: "Full deployment of your project",
+  },
+  {
+    feature: "Custom domain",
+    lovable: "Paid plans",
+    nixora: "Confirm support before publishing",
+  },
+  {
+    feature: "Own the code",
+    lovable: "Yes, synced to GitHub, GitLab or Bitbucket",
+    nixora: "Yes, it stays yours",
+  },
+  {
+    feature: "Use both together",
+    lovable: "Build in Lovable, deploy with us",
+    nixora: "Yes",
+  },
+];
+
+const pricingRows = [
+  {
+    feature: "Entry price",
+    lovable: "Free $0, Pro $25, Business $50 a month",
+    nixora: "Free during the private preview",
+  },
+  {
+    feature: "Free allowance",
+    lovable: "5 lovable.app domains, publishing by invitation only",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
+  },
+  {
+    feature: "How you are charged",
+    lovable: "Credits. Pro includes 100 a month, with top-ups",
+    nixora: "No pricing published yet",
+  },
+  {
+    feature: "What a credit buys",
+    lovable: "A button color change costs 0.50. Adding auth costs 1.20. A landing page with 3 images costs 1.70",
+    nixora: "Not applicable. We do not write the code",
+  },
+  {
+    feature: "Credits expire",
+    lovable: "Monthly credits roll over on paid plans",
+    nixora: "Not applicable",
+  },
+  {
+    feature: "Card to start",
+    lovable: "Not needed on the free plan",
+    nixora: "Not needed",
+  },
+];
+
+const shippingRows = [
+  {
+    feature: "Deploy path",
+    lovable: "Publish from the editor",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "Git sync",
+    lovable: "GitHub, GitLab and Bitbucket",
+    nixora: "GitHub",
+  },
+  {
+    feature: "Backend",
+    lovable: "Wired to a managed backend for you",
+    nixora: "Node.js services today. Python in development",
+  },
+  {
+    feature: "Background workers and cron",
+    lovable: "Not the model",
+    nixora: "In development",
+  },
+  {
+    feature: "MCP server",
+    lovable: "Not the model. You prompt in the editor",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Config",
+    lovable: "None. The editor handles it",
+    nixora: "None. We detect the runtime",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "Something breaks",
+    lovable: "Prompt the editor to fix it, which spends credits",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    lovable: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Who does the fixing",
+    lovable: "Lovable's agent, inside Lovable",
+    nixora: "Your own agent over MCP, or you. Nixora agents come later",
+  },
+  {
+    feature: "Rollback",
+    lovable: "Version history in the editor",
+    nixora: "Supported. Counts toward your 10",
+  },
+  {
+    feature: "Logs",
+    lovable: "Not the focus of the product",
+    nixora: "Logs, pre-flight checks, secret scans",
+  },
+  {
+    feature: "Many apps at once",
+    lovable: "A project list",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseLovable = [
+  "You have no code yet. Nothing we do starts from a prompt, and Lovable starts from nothing but.",
+  "You want a prototype in front of someone today. A working app from a text box is a real advantage and Lovable earns it.",
+  "You do not want to think about a backend, a schema or auth. Lovable wires those for you.",
+  "You want to keep iterating in plain English rather than in a code editor.",
+  "The app is small, it lives on a lovable.app address, and that is enough.",
+];
+
+const chooseNixora = [
+  "The app exists and the problem is running it. That is the whole reason we exist.",
+  "You want your own stack: your repository, your environment variables, your backend, no editor in the middle.",
+  'You want the failure named. Not a log to scroll, but "your app bound to localhost, bind to 0.0.0.0 instead".',
+  "You want the agent you already use, Claude Code or Cursor, to deploy and read the diagnostic report over MCP.",
+  "You are building more than one. Watching, fixing and managing several apps and agents is the direction we are going.",
+  "You accept the stage we are at. Private preview, Python in development, and we write no code for you.",
+];
+
+const faqs = [
+  {
+    q: "1. Is Nixora a Lovable alternative?",
+    a: "No. Lovable writes applications from prompts. We deploy and run applications you already have. They fit together: build there, ship here.",
+  },
+  {
+    q: "2. Can I host a Lovable app somewhere else?",
+    a: "Yes. Lovable syncs your project to GitHub, GitLab or Bitbucket, so the code is yours. Push it to GitHub, point Nixora at the repository, and we build and host it.",
+  },
+  {
+    q: "3. How much does it cost to keep fixing a Lovable app?",
+    a: "Every change costs credits. Lovable's own examples put a button color change at 0.50 credits and adding auth at 1.20, with Pro including 100 credits a month for $25. Budget for maintenance, not just for the build.",
+  },
+  {
+    q: "4. Why would I move a Lovable app to Nixora?",
+    a: "Usually for control. A custom backend, background workers, your own environment variables, your own repository and deploy pipeline. Also for diagnosis: we tell you why a deploy or a boot failed instead of asking you to prompt your way out of it.",
+  },
+  {
+    q: "5. Do I need to know DevOps to deploy a Lovable project on Nixora?",
+    a: "No. You write no Dockerfile and no config. Point us at the repository or run one command, and we detect the runtime and containerize the app.",
+  },
+  {
+    q: "6. Can my AI coding tool deploy to Nixora?",
+    a: "Yes. Our MCP server is live in version 1. Claude Code, Cursor or Codex can call create_deployment and then read get_diagnostic_report to see why a deploy failed.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-lovable/",
+  },
+  headline: "Nixora vs Lovable: 2027 Comparison",
+  description:
+    "Lovable vs Nixora on building versus running apps, credits, hosting limits and deploy diagnosis. Checked 30 December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Lovable",
+      item: "https://nixora.co.in/compare/nixora-vs-lovable/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Lovable: 2027 Comparison"
+  description="Lovable vs Nixora on building versus running apps, credits, hosting limits and deploy diagnosis. Checked 30 December 2026."
+  ogTitle="Nixora vs Lovable: 2027 Comparison"
+  ogDescription="Lovable vs Nixora on building versus running apps, credits, hosting limits and deploy diagnosis. Checked 30 December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-lovable/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Lovable</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Lovable: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Lovable writes the app. Nixora runs it.
+        </p>
+        <p>
+          If you are choosing between them, you are probably asking the wrong question, because most people end up using both.
+        </p>
+        <p>
+          Lovable turns a prompt into a working product with a frontend, a database and auth, and it publishes to a lovable.app address. For the first week that feels like magic.
+        </p>
+        <p>
+          Then you want a custom domain, a background job, a real backend and control over your own stack. Lovable syncs the code to GitHub so you can take it with you. The question becomes where it goes next.
+        </p>
+        <p>
+          That is our half. Version 1 of Nixora runs today in private preview: the CLI, the web dashboard and the MCP server. We take the repository, deploy it, tell you why it broke, and flag bugs before you ship.
+        </p>
+        <p class="cmp-promise">
+          Every Lovable figure below comes from Lovable's own pricing page on 30 December 2026. Every Nixora claim describes version 1.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Lovable: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Lovable vs Nixora: What Each One Is For</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Focus</th>
+                  <th scope="col">Lovable</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {whatForRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Lovable">{row.lovable}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Lovable vs Nixora: Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pricing</th>
+                  <th scope="col">Lovable</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Lovable">{row.lovable}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Lovable vs Nixora: Shipping and Ownership</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Shipping</th>
+                  <th scope="col">Lovable</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shippingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Lovable">{row.lovable}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Lovable vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Lovable</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Lovable">{row.lovable}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">Your app works. Now it needs to live somewhere that isn't a tab.</p>
+          <p class="cmp-cta-text">Bring the repo, keep the code, get a URL.</p>
+        </div>
+        <a href="/early-access/" class="shiny-cta">
+          <span>Move my project out</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+            <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Lovable If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Lovable If</h2>
+          <ul class="decision-list">
+            {chooseLovable.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Lovable Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Lovable Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Lovable sells the writing. Nixora sells everything after the writing.
+          </p>
+          <p>
+            Those two sentences describe the whole relationship, and the handoff between them is where people get stuck.
+          </p>
+          <p>
+            Here is the sequence we see every week. Lovable builds the app in an afternoon. It looks great on the lovable.app URL. Then the real requirements arrive: a custom domain, a worker that sends email, an API someone else calls, a staging copy. You export to GitHub, open the repo, and realize nobody has deployed anything in this list yet.
+          </p>
+          <p>
+            That is the moment we are built for. Point us at the repository and we build it, containerize it and give you a URL with HTTPS. When it fails we tell you the cause in a sentence.
+          </p>
+          <p>
+            The second difference is who fixes things.
+          </p>
+          <p>
+            In Lovable you prompt the editor and spend credits. With us, the fix goes to whichever agent you already pay for, through MCP, and the platform hands it the diagnosis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Lovable Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Lovable prices in credits, and a credit is a unit of AI work rather than a unit of hosting.
+          </p>
+          <p>
+            Free costs nothing, gives you 5 lovable.app domains and limits publishing to people you invite. Pro is $25 a month with 100 monthly credits, custom domains, rollover and top-ups. Business is $50 and Enterprise is quoted.
+          </p>
+          <p>
+            Their own examples make the unit concrete: changing a button color costs about 0.50 credits, removing the footer about 0.90, adding authentication about 1.20, and generating a landing page with three images about 1.70. Every fix after launch is also a credit.
+          </p>
+          <p>
+            That is the part worth planning for. Building is cheap on Lovable, and maintenance is a meter.
+          </p>
+          <p>
+            Ours is simpler because we are earlier and because we are not writing code. Version 1 is free during the private developer preview: 3 successful deployments, 10 in total including rollbacks, no card. Your app stays live afterward.
+          </p>
+          <p>
+            Running both is the normal outcome. Build on Lovable's free or Pro plan, deploy with us for nothing while the preview is open.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If you have an idea and no code, start with Lovable. We cannot help you with an empty folder.
+          </p>
+          <p>
+            If Lovable already built it and you are staring at a GitHub repo wondering where it goes, that is us. One command, a live URL, and a plain answer when it breaks.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-title">Not sure your app will run on Nixora?</p>
+            <p class="cmp-cta-text">Tell the founders what you built and they will tell you honestly whether it fits yet.</p>
+          </div>
+          <a
+            href="https://calendly.com/ceo-nixora/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="secondary-cta"
+            data-calendly
+          >
+            Book a call
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-lovable-heading">
+      <h2 id="faq-lovable-heading" class="cmp-h2">FAQs About Nixora vs Lovable</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>

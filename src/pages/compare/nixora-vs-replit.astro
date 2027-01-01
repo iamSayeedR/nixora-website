@@ -1,0 +1,946 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+
+const whatForRows = [
+  {
+    feature: "Core job",
+    replit: "Write, run and host the app in one place",
+    nixora: "Deploy and run the app you already have",
+  },
+  {
+    feature: "You start with",
+    replit: "A prompt or a blank Repl",
+    nixora: "Code in a repository",
+  },
+  {
+    feature: "Writes code for you",
+    replit: "Yes, Replit Agent",
+    nixora: "No. We deploy what exists",
+  },
+  {
+    feature: "Where you work",
+    replit: "The browser IDE",
+    nixora: "Your editor and your terminal",
+  },
+  {
+    feature: "Hosting",
+    replit: "Four deployment types to choose between",
+    nixora: "One path. We detect the runtime",
+  },
+  {
+    feature: "Own the code",
+    replit: "Yes, export or sync to GitHub",
+    nixora: "Yes, it stays yours",
+  },
+];
+
+const pricingRows = [
+  {
+    feature: "Entry price",
+    replit: "Free Mode $0, Core $20 a month, Pro $100",
+    nixora: "Free during the private preview",
+  },
+  {
+    feature: "Free allowance",
+    replit: "Up to 30 hours of chat and 60 projects",
+    nixora: "3 successful deployments, 10 in total including rollbacks",
+  },
+  {
+    feature: "How you are charged",
+    replit: "Monthly fee plus model credits, then usage",
+    nixora: "No pricing published yet",
+  },
+  {
+    feature: "Included credit",
+    replit: "$20 of model credit on Core, $100 on Pro",
+    nixora: "Not applicable",
+  },
+  {
+    feature: "Hosting billed separately",
+    replit: "Yes, per deployment type and usage",
+    nixora: "Included in the preview",
+  },
+  {
+    feature: "Card to start",
+    replit: "Not needed in Free Mode",
+    nixora: "Not needed",
+  },
+];
+
+const deployingRows = [
+  {
+    feature: "Deploy path",
+    replit: "Pick a deployment type in the workspace",
+    nixora: "nixora deploy, GitHub, or upload a source bundle",
+  },
+  {
+    feature: "Choices you must make",
+    replit: "Autoscale, Reserved VM, Static or Scheduled",
+    nixora: "None. We detect the runtime",
+  },
+  {
+    feature: "Always on",
+    replit: "Reserved VM",
+    nixora: "Services stay running. Confirm the limits",
+  },
+  {
+    feature: "Git",
+    replit: "Export or connect GitHub",
+    nixora: "GitHub",
+  },
+  {
+    feature: "MCP server",
+    replit: "Not the model. You prompt the Agent",
+    nixora: "Yes. create_deployment, list_deployments, get_diagnostic_report",
+  },
+  {
+    feature: "Persistent files",
+    replit: "Published apps do not keep filesystem writes. Use a database or object storage",
+    nixora: "Use a database or object storage. Confirm volume support",
+  },
+];
+
+const afterShipsRows = [
+  {
+    feature: "Something breaks",
+    replit: "Prompt the Agent to fix it, which spends credits",
+    nixora: "Root cause and fix in the CLI, the dashboard and MCP",
+  },
+  {
+    feature: "Before you ship",
+    replit: "Not offered",
+    nixora: "Code diagnosis flags likely bugs",
+  },
+  {
+    feature: "Who does the fixing",
+    replit: "Replit's Agent, inside Replit",
+    nixora: "Your own agent over MCP, or you. Nixora agents come later",
+  },
+  {
+    feature: "Database rollback",
+    replit: "28 days on Pro",
+    nixora: "Not in version 1. Bring your own database",
+  },
+  {
+    feature: "Logs",
+    replit: "In the workspace",
+    nixora: "Logs, pre-flight checks, secret scans",
+  },
+  {
+    feature: "Many apps at once",
+    replit: "A project list",
+    nixora: "A fleet view is the roadmap",
+  },
+];
+
+const chooseReplit = [
+  "You want to build, not deploy. Replit Agent writes a working app from a sentence and runs it immediately.",
+  "You want everything in one browser tab: editor, database, hosting, collaborators.",
+  "You are teaching, learning or prototyping. Replit has been the best tool for that for years.",
+  "You want to share a live link in minutes without touching Git.",
+  "You need always-on hosting, a database and version history from the same vendor as the editor.",
+];
+
+const chooseNixora = [
+  "The code exists and the problem is running it well on your own stack.",
+  "You do not want to pick a deployment type. One command, and we work out what your project is.",
+  'You want the failure named. Not a log to scroll, but "your app bound to localhost, bind to 0.0.0.0 instead".',
+  "You want your own agent in the loop. Claude Code or Cursor can deploy over MCP and read the diagnostic report.",
+  "You are going to run several apps and agents, and you want one place to see them.",
+  "You accept the stage we are at. Private preview, Python in development, and we do not write code or host databases.",
+];
+
+const faqs = [
+  {
+    q: "1. Is Nixora a Replit alternative?",
+    a: "Only for the hosting half. Replit writes code and runs it in the browser. We deploy and run code you already have. There is no IDE and no agent writing features here.",
+  },
+  {
+    q: "2. Can I move a Replit app to another host?",
+    a: "Yes. Export the project or connect it to GitHub, then point Nixora at the repository. Move any data out of the Replit database first, because version 1 of Nixora does not host databases.",
+  },
+  {
+    q: "3. Why does my Replit app lose files after it restarts?",
+    a: "Published Replit apps do not keep writes to the filesystem. Anything your app saves to a local folder goes away. Store uploads in object storage and state in a database.",
+  },
+  {
+    q: "4. Which Replit deployment type should I use?",
+    a: "Autoscale for request-driven web apps, Reserved VM when the app must stay on, Static for a build with no server, and Scheduled for cron-style jobs. If choosing is the part you dislike, that is exactly the choice Nixora removes.",
+  },
+  {
+    q: "5. Can Claude Code or Cursor deploy my app?",
+    a: "To Nixora, yes. Our MCP server is live in version 1 with create_deployment, list_deployments and get_diagnostic_report, so your agent can deploy and then read why a deploy failed.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/compare/nixora-vs-replit/",
+  },
+  headline: "Nixora vs Replit: 2027 Comparison",
+  description:
+    "Replit vs Nixora on building versus running apps, deployment types, credits and deploy diagnosis. Checked 30 December 2026.",
+  image: "https://nixora.co.in/og-image-v2.png",
+  author: {
+    "@type": "Person",
+    name: "Sayeed Rizwan",
+    jobTitle: "Founder & CEO",
+    sameAs: "https://www.linkedin.com/in/sayeedrizwan/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Nixora",
+    url: "https://nixora.co.in/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://nixora.co.in/logo-full.jpg",
+    },
+  },
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://nixora.co.in/" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://nixora.co.in/compare/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Nixora vs Replit",
+      item: "https://nixora.co.in/compare/nixora-vs-replit/",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q.replace(/^\d+\.\s*/, ""),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<InnerLayout
+  title="Nixora vs Replit: 2027 Comparison"
+  description="Replit vs Nixora on building versus running apps, deployment types, credits and deploy diagnosis. Checked 30 December 2026."
+  ogTitle="Nixora vs Replit: 2027 Comparison"
+  ogDescription="Replit vs Nixora on building versus running apps, deployment types, credits and deploy diagnosis. Checked 30 December 2026."
+  canonicalURL="https://nixora.co.in/compare/nixora-vs-replit/"
+  jsonLd={[articleSchema, breadcrumbSchema, faqSchema]}
+>
+  <article class="cmp-page">
+    <!-- Hero / Intro -->
+    <header class="cmp-hero">
+      <nav class="cmp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/compare/">Compare</a>
+        <span aria-hidden="true">/</span>
+        <span>Nixora vs Replit</span>
+      </nav>
+
+      <h1 class="cmp-title">Nixora vs Replit: 2027 Comparison</h1>
+
+      <div class="cmp-intro-prose">
+        <p class="cmp-lead">
+          Replit is where a lot of software now gets written. Replit Agent takes a prompt, writes the app, and the whole thing runs in the browser. For getting something working, it is hard to beat.
+        </p>
+        <p>
+          Where people get stuck is the step after. Replit has four deployment types, a credit system and a filesystem that does not persist writes on published apps. Choosing between Autoscale, a Reserved VM, Static and Scheduled is a DevOps decision wearing a friendly interface.
+        </p>
+        <p>
+          Nixora does one thing instead. Version 1 runs today in private preview: the CLI, the web dashboard and the MCP server. Point us at the repository, we deploy it, and we tell you why it broke in plain words.
+        </p>
+        <p>
+          The honest framing: Replit builds and hosts, we only run. If you want to prompt an app into existence, use Replit. If you have the code and want it running properly on your own stack, that is us.
+        </p>
+        <p class="cmp-promise">
+          Every Replit figure below comes from Replit's own pricing page on 30 December 2026. Where we could not verify a number we have left it out rather than guess.
+        </p>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Tables -->
+    <section class="cmp-section" aria-labelledby="quick-comparison-heading">
+      <div class="cmp-section-head">
+        <h2 id="quick-comparison-heading" class="cmp-h2">Nixora vs Replit: The Quick Comparison</h2>
+        <p class="cmp-sub">Four tables: what it costs, what it runs, how you ship, and what happens after.</p>
+      </div>
+
+      <div class="tables-stack">
+        <div class="table-block">
+          <h3 class="table-title">1. Replit vs Nixora: What Each One Is For</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Focus</th>
+                  <th scope="col">Replit</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {whatForRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Replit">{row.replit}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">2. Replit vs Nixora: Pricing</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pricing</th>
+                  <th scope="col">Replit</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Replit">{row.replit}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">3. Replit vs Nixora: Deploying</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Deploying</th>
+                  <th scope="col">Replit</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deployingRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Replit">{row.replit}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 class="table-title">4. Replit vs Nixora: After It Ships</h3>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Post-deploy</th>
+                  <th scope="col">Replit</th>
+                  <th scope="col" class="col-nixora">Nixora</th>
+                </tr>
+              </thead>
+              <tbody>
+                {afterShipsRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.feature}</th>
+                    <td data-label="Replit">{row.replit}</td>
+                    <td data-label="Nixora" class="cell-nixora">{row.nixora}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box 1 -->
+      <div class="cmp-cta-box">
+        <div class="cmp-cta-copy">
+          <p class="cmp-cta-title">Your app works. Now it needs to live somewhere that isn't a tab.</p>
+          <p class="cmp-cta-text">Bring the repo, keep the code, get a URL.</p>
+        </div>
+        <a href="/early-access/" class="shiny-cta">
+          <span>Move my project out</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+            <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Choose Replit If / Choose Nixora If -->
+    <section class="cmp-section" aria-label="Decision guide">
+      <div class="decision-grid">
+        <div class="decision-card">
+          <h2 class="cmp-h2">Choose Replit If</h2>
+          <ul class="decision-list">
+            {chooseReplit.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="decision-card decision-card-nixora">
+          <h2 class="cmp-h2">Choose Nixora If</h2>
+          <ul class="decision-list">
+            {chooseNixora.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where Nixora vs Replit Really Differ -->
+    <section class="cmp-section" aria-labelledby="differ-heading">
+      <div class="prose-panel">
+        <h2 id="differ-heading" class="cmp-h2">Where Nixora vs Replit Really Differ</h2>
+        <div class="prose-body">
+          <p>
+            Replit is a place to build software. Nixora is a place to run it.
+          </p>
+          <p>
+            That sounds like a slogan until you watch the handoff. Replit Agent builds your app in an hour. It runs in the workspace. Then you publish it and the decisions start: which deployment type, how much compute, why the file your code wrote disappeared on restart.
+          </p>
+          <p>
+            The filesystem detail catches people hard. Published Replit apps do not keep writes to disk, so an app that saves uploads to a local folder loses them. The fix is a database or object storage, and nobody tells you that until it happens.
+          </p>
+          <p>
+            Our version of that moment is shorter. Point us at the repo, get a URL with HTTPS, and when something fails we name the cause and the change rather than handing you a log.
+          </p>
+          <p>
+            The second difference is where the intelligence sits.
+          </p>
+          <p>
+            Replit puts the agent inside its own product. We put the diagnosis on the platform and let whichever agent you already use read it over MCP.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Deep Dive -->
+    <section class="cmp-section" aria-labelledby="pricing-deep-heading">
+      <div class="prose-panel">
+        <h2 id="pricing-deep-heading" class="cmp-h2">Nixora vs Replit Pricing</h2>
+        <div class="prose-body">
+          <p>
+            Replit charges a subscription plus usage, and the usage is the part to watch.
+          </p>
+          <p>
+            Free Mode costs nothing and gives you up to 30 hours of chat and 60 projects. Core is $20 a month, or $18 billed annually, and includes $20 of model credit. Pro is $100 a month with $100 of credit, 15 collaborators and 28 days of database rollback. Higher tiers run to $2,000 a month.
+          </p>
+          <p>
+            Hosting is separate from that credit. Autoscale, Reserved VM, Static and Scheduled deployments each bill differently, and an always-on Reserved VM costs more than a static site because it is a machine that never sleeps.
+          </p>
+          <p>
+            We checked Replit's deployment prices and could not verify current figures, so we are not publishing numbers we cannot stand behind. Check their pricing page before you commit.
+          </p>
+          <p>
+            Ours is simpler because we are earlier. Version 1 is free during the private developer preview: 3 successful deployments, 10 in total including rollbacks, no card. Your app stays live afterward, and version 1 is sized for minimal to normal traffic.
+          </p>
+          <p>
+            The practical answer for most people is both. Build in Replit, then deploy the exported repository with us while the preview is free.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Deciding -->
+    <section class="cmp-section" aria-labelledby="still-deciding-heading">
+      <div class="prose-panel">
+        <h2 id="still-deciding-heading" class="cmp-h2">Still Deciding?</h2>
+        <div class="prose-body">
+          <p>
+            If you are writing the app, Replit is the better tool. Prompt it into existence and share the link.
+          </p>
+          <p>
+            If the app is written and you want it running on your own repository, with failures explained, try us. One command and a live URL.
+          </p>
+        </div>
+
+        <!-- CTA Box 2 -->
+        <div class="cmp-cta-box cmp-cta-inline">
+          <div class="cmp-cta-copy">
+            <p class="cmp-cta-title">Get free early access</p>
+            <p class="cmp-cta-text">3 successful deployments, no credit card, no Dockerfile.</p>
+          </div>
+          <a href="/early-access/" class="shiny-cta">
+            <span>Save my free spot</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="cta-icon">
+              <path d="M15.187 11.2362L11.0895 7.13873L12.1696 6.05859L18.1111 12.0001L12.1696 17.9416L11.0895 16.8615L15.187 12.764H5.88892V11.2362H15.187Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="cmp-section cmp-faq-section" aria-labelledby="faq-replit-heading">
+      <h2 id="faq-replit-heading" class="cmp-h2">FAQs About Nixora vs Replit</h2>
+
+      <div class="faq-accordion">
+        {faqs.map((item) => (
+          <details class="faq-row">
+            <summary class="faq-q">
+              <span>{item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</InnerLayout>
+
+<style>
+  .cmp-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    box-sizing: border-box;
+    color: #ededed;
+  }
+
+  .cmp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cmp-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cmp-breadcrumb a {
+    color: #c4b5fd;
+    text-decoration: none;
+  }
+
+  .cmp-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .cmp-title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+  }
+
+  .cmp-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 78ch;
+  }
+
+  .cmp-intro-prose p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .cmp-lead {
+    font-size: 18px !important;
+    color: #e2e8f0 !important;
+  }
+
+  .cmp-promise {
+    padding: 12px 16px;
+    border-left: 2px solid #a78bfa;
+    background: #0d0f14;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+  }
+
+  .cmp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cmp-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmp-h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #f8fafc;
+  }
+
+  .cmp-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .table-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table-wrap {
+    background: #0d0f14;
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.08);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .cmp-table thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.08);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .cmp-table thead th.col-nixora {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.14);
+  }
+
+  .cmp-table tbody th,
+  .cmp-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: top;
+  }
+
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cmp-table tbody th {
+    width: 24%;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-table tbody td {
+    width: 38%;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table tbody td.cell-nixora {
+    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.04);
+  }
+
+  /* CTA Boxes */
+  .cmp-cta-box {
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .cmp-cta-box:hover {
+    border-color: rgba(167, 139, 250, 0.72);
+    background: rgba(167, 139, 250, 0.08);
+    box-shadow: 0 6px 24px rgba(167, 139, 250, 0.12);
+  }
+
+  .cmp-cta-inline {
+    margin-top: 8px;
+  }
+
+  .cmp-cta-copy {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmp-cta-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .cmp-cta-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .secondary-cta:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #161a24;
+  }
+
+  .cmp-cta-box .shiny-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Decision Grid */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .decision-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .decision-card-nixora {
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .decision-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  /* Prose Panels */
+  .prose-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .prose-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 76ch;
+  }
+
+  .prose-body p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .prose-body strong {
+    color: #f8fafc;
+    font-weight: 500;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-row:last-child {
+    border-bottom: none;
+  }
+
+  .faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-row[open] .faq-chevron {
+    transform: rotate(45deg);
+    color: #c4b5fd;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px;
+  }
+
+  .faq-a p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .faq-q:focus-visible,
+  .secondary-cta:focus-visible,
+  .shiny-cta:focus-visible,
+  .cmp-breadcrumb a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cmp-table thead {
+      display: none;
+    }
+
+    .cmp-table tbody tr {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmp-table tbody th,
+    .cmp-table tbody td {
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .cmp-table tbody td::before {
+      content: attr(data-label) ": ";
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cmp-page {
+      padding: 48px 16px 64px;
+      gap: 36px;
+    }
+
+    .prose-panel,
+    .decision-card {
+      padding: 20px;
+    }
+  }
+</style>
